@@ -134,20 +134,35 @@
                     </div>
                 </div>
 
-                <!-- Status Cloud & Tombol Preview -->
+                <!-- Status Cloud, Akun Google & Tombol Preview -->
                 <div class="flex items-center gap-2 shrink-0 md:order-3">
                     <div id="cloud-status" class="hidden 2xl:flex items-center gap-1.5 text-[11px] font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-xl">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span>Firestore Aktif</span>
                     </div>
-                    <button type="button" onclick="openPublicModeFromStudio()" class="bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white text-xs font-bold px-3 sm:px-4 py-2 rounded-xl shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5 active:scale-95">
+
+                    <div id="google-auth-controls" class="flex items-center gap-1.5">
+                        <button id="google-login-btn" type="button" onclick="loginWithGoogle()" class="bg-white hover:bg-slate-100 text-slate-900 text-xs font-bold px-3 py-2 rounded-xl shadow-sm transition flex items-center gap-1.5 active:scale-95">
+                            <i class="fa-brands fa-google text-rose-500"></i>
+                            <span>Login Google</span>
+                        </button>
+                        <div id="google-user-badge" class="hidden items-center gap-2 bg-slate-800/90 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs">
+                            <img id="google-user-avatar" src="" alt="Foto Profil" class="w-5 h-5 rounded-full object-cover hidden">
+                            <span id="google-user-name" class="font-semibold text-slate-100 max-w-[110px] truncate">Akun Google</span>
+                            <button type="button" onclick="logoutGoogle()" title="Keluar" class="text-slate-400 hover:text-rose-300 transition">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="studio-preview-btn" type="button" onclick="openPublicModeFromStudio()" class="bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white text-xs font-bold px-3 sm:px-4 py-2 rounded-xl shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5 active:scale-95">
                         <i class="fa-solid fa-eye"></i>
-                        <span>Preview Penuh</span>
+                        <span>Preview</span>
                     </button>
                 </div>
 
-                <!-- Navigation Tabs -->
-                <nav aria-label="Menu Utama Studio" class="w-full md:w-auto md:order-2 flex items-center justify-between md:justify-center gap-1 bg-slate-900/90 p-1 rounded-2xl border border-slate-700/70">
+                <!-- Navigation Tabs (Tampil setelah login Google) -->
+                <nav id="studio-main-nav" aria-label="Menu Utama Studio" class="hidden w-full md:w-auto md:order-2 items-center justify-between md:justify-center gap-1 bg-slate-900/90 p-1 rounded-2xl border border-slate-700/70">
                     <button type="button" onclick="switchStudioTab('projects')" id="tab-btn-projects" class="flex-1 md:flex-initial justify-center px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 bg-indigo-600 text-white shadow-sm">
                         <i class="fa-solid fa-folder-open"></i>
                         <span>Proyek</span>
@@ -164,11 +179,145 @@
             </div>
         </header>
 
-        <!-- Main Workspace -->
-        <main class="flex-1 max-w-7xl 2xl:max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+        <!-- HALAMAN UTAMA LOGIN PANEL SEBELUM MASUK DASHBOARD -->
+        <section id="studio-gate-screen" class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12 bg-gradient-to-b from-slate-100 via-slate-50 to-indigo-50/50">
+            <div class="max-w-4xl w-full rounded-3xl bg-white border border-slate-200/90 shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                <!-- Sisi Kiri: Branding & Aturan Studio -->
+                <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 bg-gradient-to-br from-aquest-navy via-indigo-950 to-slate-900 text-white flex flex-col justify-between gap-6">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 px-3.5 py-1.5 rounded-full">
+                            <i class="fa-solid fa-lock"></i> Portal Masuk Dashboard
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                            AQUEST TECH Invitation Studio
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Masuk terlebih dahulu menggunakan akun Google Anda untuk mengakses dashboard pembuatan undangan, mengedit konten pernikahan, serta mengelola daftar tamu &amp; RSVP.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5">
+                            <div class="font-bold text-cyan-300 mb-1"><i class="fa-solid fa-user-shield mr-1"></i>1 Akun = 1 Proyek</div>
+                            <p class="text-[11px] text-slate-300 leading-snug">Setiap akun Google mengelola 1 proyek undangan pribadi.</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5">
+                            <div class="font-bold text-emerald-300 mb-1"><i class="fa-solid fa-bolt mr-1"></i>Live Editor</div>
+                            <p class="text-[11px] text-slate-300 leading-snug">Pratinjau undangan langsung saat Anda mengubah data.</p>
+                        </div>
+                        <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5">
+                            <div class="font-bold text-amber-300 mb-1"><i class="fa-solid fa-share-nodes mr-1"></i>Link Tamu Aman</div>
+                            <p class="text-[11px] text-slate-300 leading-snug">Tautan tamu terpisah dari halaman dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sisi Kanan: Panel Login Google -->
+                <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-center bg-slate-50/80 space-y-5">
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Masuk Kreator</span>
+                        <h2 class="text-xl font-extrabold text-slate-800">Login Akun Google</h2>
+                        <p class="text-xs text-slate-500 leading-relaxed">
+                            Silakan login dengan akun Google Anda untuk membuka dashboard pembuatan undangan.
+                        </p>
+                    </div>
+
+                    <button id="gate-google-login-btn" type="button" onclick="loginWithGoogle()" class="w-full bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2.5 active:scale-95">
+                        <i class="fa-brands fa-google text-rose-500 text-base"></i>
+                        <span>Masuk dengan Google</span>
+                    </button>
+
+                    <div id="gate-auth-status-box" class="rounded-2xl bg-white border border-slate-200/80 p-3.5 text-xs text-slate-600 flex items-center gap-2.5">
+                        <i id="gate-auth-spinner" class="fa-solid fa-circle-notch fa-spin text-indigo-600"></i>
+                        <span id="gate-auth-status-text">Memeriksa status sesi Google...</span>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
+                        <span>Domain: <strong id="gate-current-domain" class="font-mono text-slate-700">aquestapp-invitation.vercel.app</strong></span>
+                        <span class="text-[11px] text-slate-400">AQUEST TECH Studio</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace (Dashboard tampil setelah login Google) -->
+        <main id="studio-dashboard-main" class="hidden flex-1 max-w-7xl 2xl:max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
 
             <!-- TAB 1: DAFTAR PROJECT UNDANGAN KLIEN -->
             <section id="studio-tab-projects" class="space-y-6">
+                <!-- Panel Login Akun Google Khusus Studio -->
+                <div id="google-login-panel" class="rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-lg overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <div class="lg:col-span-7 p-5 sm:p-7 lg:p-8 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white flex flex-col justify-between gap-5">
+                            <div class="space-y-3">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest bg-cyan-400/15 text-cyan-300 border border-cyan-400/30 px-3 py-1 rounded-full">
+                                    <i class="fa-solid fa-key"></i> Akses Kreator Studio
+                                </span>
+                                <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
+                                    Masuk dengan Akun Google untuk Mengelola Undangan Anda
+                                </h2>
+                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+                                    Setiap akun Google terhubung langsung dengan <strong>1 proyek undangan pribadi</strong>, penyimpanan terpisah di Firestore, serta tautan personal tamu otomatis.
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                                <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
+                                    <div class="font-bold text-cyan-300 mb-0.5"><i class="fa-solid fa-user-check mr-1"></i>1 Akun = 1 Proyek</div>
+                                    <p class="text-[11px] text-slate-300">Kuota proyek terikat per UID Google.</p>
+                                </div>
+                                <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
+                                    <div class="font-bold text-emerald-300 mb-0.5"><i class="fa-solid fa-database mr-1"></i>Data Terpisah</div>
+                                    <p class="text-[11px] text-slate-300">RSVP tiap pasangan tersimpan sendiri.</p>
+                                </div>
+                                <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
+                                    <div class="font-bold text-amber-300 mb-0.5"><i class="fa-solid fa-link mr-1"></i>Link Tamu Instan</div>
+                                    <p class="text-[11px] text-slate-300">Tamu hanya melihat undangan saja.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-center bg-slate-50/70 space-y-4">
+                            <div id="login-panel-guest-view" class="space-y-4">
+                                <div class="space-y-1">
+                                    <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Autentikasi Google</p>
+                                    <h3 class="text-lg font-extrabold text-slate-800">Mulai Sesi Studio Anda</h3>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Gunakan akun Google aktif Anda untuk membuat atau membuka proyek undangan.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="loginWithGoogle()" class="w-full bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2.5 active:scale-95">
+                                    <i class="fa-brands fa-google text-rose-500 text-base"></i>
+                                    <span>Lanjutkan dengan Akun Google</span>
+                                </button>
+                                <p class="text-[11px] text-slate-400 text-center">
+                                    Domain aktif: <span class="font-mono text-slate-600" id="panel-current-origin">aquestapp-invitation.vercel.app</span>
+                                </p>
+                            </div>
+
+                            <div id="login-panel-signed-in-view" class="hidden space-y-4">
+                                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                                    <img id="panel-user-avatar" src="" alt="Avatar" class="w-11 h-11 rounded-full object-cover hidden border border-indigo-200">
+                                    <div class="w-11 h-11 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-base shrink-0" id="panel-user-initial">G</div>
+                                    <div class="min-w-0 flex-1">
+                                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Terhubung</span>
+                                        <p id="panel-user-name" class="text-sm font-bold text-slate-800 truncate mt-0.5">Pengguna Google</p>
+                                        <p id="panel-user-email" class="text-xs text-slate-500 truncate">-</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="switchStudioTab('editor')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                        <span>Buka Editor</span>
+                                    </button>
+                                    <button type="button" onclick="logoutGoogle()" class="px-3.5 py-3 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 text-xs font-bold transition" title="Keluar">
+                                        <i class="fa-solid fa-right-from-bracket"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="bg-gradient-to-r from-aquest-navy via-slate-800 to-indigo-950 rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-8 text-white shadow-xl relative overflow-hidden">
                     <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
                         <div class="max-w-2xl space-y-2">
@@ -177,14 +326,23 @@
                             </span>
                             <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">Kelola &amp; Buat Undangan Pernikahan Digital</h1>
                             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Buat proyek undangan baru, kustomisasi detail acara, bagikan tautan personal tamu via WhatsApp, dan pantau konfirmasi kehadiran secara <em>real-time</em>.
+                                Setiap akun Google dibatasi maksimal <strong>1 proyek undangan</strong>. Login dengan akun Google Anda untuk membuat atau mengedit proyek undangan pribadi Anda.
                             </p>
                         </div>
-                        <button type="button" onclick="createNewProject()" class="shrink-0 bg-white text-aquest-navy hover:bg-cyan-50 font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+                        <button id="create-project-btn" type="button" onclick="createNewProject()" class="shrink-0 bg-white text-aquest-navy hover:bg-cyan-50 font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
                             <i class="fa-solid fa-plus-circle text-indigo-600"></i>
-                            <span>Buat Undangan Baru</span>
+                            <span id="create-project-btn-label">Buat Undangan Baru</span>
                         </button>
                     </div>
+                </div>
+
+                <!-- Banner Status Kuota Akun Google -->
+                <div id="account-quota-banner" class="rounded-2xl border border-indigo-200/80 bg-indigo-50/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-indigo-600"></i>
+                        <span id="quota-status-text">Login dengan akun Google untuk mengklaim kuota 1 proyek undangan Anda.</span>
+                    </div>
+                    <span id="quota-count-pill" class="font-bold text-indigo-700 bg-white border border-indigo-200 px-3 py-1 rounded-full self-start sm:self-auto">Kuota: 0 / 1 Proyek</span>
                 </div>
 
                 <div class="space-y-3">
@@ -706,12 +864,27 @@
     </div>
 
     <!-- =====================================================================
-         FIREBASE FIRESTORE INTEGRATION & AQUEST TECH APPLICATION LOGIC
+         FIREBASE FIRESTORE & GOOGLE AUTH + AQUEST TECH LOGIC
     ====================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getAuth,
+            GoogleAuthProvider,
+            signInWithPopup,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            getDoc,
+            setDoc,
+            addDoc,
+            onSnapshot,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDkpN6HFTVzfVnrfRuWJtlLTaI00_hTHkw",
@@ -724,11 +897,15 @@
         };
 
         const STORAGE_KEY = "aquest_tech_wedding_projects_v1";
+        const MAX_PROJECTS_PER_GOOGLE_ACCOUNT = 1;
+
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
+        const googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
         const db = getFirestore(app);
 
-        let currentUser = null;
+        let googleUser = null;
         let unsubscribeRsvp = null;
         let countdownInterval = null;
 
@@ -746,29 +923,12 @@
             return collection(db, "invitations", weddingId, "rsvp_wishes");
         }
 
-        async function syncProjectToFirestore(project) {
-            if (!project) return;
-            const weddingId = normalizeWeddingId(project.slug || project.id);
-            try {
-                await setDoc(
-                    doc(db, "invitations", weddingId),
-                    {
-                        ...project,
-                        id: weddingId,
-                        slug: weddingId,
-                        updatedAt: serverTimestamp()
-                    },
-                    { merge: true }
-                );
-            } catch (err) {
-                console.warn("Firestore project sync skipped:", err?.code || err);
-            }
-        }
-
         const defaultProjects = [
             {
                 id: "ratu-roger",
                 slug: "ratu-roger",
+                ownerUid: "",
+                ownerEmail: "",
                 coupleShort: "Ratu & Roger",
                 brideName: "Cut Ratu Meyriska, S.I.Kom.",
                 brideParents: "Putri dari Bapak Ir. H. Suryadi & Ibu Hj. Cut Suhartita",
@@ -797,38 +957,6 @@
                 bank2Name: "Mandiri",
                 bank2Number: "0987654321",
                 bank2Holder: "a.n. Roger Danuarta"
-            },
-            {
-                id: "nadia-arkan",
-                slug: "nadia-arkan",
-                coupleShort: "Nadia & Arkan",
-                brideName: "Nadia Kusuma Putri, S.Psi.",
-                brideParents: "Putri dari Bapak H. Hendrawan & Ibu Hj. Ratna Sari",
-                groomName: "Arkan Ramadhan, S.T.",
-                groomParents: "Putra dari Bapak Bambang Wijaya & Ibu Sri Wahyuni",
-                dateRibbon: "Sabtu, 14 November 2026",
-                countdownTarget: "2026-11-14T10:00",
-                akadDate: "Sabtu, 14 November 2026",
-                akadTime: "08.00 - 10.00 WIB",
-                akadVenue: "Masjid Agung Al-Azhar",
-                akadCity: "Jakarta Selatan",
-                resepsiDate: "Sabtu, 14 November 2026",
-                resepsiTime: "11.30 - 14.30 WIB",
-                resepsiVenue: "Balai Kartini",
-                resepsiCity: "Jakarta Selatan",
-                fullAddress: "Jl. Gatot Subroto Kav. 37, Kuningan, Jakarta Selatan",
-                mapsUrl: "https://maps.google.com/?q=Balai+Kartini+Jakarta",
-                heroPhoto: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80",
-                gallery1: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
-                gallery2: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80",
-                gallery3: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80",
-                quoteText: "“Cinta sejati bukan tentang menemukan seseorang yang sempurna, melainkan belajar melihat ketidaksempurnaan menjadi sempurna.”",
-                bank1Name: "BNI",
-                bank1Number: "1122334455",
-                bank1Holder: "a.n. Nadia Kusuma Putri",
-                bank2Name: "GoPay",
-                bank2Number: "081298765432",
-                bank2Holder: "a.n. Arkan Ramadhan"
             }
         ];
 
@@ -862,6 +990,219 @@
 
         function getActiveProject() {
             return state.projects.find((p) => p.id === state.activeProjectId) || state.projects[0];
+        }
+
+        function getOwnedProjectsCount(uid) {
+            if (!uid) return 0;
+            return state.projects.filter((p) => p.ownerUid === uid).length;
+        }
+
+        function updateGoogleAuthUI() {
+            const loginBtn = document.getElementById("google-login-btn");
+            const badge = document.getElementById("google-user-badge");
+            const nameEl = document.getElementById("google-user-name");
+            const avatarEl = document.getElementById("google-user-avatar");
+
+            const gateScreen = document.getElementById("studio-gate-screen");
+            const dashboardMain = document.getElementById("studio-dashboard-main");
+            const mainNav = document.getElementById("studio-main-nav");
+            const previewBtn = document.getElementById("studio-preview-btn");
+            const gateStatusText = document.getElementById("gate-auth-status-text");
+            const gateSpinner = document.getElementById("gate-auth-spinner");
+            const gateDomainEl = document.getElementById("gate-current-domain");
+
+            const quotaText = document.getElementById("quota-status-text");
+            const quotaPill = document.getElementById("quota-count-pill");
+            const createBtn = document.getElementById("create-project-btn");
+            const createBtnLabel = document.getElementById("create-project-btn-label");
+
+            const panelGuestView = document.getElementById("login-panel-guest-view");
+            const panelSignedInView = document.getElementById("login-panel-signed-in-view");
+            const panelUserName = document.getElementById("panel-user-name");
+            const panelUserEmail = document.getElementById("panel-user-email");
+            const panelUserAvatar = document.getElementById("panel-user-avatar");
+            const panelUserInitial = document.getElementById("panel-user-initial");
+            const panelOrigin = document.getElementById("panel-current-origin");
+
+            if (panelOrigin) {
+                panelOrigin.textContent = window.location.hostname || "localhost";
+            }
+            if (gateDomainEl) {
+                gateDomainEl.textContent = window.location.hostname || "localhost";
+            }
+
+            if (googleUser) {
+                if (gateScreen) gateScreen.classList.add("hidden");
+                if (dashboardMain) dashboardMain.classList.remove("hidden");
+                if (previewBtn) previewBtn.classList.remove("hidden");
+                if (mainNav) {
+                    mainNav.classList.remove("hidden");
+                    mainNav.classList.add("flex");
+                }
+
+                if (loginBtn) loginBtn.classList.add("hidden");
+                if (badge) {
+                    badge.classList.remove("hidden");
+                    badge.classList.add("flex");
+                }
+                if (nameEl) nameEl.textContent = googleUser.displayName || googleUser.email || "Akun Google";
+                if (avatarEl) {
+                    if (googleUser.photoURL) {
+                        avatarEl.src = googleUser.photoURL;
+                        avatarEl.classList.remove("hidden");
+                    } else {
+                        avatarEl.classList.add("hidden");
+                    }
+                }
+
+                if (panelGuestView) panelGuestView.classList.add("hidden");
+                if (panelSignedInView) panelSignedInView.classList.remove("hidden");
+                if (panelUserName) panelUserName.textContent = googleUser.displayName || "Pengguna Google";
+                if (panelUserEmail) panelUserEmail.textContent = googleUser.email || "";
+                if (panelUserAvatar && panelUserInitial) {
+                    if (googleUser.photoURL) {
+                        panelUserAvatar.src = googleUser.photoURL;
+                        panelUserAvatar.classList.remove("hidden");
+                        panelUserInitial.classList.add("hidden");
+                    } else {
+                        panelUserAvatar.classList.add("hidden");
+                        panelUserInitial.classList.remove("hidden");
+                        const initialChar = (googleUser.displayName || googleUser.email || "G").charAt(0).toUpperCase();
+                        panelUserInitial.textContent = initialChar;
+                    }
+                }
+
+                const ownedCount = getOwnedProjectsCount(googleUser.uid);
+                const reachedLimit = ownedCount >= MAX_PROJECTS_PER_GOOGLE_ACCOUNT;
+
+                if (quotaPill) {
+                    quotaPill.textContent = `Kuota: ${ownedCount} / ${MAX_PROJECTS_PER_GOOGLE_ACCOUNT} Proyek`;
+                }
+                if (quotaText) {
+                    quotaText.textContent = reachedLimit
+                        ? `Akun ${googleUser.email} sudah memiliki 1 proyek undangan (batas maksimal tercapai). Anda dapat mengedit proyek yang sudah ada.`
+                        : `Akun ${googleUser.email} siap membuat 1 proyek undangan pribadi.`;
+                }
+                if (createBtn) {
+                    createBtn.disabled = reachedLimit;
+                    createBtn.classList.toggle("opacity-60", reachedLimit);
+                    createBtn.classList.toggle("cursor-not-allowed", reachedLimit);
+                }
+                if (createBtnLabel) {
+                    createBtnLabel.textContent = reachedLimit ? "Kuota Proyek Penuh (1/1)" : "Buat Undangan Baru";
+                }
+            } else {
+                if (gateScreen) gateScreen.classList.remove("hidden");
+                if (dashboardMain) dashboardMain.classList.add("hidden");
+                if (previewBtn) previewBtn.classList.add("hidden");
+                if (mainNav) {
+                    mainNav.classList.add("hidden");
+                    mainNav.classList.remove("flex");
+                }
+                if (gateSpinner) gateSpinner.classList.add("hidden");
+                if (gateStatusText) {
+                    gateStatusText.textContent = "Belum login. Klik 'Masuk dengan Google' untuk membuka dashboard.";
+                }
+
+                if (loginBtn) loginBtn.classList.remove("hidden");
+                if (badge) {
+                    badge.classList.add("hidden");
+                    badge.classList.remove("flex");
+                }
+
+                if (panelGuestView) panelGuestView.classList.remove("hidden");
+                if (panelSignedInView) panelSignedInView.classList.add("hidden");
+
+                if (quotaPill) {
+                    quotaPill.textContent = `Kuota: 0 / ${MAX_PROJECTS_PER_GOOGLE_ACCOUNT} Proyek`;
+                }
+                if (quotaText) {
+                    quotaText.textContent = "Login dengan akun Google untuk mengklaim kuota 1 proyek undangan Anda.";
+                }
+                if (createBtn) {
+                    createBtn.disabled = false;
+                    createBtn.classList.remove("opacity-60", "cursor-not-allowed");
+                }
+                if (createBtnLabel) {
+                    createBtnLabel.textContent = "Login & Buat Undangan";
+                }
+            }
+        }
+
+        window.loginWithGoogle = async function () {
+            try {
+                const cred = await signInWithPopup(auth, googleProvider);
+                googleUser = cred.user;
+                await syncUserOwnedProjectFromFirestore(googleUser);
+                updateGoogleAuthUI();
+                renderProjectsGrid();
+                showToast(`Berhasil login sebagai ${googleUser.displayName || googleUser.email}`);
+            } catch (err) {
+                console.error("Google login error:", err);
+                const msg = err?.code === "auth/popup-closed-by-user"
+                    ? "Login Google dibatalkan."
+                    : `Gagal login Google (${err?.code || "error"}). Pastikan provider Google aktif di Firebase Console.`;
+                showToast(msg, true);
+            }
+        };
+
+        window.logoutGoogle = async function () {
+            try {
+                await signOut(auth);
+                googleUser = null;
+                updateGoogleAuthUI();
+                renderProjectsGrid();
+                showToast("Anda telah keluar dari akun Google.");
+            } catch (err) {
+                console.error("Logout error:", err);
+                showToast("Gagal keluar dari akun Google.", true);
+            }
+        };
+
+        async function syncUserOwnedProjectFromFirestore(user) {
+            if (!user) return;
+            const ownedDocId = normalizeWeddingId(`proj-${user.uid}`);
+            try {
+                const snap = await getDoc(doc(db, "invitations", ownedDocId));
+                if (snap.exists()) {
+                    const cloudProj = { id: snap.id, ...snap.data() };
+                    const existingIndex = state.projects.findIndex((p) => p.id === cloudProj.id || p.ownerUid === user.uid);
+                    if (existingIndex >= 0) {
+                        state.projects[existingIndex] = { ...state.projects[existingIndex], ...cloudProj };
+                    } else {
+                        state.projects.push(cloudProj);
+                    }
+                    state.activeProjectId = cloudProj.id;
+                    persistProjectsToBrowser();
+                    populateEditorFromProject(cloudProj);
+                    applyProjectToInvitation(cloudProj);
+                    subscribeRsvpForProject(cloudProj.slug || cloudProj.id);
+                    updateGuestLinkPreview();
+                }
+            } catch (err) {
+                console.warn("Gagal memuat proyek akun Google dari Firestore:", err?.code || err);
+            }
+        }
+
+        async function syncProjectToFirestore(project) {
+            if (!project) return;
+            const weddingId = normalizeWeddingId(project.slug || project.id);
+            try {
+                await setDoc(
+                    doc(db, "invitations", weddingId),
+                    {
+                        ...project,
+                        id: weddingId,
+                        slug: weddingId,
+                        ownerUid: project.ownerUid || (googleUser ? googleUser.uid : ""),
+                        ownerEmail: project.ownerEmail || (googleUser ? googleUser.email : ""),
+                        updatedAt: serverTimestamp()
+                    },
+                    { merge: true }
+                );
+            } catch (err) {
+                console.warn("Firestore project sync skipped:", err?.code || err);
+            }
         }
 
         function showToast(message, isError = false) {
@@ -916,32 +1257,21 @@
                 }
             };
 
-            let signedIn = false;
-
-            if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-                try {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                    signedIn = true;
-                } catch (customTokenErr) {
-                    console.warn("Custom token sign-in skipped:", customTokenErr?.code || customTokenErr);
+            onAuthStateChanged(auth, async (user) => {
+                googleUser = user || null;
+                updateGoogleAuthUI();
+                renderProjectsGrid();
+                if (googleUser) {
+                    await syncUserOwnedProjectFromFirestore(googleUser);
+                    updateGoogleAuthUI();
+                    renderProjectsGrid();
                 }
-            }
-
-            if (!signedIn) {
-                try {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                    signedIn = true;
-                } catch (anonErr) {
-                    console.warn("Anonymous sign-in unavailable, continuing with Firestore direct:", anonErr?.code || anonErr);
-                }
-            }
+            });
 
             try {
                 const activeProj = getActiveProject();
                 subscribeRsvpForProject(activeProj.slug || activeProj.id);
-                setStatus(signedIn ? "firestore" : "local");
+                setStatus("firestore");
             } catch (firestoreErr) {
                 console.error("Firestore init error:", firestoreErr);
                 setStatus("local");
@@ -1105,7 +1435,6 @@
             }
         };
 
-        // Navigasi Tab Studio
         window.switchStudioTab = function (tabName) {
             const tabs = ["projects", "editor", "guests"];
             tabs.forEach((t) => {
@@ -1142,28 +1471,58 @@
             });
         };
 
-        window.createNewProject = function () {
-            const idx = state.projects.length + 1;
-            const newId = normalizeWeddingId(`undangan-${Date.now().toString().slice(-5)}`);
+        window.createNewProject = async function () {
+            if (!googleUser) {
+                showToast("Silakan login dengan akun Google terlebih dahulu.");
+                await window.loginWithGoogle();
+                if (!googleUser) return;
+            }
+
+            const ownedCount = getOwnedProjectsCount(googleUser.uid);
+            if (ownedCount >= MAX_PROJECTS_PER_GOOGLE_ACCOUNT) {
+                const existingOwned = state.projects.find((p) => p.ownerUid === googleUser.uid);
+                if (existingOwned) {
+                    state.activeProjectId = existingOwned.id;
+                    persistProjectsToBrowser();
+                    renderProjectsGrid();
+                    populateEditorFromProject(existingOwned);
+                    switchStudioTab("editor");
+                }
+                showToast("1 akun Google hanya boleh memiliki maksimal 1 proyek undangan.", true);
+                return;
+            }
+
+            const newId = normalizeWeddingId(`proj-${googleUser.uid}`);
             const base = JSON.parse(JSON.stringify(defaultProjects[0]));
+            const firstName = (googleUser.displayName || "Mempelai").split(" ")[0];
             const newProj = {
                 ...base,
                 id: newId,
                 slug: newId,
-                coupleShort: `Mempelai ${idx}`,
-                brideName: `Mempelai Wanita ${idx}`,
-                groomName: `Mempelai Pria ${idx}`
+                ownerUid: googleUser.uid,
+                ownerEmail: googleUser.email || "",
+                coupleShort: `${firstName} & Pasangan`,
+                brideName: `Mempelai Wanita (${firstName})`,
+                groomName: "Mempelai Pria"
             };
-            state.projects.push(newProj);
+
+            const existingIdx = state.projects.findIndex((p) => p.id === newId);
+            if (existingIdx >= 0) {
+                state.projects[existingIdx] = newProj;
+            } else {
+                state.projects.push(newProj);
+            }
+
             state.activeProjectId = newProj.id;
             persistProjectsToBrowser();
-            syncProjectToFirestore(newProj);
+            await syncProjectToFirestore(newProj);
+            updateGoogleAuthUI();
             renderProjectsGrid();
             populateEditorFromProject(newProj);
             switchStudioTab("editor");
             subscribeRsvpForProject(newProj.slug || newProj.id);
             updateGuestLinkPreview();
-            showToast("Proyek undangan baru dibuat!");
+            showToast("Proyek undangan pribadi Anda berhasil dibuat (Kuota 1/1).");
         };
 
         window.selectProject = function (projectId) {
@@ -1184,12 +1543,18 @@
                 showToast("Minimal harus ada 1 proyek aktif.", true);
                 return;
             }
+            const targetProj = state.projects.find((p) => p.id === projectId);
+            if (targetProj?.ownerUid && (!googleUser || targetProj.ownerUid !== googleUser.uid)) {
+                showToast("Hanya pemilik akun Google proyek ini yang dapat menghapusnya.", true);
+                return;
+            }
             state.projects = state.projects.filter((p) => p.id !== projectId);
             if (state.activeProjectId === projectId) {
                 state.activeProjectId = state.projects[0].id;
             }
             persistProjectsToBrowser();
             const activeProj = getActiveProject();
+            updateGoogleAuthUI();
             renderProjectsGrid();
             subscribeRsvpForProject(activeProj.slug || activeProj.id);
             updateGuestLinkPreview();
@@ -1299,6 +1664,7 @@
 
             grid.innerHTML = state.projects.map((proj) => {
                 const isSelected = proj.id === state.activeProjectId;
+                const isOwner = Boolean(googleUser && proj.ownerUid && proj.ownerUid === googleUser.uid);
                 return `
                     <div onclick="selectProject('${proj.id}')" class="cursor-pointer rounded-2xl border p-4 transition flex flex-col justify-between gap-4 ${
                         isSelected
@@ -1310,7 +1676,7 @@
                                 <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                                     isSelected ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-600"
                                 }">${isSelected ? "Aktif" : "Proyek"}</span>
-                                ${state.projects.length > 1 ? `
+                                ${isOwner && state.projects.length > 1 ? `
                                     <button type="button" onclick="deleteProject('${proj.id}', event)" title="Hapus proyek" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition">
                                         <i class="fa-regular fa-trash-can text-xs"></i>
                                     </button>
@@ -1322,6 +1688,7 @@
                                 <i class="fa-regular fa-calendar"></i>
                                 <span>${escapeHtml(proj.dateRibbon)}</span>
                             </p>
+                            ${proj.ownerEmail ? `<p class="text-[10px] text-indigo-600 truncate"><i class="fa-brands fa-google mr-1"></i>${escapeHtml(proj.ownerEmail)}</p>` : ""}
                         </div>
 
                         <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
@@ -1624,6 +1991,7 @@
         window.returnToStudio = function () {
             document.getElementById("public-invitation-app")?.classList.add("hidden");
             document.getElementById("studio-app")?.classList.remove("hidden");
+            updateGoogleAuthUI();
             renderProjectsGrid();
             updateGuestLinkPreview();
         };
@@ -1680,6 +2048,7 @@
         window.addEventListener("DOMContentLoaded", () => {
             initFromUrlParams();
             const activeProj = getActiveProject();
+            updateGoogleAuthUI();
             renderProjectsGrid();
             populateEditorFromProject(activeProj);
             applyProjectToInvitation(activeProj);
