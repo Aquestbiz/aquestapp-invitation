@@ -360,10 +360,11 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                     <!-- Kolom Kiri: Form Editor Data Undangan -->
                     <div class="lg:col-span-7 xl:col-span-8 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-6 lg:p-7 space-y-6 min-w-0">
+                        <!-- Header Editor -->
                         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                             <div>
                                 <h2 class="text-base sm:text-lg font-bold text-slate-800">Editor Konten Undangan</h2>
-                                <p class="text-xs text-slate-500">Perubahan langsung tampil di Live Preview di samping.</p>
+                                <p class="text-xs text-slate-500">Pilih kategori di bawah untuk mengubah data. Perubahan langsung tampil di Live Preview.</p>
                             </div>
                             <button type="button" onclick="saveCurrentProject()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5 active:scale-95">
                                 <i class="fa-solid fa-floppy-disk"></i>
@@ -371,113 +372,150 @@
                             </button>
                         </div>
 
-                        <!-- Sub-Tab Bagian Editor -->
+                        <!-- Sub-Tab Navigasi Bagian Editor -->
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
-                            <button type="button" onclick="switchEditorSubTab('mempelai')" id="subtab-btn-mempelai" class="py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition">
-                                Mempelai
+                            <button type="button" onclick="switchEditorSubTab('mempelai')" id="subtab-btn-mempelai" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-heart text-[11px]"></i>
+                                <span>Mempelai</span>
                             </button>
-                            <button type="button" onclick="switchEditorSubTab('acara')" id="subtab-btn-acara" class="py-2 px-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-                                Jadwal &amp; Lokasi
+                            <button type="button" onclick="switchEditorSubTab('acara')" id="subtab-btn-acara" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-calendar-check text-[11px]"></i>
+                                <span>Jadwal &amp; Lokasi</span>
                             </button>
-                            <!-- Foto Galeri 1 - 6 -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 1</label>
-                                        <label id="upload-label-gallery1" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery1', 'upload-label-gallery1')">
-                                        </label>
-                                    </div>
-                                    <input id="edit-gallery1" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <p class="text-[10px] text-slate-500">Pilih foto prewedding/momen 1.</p>
-                                </div>
+                            <button type="button" onclick="switchEditorSubTab('cerita')" id="subtab-btn-cerita" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-images text-[11px]"></i>
+                                <span>Foto &amp; Kutipan</span>
+                            </button>
+                            <button type="button" onclick="switchEditorSubTab('hadiah')" id="subtab-btn-hadiah" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-gift text-[11px]"></i>
+                                <span>Amplop Digital</span>
+                            </button>
+                        </div>
 
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 2</label>
-                                        <label id="upload-label-gallery2" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery2', 'upload-label-gallery2')">
-                                        </label>
-                                    </div>
-                                    <input id="edit-gallery2" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <p class="text-[10px] text-slate-500">Pilih foto prewedding/momen 2.</p>
+                        <!-- Grup 1: Data Mempelai -->
+                        <div id="editor-group-mempelai" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Panggilan Pasangan (Cover)</label>
+                                    <input id="edit-coupleShort" type="text" placeholder="Contoh: Ratu & Roger" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
                                 </div>
-
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 3</label>
-                                        <label id="upload-label-gallery3" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery3', 'upload-label-gallery3')">
-                                        </label>
-                                    </div>
-                                    <input id="edit-gallery3" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <p class="text-[10px] text-slate-500">Pilih foto prewedding/momen 3.</p>
-                                </div>
-
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 4</label>
-                                        <label id="upload-label-gallery4" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery4', 'upload-label-gallery4')">
-                                        </label>
-                                    </div>
-                                    <input id="edit-gallery4" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <p class="text-[10px] text-slate-500">Pilih foto prewedding/momen 4.</p>
-                                </div>
-
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 5</label>
-                                        <label id="upload-label-gallery5" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery5', 'upload-label-gallery5')">
-                                        </label>
-                                    </div>
-                                    <input id="edit-gallery5" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <p class="text-[10px] text-slate-500">Pilih foto prewedding/momen 5.</p>
-                                </div>
-
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 6</label>
-                                        <label id="upload-label-gallery6" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery6', 'upload-label-gallery6')">
-                                        </label>
-                                    </div>
-                                    <input id="edit-gallery6" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <p class="text-[10px] text-slate-500">Pilih foto prewedding/momen 6.</p>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Slug / ID Tautan Undangan</label>
+                                    <input id="edit-slug" type="text" placeholder="Contoh: ratu-roger" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-indigo-500">
                                 </div>
                             </div>
 
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap Lokasi Acara</label>
-                                <textarea id="edit-fullAddress" rows="2" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"></textarea>
-                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+                                    <div class="flex items-center gap-2 text-xs font-bold text-indigo-700">
+                                        <i class="fa-solid fa-venus"></i>
+                                        <span>Mempelai Wanita</span>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap &amp; Gelar</label>
+                                        <input id="edit-brideName" type="text" placeholder="Nama lengkap mempelai wanita" oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Orang Tua</label>
+                                        <textarea id="edit-brideParents" rows="2" placeholder="Putri dari Bapak ... & Ibu ..." oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500"></textarea>
+                                    </div>
+                                </div>
 
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tautan Google Maps (Otomatis Update QR Code)</label>
-                                <input id="edit-mapsUrl" type="url" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+                                    <div class="flex items-center gap-2 text-xs font-bold text-indigo-700">
+                                        <i class="fa-solid fa-mars"></i>
+                                        <span>Mempelai Pria</span>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap &amp; Gelar</label>
+                                        <input id="edit-groomName" type="text" placeholder="Nama lengkap mempelai pria" oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Orang Tua</label>
+                                        <textarea id="edit-groomParents" rows="2" placeholder="Putra dari Bapak ... & Ibu ..." oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500"></textarea>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Grup 3: Foto & Kutipan (Upload Gratis via ImgBB) -->
-                        <div id="editor-group-cerita" class="hidden space-y-4">
+                        <!-- Grup 2: Jadwal & Lokasi Acara -->
+                        <div id="editor-group-acara" class="hidden space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Teks Tanggal Utama (Save The Date)</label>
+                                    <input id="edit-dateRibbon" type="text" placeholder="Minggu, 25 Agustus 2026" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Target Waktu Countdown</label>
+                                    <input id="edit-countdownTarget" type="datetime-local" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Kartu Akad Nikah -->
+                                <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
+                                    <p class="text-xs font-bold text-indigo-700">Detail Akad Nikah</p>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Hari &amp; Tanggal</label>
+                                        <input id="edit-akadDate" type="text" placeholder="Sabtu, 17 Agustus 2026" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Waktu Pelaksanaan</label>
+                                        <input id="edit-akadTime" type="text" placeholder="08.00 - 10.00 WIB" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Gedung / Masjid</label>
+                                        <input id="edit-akadVenue" type="text" placeholder="Masjid Nurul Huda" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kota</label>
+                                        <input id="edit-akadCity" type="text" placeholder="Jakarta" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                </div>
+
+                                <!-- Kartu Resepsi Pernikahan -->
+                                <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
+                                    <p class="text-xs font-bold text-indigo-700">Detail Resepsi Pernikahan</p>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Hari &amp; Tanggal</label>
+                                        <input id="edit-resepsiDate" type="text" placeholder="Minggu, 25 Agustus 2026" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Waktu Pelaksanaan</label>
+                                        <input id="edit-resepsiTime" type="text" placeholder="19.00 - 21.00 WIB" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Gedung / Hotel</label>
+                                        <input id="edit-resepsiVenue" type="text" placeholder="The Ritz-Carlton" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kota</label>
+                                        <input id="edit-resepsiCity" type="text" placeholder="Jakarta" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Lengkap Lokasi Acara</label>
+                                <textarea id="edit-fullAddress" rows="2" placeholder="Jl. ..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tautan Google Maps (Otomatis Update QR Code)</label>
+                                <input id="edit-mapsUrl" type="url" placeholder="https://maps.google.com/..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                            </div>
+                        </div>
+
+                        <!-- Grup 3: Foto & Kutipan -->
+                        <div id="editor-group-cerita" class="hidden space-y-5">
                             <!-- Foto Utama Mempelai -->
-                            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <label class="text-xs font-bold text-slate-700">Foto Utama Mempelai (Cover &amp; Hero)</label>
-                                    <label id="upload-label-heroPhoto" class="cursor-pointer inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-sm transition active:scale-95">
+                                    <div>
+                                        <label class="text-xs font-bold text-slate-800 block">Foto Utama Mempelai (Cover &amp; Hero)</label>
+                                        <span class="text-[11px] text-slate-500">Unggah langsung dari perangkat atau tempel URL gambar.</span>
+                                    </div>
+                                    <label id="upload-label-heroPhoto" class="cursor-pointer inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95">
                                         <i class="fa-solid fa-cloud-arrow-up"></i>
                                         <span>Upload Foto Utama</span>
                                         <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'heroPhoto', 'upload-label-heroPhoto')">
@@ -487,102 +525,126 @@
                             </div>
 
                             <!-- Foto Galeri 1 - 6 -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 1</label>
-                                        <label id="upload-label-gallery1" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery1', 'upload-label-gallery1')">
-                                        </label>
-                                    </div>
-                                    <input id="edit-gallery1" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xs font-bold text-slate-800">Galeri Momen Bahagia (6 Foto)</h3>
+                                    <span class="text-[11px] text-slate-500">Format JPG / PNG / WebP</span>
                                 </div>
-
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 2</label>
-                                        <label id="upload-label-gallery2" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery2', 'upload-label-gallery2')">
-                                        </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 1</label>
+                                            <label id="upload-label-gallery1" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                <i class="fa-solid fa-upload"></i>
+                                                <span>Upload</span>
+                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery1', 'upload-label-gallery1')">
+                                            </label>
+                                        </div>
+                                        <input id="edit-gallery1" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
                                     </div>
-                                    <input id="edit-gallery2" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                </div>
 
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 3</label>
-                                        <label id="upload-label-gallery3" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery3', 'upload-label-gallery3')">
-                                        </label>
+                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 2</label>
+                                            <label id="upload-label-gallery2" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                <i class="fa-solid fa-upload"></i>
+                                                <span>Upload</span>
+                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery2', 'upload-label-gallery2')">
+                                            </label>
+                                        </div>
+                                        <input id="edit-gallery2" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
                                     </div>
-                                    <input id="edit-gallery3" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                </div>
 
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 4</label>
-                                        <label id="upload-label-gallery4" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery4', 'upload-label-gallery4')">
-                                        </label>
+                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 3</label>
+                                            <label id="upload-label-gallery3" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                <i class="fa-solid fa-upload"></i>
+                                                <span>Upload</span>
+                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery3', 'upload-label-gallery3')">
+                                            </label>
+                                        </div>
+                                        <input id="edit-gallery3" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
                                     </div>
-                                    <input id="edit-gallery4" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                </div>
 
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 5</label>
-                                        <label id="upload-label-gallery5" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery5', 'upload-label-gallery5')">
-                                        </label>
+                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 4</label>
+                                            <label id="upload-label-gallery4" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                <i class="fa-solid fa-upload"></i>
+                                                <span>Upload</span>
+                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery4', 'upload-label-gallery4')">
+                                            </label>
+                                        </div>
+                                        <input id="edit-gallery4" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
                                     </div>
-                                    <input id="edit-gallery5" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                </div>
 
-                                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
-                                    <div class="flex items-center justify-between gap-1">
-                                        <label class="text-xs font-bold text-slate-700">Foto Galeri 6</label>
-                                        <label id="upload-label-gallery6" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                                            <i class="fa-solid fa-upload"></i>
-                                            <span>Upload</span>
-                                            <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery6', 'upload-label-gallery6')">
-                                        </label>
+                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 5</label>
+                                            <label id="upload-label-gallery5" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                <i class="fa-solid fa-upload"></i>
+                                                <span>Upload</span>
+                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery5', 'upload-label-gallery5')">
+                                            </label>
+                                        </div>
+                                        <input id="edit-gallery5" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
                                     </div>
-                                    <input id="edit-gallery6" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+
+                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 6</label>
+                                            <label id="upload-label-gallery6" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                <i class="fa-solid fa-upload"></i>
+                                                <span>Upload</span>
+                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery6', 'upload-label-gallery6')">
+                                            </label>
+                                        </div>
+                                        <input id="edit-gallery6" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Kutipan / Doa Pembuka</label>
-                                <textarea id="edit-quoteText" rows="3" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kutipan / Doa Pembuka</label>
+                                <textarea id="edit-quoteText" rows="3" placeholder="Tuliskan ayat suci atau kutipan cinta..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"></textarea>
                             </div>
                         </div>
 
                         <!-- Grup 4: Amplop Digital -->
                         <div id="editor-group-hadiah" class="hidden space-y-4">
-                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
-                                <p class="text-xs font-bold text-slate-800">Rekening / E-Wallet 1</p>
+                            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+                                <p class="text-xs font-bold text-indigo-700">Rekening / E-Wallet 1</p>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    <input id="edit-bank1Name" type="text" placeholder="Nama Bank / E-Wallet" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <input id="edit-bank1Number" type="text" placeholder="Nomor Rekening" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <input id="edit-bank1Holder" type="text" placeholder="Atas Nama" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bank / E-Wallet</label>
+                                        <input id="edit-bank1Name" type="text" placeholder="BCA" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Rekening</label>
+                                        <input id="edit-bank1Number" type="text" placeholder="1234567890" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atas Nama</label>
+                                        <input id="edit-bank1Holder" type="text" placeholder="a.n. Nama Penerima" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
                                 </div>
                             </div>
-                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
-                                <p class="text-xs font-bold text-slate-800">Rekening / E-Wallet 2</p>
+                            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+                                <p class="text-xs font-bold text-indigo-700">Rekening / E-Wallet 2</p>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    <input id="edit-bank2Name" type="text" placeholder="Nama Bank / E-Wallet" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <input id="edit-bank2Number" type="text" placeholder="Nomor Rekening" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                                    <input id="edit-bank2Holder" type="text" placeholder="Atas Nama" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bank / E-Wallet</label>
+                                        <input id="edit-bank2Name" type="text" placeholder="Mandiri" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Rekening</label>
+                                        <input id="edit-bank2Number" type="text" placeholder="0987654321" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atas Nama</label>
+                                        <input id="edit-bank2Holder" type="text" placeholder="a.n. Nama Penerima" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -804,6 +866,9 @@
                                 <span>Buka Google Maps</span>
                             </a>
                         </div>
+                    </div>
+                </section>
+
                 <!-- Galeri Foto (6 Foto Momen Bahagia) -->
                 <section id="section-galeri" class="py-6 px-5 space-y-4">
                     <h2 class="font-serif text-xl font-bold text-center text-boho-roseDark">Galeri Momen Bahagia</h2>
@@ -972,7 +1037,6 @@
         const DEFAULT_IMGBB_API_KEY = "098f512fdb960ba801c59f6860087a9e";
         const MAX_PROJECTS_PER_GOOGLE_ACCOUNT = 1;
 
-        // Katalog template undangan (bisa ditambah template baru di array ini ke depannya)
         const AVAILABLE_TEMPLATES = [
             {
                 id: "boho-rustic-blush",
@@ -1046,8 +1110,7 @@
 
             const apiKey = getImgbbApiKey();
             if (!apiKey) {
-                showToast("Isi terlebih dahulu kolom API Key ImgBB di atas sebelum mengunggah foto.", true);
-                document.getElementById("imgbb-api-key-input")?.focus();
+                showToast("API Key ImgBB belum tersedia.", true);
                 event.target.value = "";
                 return;
             }
@@ -1072,7 +1135,7 @@
                 const result = await response.json();
 
                 if (!response.ok || !result?.success || !result?.data?.url) {
-                    const apiErr = result?.error?.message || "Upload ke ImgBB gagal. Periksa API Key ImgBB Anda.";
+                    const apiErr = result?.error?.message || "Upload ke ImgBB gagal.";
                     throw new Error(apiErr);
                 }
 
@@ -1082,7 +1145,7 @@
                     inputEl.value = uploadedUrl;
                 }
                 syncEditorToState();
-                showToast("Foto berhasil diunggah ke ImgBB & diterapkan!");
+                showToast("Foto berhasil diunggah & diterapkan!");
             } catch (err) {
                 console.error("ImgBB upload error:", err);
                 showToast(err?.message || "Gagal mengunggah foto ke ImgBB.", true);
@@ -1650,8 +1713,8 @@
                 if (groupEl) groupEl.classList.toggle("hidden", g !== subTab);
                 if (btnEl) {
                     btnEl.className = g === subTab
-                        ? "py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition"
-                        : "py-2 px-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+                        ? "py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5"
+                        : "py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5";
                 }
             });
         };
@@ -1677,7 +1740,6 @@
                 const el = document.getElementById(id);
                 if (el) el.value = val || "";
             };
-            setVal("imgbb-api-key-input", getImgbbApiKey());
             setVal("edit-coupleShort", p.coupleShort);
             setVal("edit-slug", p.slug);
             setVal("edit-brideName", p.brideName);
