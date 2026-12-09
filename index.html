@@ -380,13 +380,13 @@
                     <div class="lg:col-span-5 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-sm space-y-4 min-w-0">
                         <div>
                             <h2 class="text-base font-bold text-slate-800">Generator Link Tamu &amp; WhatsApp</h2>
-                            <p class="text-xs text-slate-500">Buat tautan undangan personal untuk setiap tamu.</p>
+                            <p class="text-xs text-slate-500">Tautan otomatis mengikuti domain aplikasi aktif Anda.</p>
                         </div>
 
                         <div class="space-y-3">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Tamu Undangan</label>
-                                <input id="guest-name-input" type="text" placeholder="Contoh: Budi Santoso & Keluarga" oninput="updateGuestLinkPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                <input id="guest-name-input" type="text" placeholder="Contoh: Budi Santoso & Keluarga" oninput="syncGuestPersonalLink()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp Tamu (Opsional, format 628...)</label>
@@ -394,10 +394,13 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Tautan Personal Tamu</label>
-                                <div class="flex items-center gap-2">
+                                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
                                     <input id="guest-generated-link" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600">
                                     <button type="button" onclick="copyGuestLink()" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                                         Salin
+                                    </button>
+                                    <button type="button" onclick="previewPersonalGuestInvitation()" class="shrink-0 px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
+                                        Cek Link
                                     </button>
                                 </div>
                             </div>
@@ -413,7 +416,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                             <div>
                                 <h2 class="text-base font-bold text-slate-800">Rekap Kehadiran &amp; Ucapan (Real-Time)</h2>
-                                <p class="text-xs text-slate-500">Data otomatis masuk saat tamu mengisi form RSVP di undangan.</p>
+                                <p class="text-xs text-slate-500">Koleksi terpisah per undangan di Firestore.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold">
                                 <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 sm:px-3 py-1 rounded-full">Hadir: <span id="admin-stat-hadir">0</span></span>
@@ -704,7 +707,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDkpN6HFTVzfVnrfRuWJtlLTaI00_hTHkw",
@@ -716,13 +719,46 @@
             measurementId: "G-97V2XFK4F0"
         };
 
-        const appId = typeof __app_id !== "undefined" ? __app_id : "aquest-tech-wedding";
+        const STORAGE_KEY = "aquest_tech_wedding_projects_v1";
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
 
         let currentUser = null;
         let unsubscribeRsvp = null;
+
+        function normalizeWeddingId(rawId = "ratu-roger") {
+            const cleaned = String(rawId)
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9-_]+/g, "-")
+                .replace(/^-+|-+$/g, "");
+            return cleaned || "ratu-roger";
+        }
+
+        function getRsvpCollectionRef(rawWeddingId) {
+            const weddingId = normalizeWeddingId(rawWeddingId);
+            return collection(db, "invitations", weddingId, "rsvp_wishes");
+        }
+
+        async function syncProjectToFirestore(project) {
+            if (!project) return;
+            const weddingId = normalizeWeddingId(project.slug || project.id);
+            try {
+                await setDoc(
+                    doc(db, "invitations", weddingId),
+                    {
+                        ...project,
+                        id: weddingId,
+                        slug: weddingId,
+                        updatedAt: serverTimestamp()
+                    },
+                    { merge: true }
+                );
+            } catch (err) {
+                console.warn("Firestore project sync skipped:", err?.code || err);
+            }
+        }
 
         // Data proyek default AQUEST TECH
         const defaultProjects = [
@@ -793,10 +829,32 @@
         ];
 
         const state = {
-            projects: JSON.parse(JSON.stringify(defaultProjects)),
+            projects: loadSavedProjects(),
             activeProjectId: "ratu-roger",
             guestName: "Tamu Undangan"
         };
+
+        function loadSavedProjects() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(defaultProjects));
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    return parsed;
+                }
+            } catch (err) {
+                console.warn("Local storage unavailable, using default projects:", err);
+            }
+            return JSON.parse(JSON.stringify(defaultProjects));
+        }
+
+        function persistProjectsToBrowser() {
+            try {
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.projects));
+            } catch (err) {
+                console.warn("Failed saving projects to localStorage:", err);
+            }
+        }
 
         function getActiveProject() {
             return state.projects.find((p) => p.id === state.activeProjectId) || state.projects[0];
@@ -841,7 +899,6 @@
             }
         };
 
-        // Autentikasi Firebase terlebih dahulu sebelum akses Firestore
         async function initFirebaseAuth() {
             const setStatus = (mode) => {
                 const statusEl = document.getElementById("cloud-status");
@@ -873,13 +930,13 @@
                     currentUser = cred.user;
                     signedIn = true;
                 } catch (anonErr) {
-                    // auth/configuration-not-found terjadi jika Firebase Authentication belum diinisialisasi di console
                     console.warn("Anonymous sign-in unavailable, continuing with Firestore direct:", anonErr?.code || anonErr);
                 }
             }
 
             try {
-                subscribeRsvpForProject(getActiveProject().id);
+                const activeProj = getActiveProject();
+                subscribeRsvpForProject(activeProj.slug || activeProj.id);
                 setStatus(signedIn ? "firestore" : "local");
             } catch (firestoreErr) {
                 console.error("Firestore init error:", firestoreErr);
@@ -893,7 +950,7 @@
                 unsubscribeRsvp = null;
             }
 
-            const rsvpCollection = collection(db, "artifacts", appId, "public", "data", `rsvp_${projectId}`);
+            const rsvpCollection = getRsvpCollectionRef(projectId);
             unsubscribeRsvp = onSnapshot(
                 rsvpCollection,
                 (snapshot) => {
@@ -1032,7 +1089,7 @@
             if (submitBtn) submitBtn.disabled = true;
             try {
                 const project = getActiveProject();
-                const rsvpCollection = collection(db, "artifacts", appId, "public", "data", `rsvp_${project.id}`);
+                const rsvpCollection = getRsvpCollectionRef(project.slug || project.id);
                 await addDoc(rsvpCollection, payload);
                 if (messageInput) messageInput.value = "";
                 showToast("Terima kasih! Ucapan & RSVP Anda telah terkirim.");
@@ -1083,7 +1140,7 @@
 
         window.createNewProject = function () {
             const idx = state.projects.length + 1;
-            const newId = `undangan-${Date.now().toString().slice(-5)}`;
+            const newId = normalizeWeddingId(`undangan-${Date.now().toString().slice(-5)}`);
             const base = JSON.parse(JSON.stringify(defaultProjects[0]));
             const newProj = {
                 ...base,
@@ -1095,18 +1152,24 @@
             };
             state.projects.push(newProj);
             state.activeProjectId = newProj.id;
+            persistProjectsToBrowser();
+            syncProjectToFirestore(newProj);
             renderProjectsGrid();
             populateEditorFromProject(newProj);
             switchStudioTab("editor");
-            subscribeRsvpForProject(newProj.id);
+            subscribeRsvpForProject(newProj.slug || newProj.id);
+            updateGuestLinkPreview();
             showToast("Proyek undangan baru dibuat!");
         };
 
         window.selectProject = function (projectId) {
             state.activeProjectId = projectId;
+            persistProjectsToBrowser();
+            const proj = getActiveProject();
             renderProjectsGrid();
-            populateEditorFromProject(getActiveProject());
-            subscribeRsvpForProject(projectId);
+            populateEditorFromProject(proj);
+            applyProjectToInvitation(proj);
+            subscribeRsvpForProject(proj.slug || proj.id);
             updateGuestLinkPreview();
             showToast("Proyek aktif diperbarui.");
         };
@@ -1121,8 +1184,11 @@
             if (state.activeProjectId === projectId) {
                 state.activeProjectId = state.projects[0].id;
             }
+            persistProjectsToBrowser();
+            const activeProj = getActiveProject();
             renderProjectsGrid();
-            subscribeRsvpForProject(getActiveProject().id);
+            subscribeRsvpForProject(activeProj.slug || activeProj.id);
+            updateGuestLinkPreview();
             showToast("Proyek dihapus.");
         };
 
@@ -1165,9 +1231,11 @@
         window.syncEditorToState = function () {
             const p = getActiveProject();
             const getVal = (id) => document.getElementById(id)?.value ?? "";
+            const prevSlug = normalizeWeddingId(p.slug || p.id);
 
             p.coupleShort = getVal("edit-coupleShort") || p.coupleShort;
-            p.slug = (getVal("edit-slug") || p.id).trim().toLowerCase().replace(/\s+/g, "-");
+            const nextSlug = normalizeWeddingId(getVal("edit-slug") || p.id);
+            p.slug = nextSlug;
             p.brideName = getVal("edit-brideName");
             p.brideParents = getVal("edit-brideParents");
             p.groomName = getVal("edit-groomName");
@@ -1196,14 +1264,22 @@
             p.bank2Number = getVal("edit-bank2Number");
             p.bank2Holder = getVal("edit-bank2Holder");
 
+            if (nextSlug !== prevSlug) {
+                subscribeRsvpForProject(nextSlug);
+            }
+
             renderProjectsGrid();
             applyProjectToInvitation(p);
             renderLivePreview();
             updateGuestLinkPreview();
+            persistProjectsToBrowser();
         };
 
         window.saveCurrentProject = function () {
             syncEditorToState();
+            const proj = getActiveProject();
+            persistProjectsToBrowser();
+            syncProjectToFirestore(proj);
             showToast("Perubahan undangan berhasil disimpan.");
         };
 
@@ -1381,36 +1457,77 @@
             `;
         }
 
-        // Generator Link Tamu & WhatsApp
-        window.updateGuestLinkPreview = function () {
+        // Generator Link Tamu & WhatsApp (selalu mengikuti origin + pathname URL aplikasi aktif)
+        function buildAppShareUrl(projectSlugOrId, guestName = "") {
+            const url = new URL(`${window.location.origin}${window.location.pathname}`);
+            const cleanId = normalizeWeddingId(projectSlugOrId);
+            if (cleanId) {
+                url.searchParams.set("id", cleanId);
+            }
+            const cleanGuest = String(guestName || "").trim();
+            if (cleanGuest && cleanGuest !== "Tamu Undangan") {
+                url.searchParams.set("to", cleanGuest);
+            } else {
+                url.searchParams.delete("to");
+            }
+            return url.toString();
+        }
+
+        function syncGuestPersonalLink(overrideName = null) {
             const nameInput = document.getElementById("guest-name-input");
             const linkInput = document.getElementById("guest-generated-link");
             const p = getActiveProject();
-            if (!linkInput || !p) return;
+            if (!p) return;
 
-            const rawName = (nameInput?.value || "").trim() || "Tamu Undangan";
-            const baseUrl = `${window.location.origin}${window.location.pathname}`;
-            const params = new URLSearchParams({
-                id: p.slug || p.id,
-                to: rawName
-            });
-            linkInput.value = `${baseUrl}?${params.toString()}`;
+            const rawInput = overrideName !== null
+                ? String(overrideName).trim()
+                : (nameInput?.value || "").trim();
+
+            const effectiveGuestName = rawInput || "Tamu Undangan";
+            state.guestName = effectiveGuestName;
+
+            const coverGuestEl = document.getElementById("cover-guest-name");
+            if (coverGuestEl) {
+                coverGuestEl.textContent = effectiveGuestName;
+            }
+
+            const rsvpNameInput = document.getElementById("rsvp-name");
+            if (rsvpNameInput && rawInput) {
+                rsvpNameInput.value = rawInput;
+            }
+
+            if (linkInput) {
+                linkInput.value = buildAppShareUrl(p.slug || p.id, rawInput);
+            }
+        }
+
+        window.syncGuestPersonalLink = syncGuestPersonalLink;
+
+        window.updateGuestLinkPreview = function () {
+            syncGuestPersonalLink();
+        };
+
+        window.previewPersonalGuestInvitation = function () {
+            syncGuestPersonalLink();
+            openPublicModeFromStudio();
         };
 
         window.copyGuestLink = function () {
+            syncGuestPersonalLink();
             const linkInput = document.getElementById("guest-generated-link");
             if (!linkInput || !linkInput.value) return;
-            copyTextValue(linkInput.value, "Tautan undangan tamu disalin!");
+            copyTextValue(linkInput.value, "Tautan personal tamu disalin!");
         };
 
         window.sendWhatsAppInvitation = function () {
+            syncGuestPersonalLink();
             const nameInput = document.getElementById("guest-name-input");
             const waInput = document.getElementById("guest-wa-input");
             const linkInput = document.getElementById("guest-generated-link");
             const p = getActiveProject();
 
             const guestName = (nameInput?.value || "").trim() || "Bapak/Ibu/Saudara/i";
-            const linkUrl = linkInput?.value || window.location.href;
+            const linkUrl = linkInput?.value || buildAppShareUrl(p.slug || p.id, guestName);
             const cleanPhone = (waInput?.value || "").replace(/\D/g, "");
 
             const textMessage =
@@ -1442,6 +1559,7 @@
 
         window.openPublicModeFromStudio = function () {
             syncEditorToState();
+            syncGuestPersonalLink();
             const cover = document.getElementById("cover-modal");
             if (cover) {
                 cover.classList.remove("hidden");
@@ -1466,16 +1584,36 @@
             const toParam = params.get("to");
 
             if (toParam) {
-                state.guestName = toParam.trim();
+                const decodedTo = decodeURIComponent(toParam).replace(/\+/g, " ").trim();
+                if (decodedTo) {
+                    state.guestName = decodedTo;
+                    const guestInput = document.getElementById("guest-name-input");
+                    if (guestInput) guestInput.value = decodedTo;
+                    const rsvpNameInput = document.getElementById("rsvp-name");
+                    if (rsvpNameInput) rsvpNameInput.value = decodedTo;
+                }
             }
 
             if (idParam) {
-                const matched = state.projects.find((p) => p.id === idParam || p.slug === idParam);
+                const normalizedId = normalizeWeddingId(idParam);
+                const matched = state.projects.find((p) => p.id === normalizedId || p.slug === normalizedId);
                 if (matched) {
                     state.activeProjectId = matched.id;
+                } else {
+                    const customProj = {
+                        ...JSON.parse(JSON.stringify(defaultProjects[0])),
+                        id: normalizedId,
+                        slug: normalizedId,
+                        coupleShort: normalizedId.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+                    };
+                    state.projects.push(customProj);
+                    state.activeProjectId = customProj.id;
+                    persistProjectsToBrowser();
                 }
                 document.getElementById("studio-app")?.classList.add("hidden");
                 document.getElementById("public-invitation-app")?.classList.remove("hidden");
+            } else if (!state.projects.some((p) => p.id === state.activeProjectId)) {
+                state.activeProjectId = state.projects[0].id;
             }
         }
 
@@ -1484,8 +1622,8 @@
             renderProjectsGrid();
             populateEditorFromProject(getActiveProject());
             applyProjectToInvitation(getActiveProject());
+            syncGuestPersonalLink(state.guestName !== "Tamu Undangan" ? state.guestName : null);
             renderLivePreview();
-            updateGuestLinkPreview();
             initFirebaseAuth();
             setInterval(updateCountdown, 1000);
         });
