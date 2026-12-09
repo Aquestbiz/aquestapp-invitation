@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQUEST TECH — Digital Wedding Invitation Studio</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter, Great Vibes, Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- QR Code Generator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                    },
+                    colors: {
+                        aquest: {
+                            navy: '#0F172A',
+                            indigo: '#4F46E5',
+                            cyan: '#06B6D4',
+                            surface: '#F8FAFC',
+                        },
+                        boho: {
+                            cream: '#FBF7F4',
+                            blush: '#F3E5DE',
+                            rose: '#C98A7E',
+                            roseDark: '#A66A5E',
+                            sage: '#8FA08E',
+                            brown: '#5A463E',
+                            brownLight: '#8C7369',
+                            gold: '#C5A059',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1.5deg); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .couple-fade-mask {
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+        }
+        .ribbon-banner {
+            position: relative;
+            background: #D8B4A8;
+            color: #4A352E;
+        }
+        .ribbon-banner::before,
+        .ribbon-banner::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 14px 10px;
+            border-style: solid;
+        }
+        .ribbon-banner::before {
+            left: -14px;
+            border-color: #C89F92 #C89F92 #C89F92 transparent;
+        }
+        .ribbon-banner::after {
+            right: -14px;
+            border-color: #C89F92 transparent #C89F92 #C89F92;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="bg-aquest-surface text-slate-800 font-sans antialiased selection:bg-indigo-600 selection:text-white overflow-x-hidden">
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed top-5 right-5 z-[100] hidden items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-2xl border border-slate-700/80 transition-all">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toast-message">Berhasil</span>
+    </div>
+
+    <!-- =====================================================================
+         MODE 1: APLIKASI STUDIO AQUEST TECH (DASHBOARD GENERATOR & MANAJEMEN)
+    ====================================================================== -->
+    <div id="studio-app" class="min-h-screen flex flex-col w-full overflow-x-hidden">
+        <!-- Top Navbar AQUEST TECH -->
+        <header class="sticky top-0 z-40 bg-aquest-navy/95 backdrop-blur-md text-white border-b border-slate-800/90 shadow-lg w-full">
+            <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2 sm:gap-3">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                        <i class="fa-solid fa-gem text-white text-base sm:text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold tracking-wider text-sm sm:text-lg bg-gradient-to-r from-white to-cyan-200 bg-clip-text text-transparent">AQUEST TECH</span>
+                            <span class="hidden xl:inline-flex text-[10px] font-semibold uppercase tracking-widest bg-indigo-500/20 text-cyan-300 border border-cyan-400/30 px-2 py-0.5 rounded-full">Wedding Studio</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 hidden lg:block">Invitation Generator &amp; Guest Hub</p>
+                    </div>
+                </div>
+
+                <!-- Status Cloud & Tombol Preview -->
+                <div class="flex items-center gap-2 shrink-0 md:order-3">
+                    <div id="cloud-status" class="hidden 2xl:flex items-center gap-1.5 text-[11px] font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-xl">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Firestore Aktif</span>
+                    </div>
+                    <button type="button" onclick="openPublicModeFromStudio()" class="bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white text-xs font-bold px-3 sm:px-4 py-2 rounded-xl shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5 active:scale-95">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Preview Penuh</span>
+                    </button>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav aria-label="Menu Utama Studio" class="w-full md:w-auto md:order-2 flex items-center justify-between md:justify-center gap-1 bg-slate-900/90 p-1 rounded-2xl border border-slate-700/70">
+                    <button type="button" onclick="switchStudioTab('projects')" id="tab-btn-projects" class="flex-1 md:flex-initial justify-center px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 bg-indigo-600 text-white shadow-sm">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <span>Proyek</span>
+                    </button>
+                    <button type="button" onclick="switchStudioTab('editor')" id="tab-btn-editor" class="flex-1 md:flex-initial justify-center px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/70 transition flex items-center gap-1.5 sm:gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Editor</span>
+                    </button>
+                    <button type="button" onclick="switchStudioTab('guests')" id="tab-btn-guests" class="flex-1 md:flex-initial justify-center px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/70 transition flex items-center gap-1.5 sm:gap-2">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Tamu &amp; RSVP</span>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 max-w-7xl 2xl:max-w-[1440px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 lg:py-8">
+
+            <!-- TAB 1: DAFTAR PROJECT UNDANGAN KLIEN -->
+            <section id="studio-tab-projects" class="space-y-6">
+                <div class="bg-gradient-to-r from-aquest-navy via-slate-800 to-indigo-950 rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-8 text-white shadow-xl relative overflow-hidden">
+                    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+                        <div class="max-w-2xl space-y-2">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider bg-white/10 text-cyan-200 px-3 py-1 rounded-full">
+                                <i class="fa-solid fa-sparkles"></i> AQUEST TECH Invitation Builder
+                            </span>
+                            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight">Kelola &amp; Buat Undangan Pernikahan Digital</h1>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Buat proyek undangan baru, kustomisasi detail acara, bagikan tautan personal tamu via WhatsApp, dan pantau konfirmasi kehadiran secara <em>real-time</em>.
+                            </p>
+                        </div>
+                        <button type="button" onclick="createNewProject()" class="shrink-0 bg-white text-aquest-navy hover:bg-cyan-50 font-bold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-plus-circle text-indigo-600"></i>
+                            <span>Buat Undangan Baru</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base sm:text-lg font-bold text-slate-800">Daftar Proyek Undangan</h2>
+                        <span id="active-project-badge" class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">Aktif: -</span>
+                    </div>
+                    <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 sm:gap-5"></div>
+                </div>
+            </section>
+
+            <!-- TAB 2: EDITOR UNDANGAN & LIVE PREVIEW -->
+            <section id="studio-tab-editor" class="hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                    <!-- Kolom Kiri: Form Editor Data Undangan -->
+                    <div class="lg:col-span-7 xl:col-span-8 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-6 lg:p-7 space-y-6 min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                            <div>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-800">Editor Konten Undangan</h2>
+                                <p class="text-xs text-slate-500">Perubahan langsung tampil di Live Preview di samping.</p>
+                            </div>
+                            <button type="button" onclick="saveCurrentProject()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5 active:scale-95">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>Simpan Perubahan</span>
+                            </button>
+                        </div>
+
+                        <!-- Sub-Tab Bagian Editor -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+                            <button type="button" onclick="switchEditorSubTab('mempelai')" id="subtab-btn-mempelai" class="py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition">
+                                Mempelai
+                            </button>
+                            <button type="button" onclick="switchEditorSubTab('acara')" id="subtab-btn-acara" class="py-2 px-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                                Jadwal &amp; Lokasi
+                            </button>
+                            <button type="button" onclick="switchEditorSubTab('cerita')" id="subtab-btn-cerita" class="py-2 px-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                                Foto &amp; Kutipan
+                            </button>
+                            <button type="button" onclick="switchEditorSubTab('hadiah')" id="subtab-btn-hadiah" class="py-2 px-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+                                Amplop Digital
+                            </button>
+                        </div>
+
+                        <!-- Grup 1: Mempelai -->
+                        <div id="editor-group-mempelai" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Panggilan Singkat (Cover)</label>
+                                    <input id="edit-coupleShort" type="text" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Slug / ID Undangan (URL)</label>
+                                    <input id="edit-slug" type="text" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
+                                <p class="text-xs font-bold uppercase tracking-wider text-indigo-700">Mempelai Wanita</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">Nama Lengkap Wanita</label>
+                                        <input id="edit-brideName" type="text" oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan Orang Tua</label>
+                                        <input id="edit-brideParents" type="text" oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
+                                <p class="text-xs font-bold uppercase tracking-wider text-indigo-700">Mempelai Pria</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">Nama Lengkap Pria</label>
+                                        <input id="edit-groomName" type="text" oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan Orang Tua</label>
+                                        <input id="edit-groomParents" type="text" oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grup 2: Jadwal & Lokasi -->
+                        <div id="editor-group-acara" class="hidden space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Teks Ribbon Tanggal Utama</label>
+                                    <input id="edit-dateRibbon" type="text" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Target Hitung Mundur (YYYY-MM-DDTHH:MM)</label>
+                                    <input id="edit-countdownTarget" type="datetime-local" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2.5">
+                                    <p class="text-xs font-bold text-slate-800">Akad Nikah</p>
+                                    <input id="edit-akadDate" type="text" placeholder="Tanggal Akad" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-akadTime" type="text" placeholder="Waktu Akad" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-akadVenue" type="text" placeholder="Tempat Akad" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-akadCity" type="text" placeholder="Kota Akad" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-2.5">
+                                    <p class="text-xs font-bold text-slate-800">Resepsi Pernikahan</p>
+                                    <input id="edit-resepsiDate" type="text" placeholder="Tanggal Resepsi" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-resepsiTime" type="text" placeholder="Waktu Resepsi" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-resepsiVenue" type="text" placeholder="Tempat Resepsi" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-resepsiCity" type="text" placeholder="Kota Resepsi" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap Lokasi Acara</label>
+                                <textarea id="edit-fullAddress" rows="2" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tautan Google Maps (Otomatis Update QR Code)</label>
+                                <input id="edit-mapsUrl" type="url" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                            </div>
+                        </div>
+
+                        <!-- Grup 3: Foto & Kutipan -->
+                        <div id="editor-group-cerita" class="hidden space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">URL Foto Utama Mempelai</label>
+                                <input id="edit-heroPhoto" type="url" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Galeri 1</label>
+                                    <input id="edit-gallery1" type="url" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Galeri 2</label>
+                                    <input id="edit-gallery2" type="url" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Galeri 3</label>
+                                    <input id="edit-gallery3" type="url" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Kutipan / Doa Pembuka</label>
+                                <textarea id="edit-quoteText" rows="3" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Grup 4: Amplop Digital -->
+                        <div id="editor-group-hadiah" class="hidden space-y-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
+                                <p class="text-xs font-bold text-slate-800">Rekening / E-Wallet 1</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <input id="edit-bank1Name" type="text" placeholder="Nama Bank / E-Wallet" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-bank1Number" type="text" placeholder="Nomor Rekening" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-bank1Holder" type="text" placeholder="Atas Nama" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
+                                <p class="text-xs font-bold text-slate-800">Rekening / E-Wallet 2</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <input id="edit-bank2Name" type="text" placeholder="Nama Bank / E-Wallet" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-bank2Number" type="text" placeholder="Nomor Rekening" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                    <input id="edit-bank2Holder" type="text" placeholder="Atas Nama" oninput="syncEditorToState()" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Live Preview Bingkai Ponsel -->
+                    <div class="lg:col-span-5 xl:col-span-4 flex flex-col items-center lg:sticky lg:top-24 min-w-0 w-full">
+                        <p class="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-1.5">
+                            <i class="fa-solid fa-mobile-screen-button text-indigo-600"></i>
+                            <span>Live Preview Mobile</span>
+                        </p>
+                        <div class="w-full max-w-[330px] sm:max-w-[360px] h-[560px] sm:h-[640px] xl:h-[680px] bg-slate-900 rounded-[38px] sm:rounded-[44px] p-2.5 sm:p-3 shadow-2xl border-4 border-slate-800 relative">
+                            <div class="w-24 sm:w-28 h-4 sm:h-5 bg-slate-900 rounded-b-2xl absolute top-2.5 sm:top-3 left-1/2 -translate-x-1/2 z-30"></div>
+                            <div id="live-preview-container" class="w-full h-full bg-boho-cream rounded-[28px] sm:rounded-[32px] overflow-y-auto overflow-x-hidden relative text-boho-brown"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: SEBAR TAMU WHATSAPP & REKAP RSVP -->
+            <section id="studio-tab-guests" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                    <!-- Generator Link Tamu & Kirim WhatsApp -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-sm space-y-4 min-w-0">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-800">Generator Link Tamu &amp; WhatsApp</h2>
+                            <p class="text-xs text-slate-500">Buat tautan undangan personal untuk setiap tamu.</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Tamu Undangan</label>
+                                <input id="guest-name-input" type="text" placeholder="Contoh: Budi Santoso & Keluarga" oninput="updateGuestLinkPreview()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp Tamu (Opsional, format 628...)</label>
+                                <input id="guest-wa-input" type="tel" placeholder="6281234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Tautan Personal Tamu</label>
+                                <div class="flex items-center gap-2">
+                                    <input id="guest-generated-link" type="text" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600">
+                                    <button type="button" onclick="copyGuestLink()" class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                                        Salin
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="button" onclick="sendWhatsAppInvitation()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-95">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>Kirim Undangan via WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Rekap RSVP Real-Time dari Firebase -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-4 sm:p-6 shadow-sm flex flex-col min-w-0">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-800">Rekap Kehadiran &amp; Ucapan (Real-Time)</h2>
+                                <p class="text-xs text-slate-500">Data otomatis masuk saat tamu mengisi form RSVP di undangan.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold">
+                                <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 sm:px-3 py-1 rounded-full">Hadir: <span id="admin-stat-hadir">0</span></span>
+                                <span class="bg-amber-50 text-amber-700 border border-amber-200 px-2.5 sm:px-3 py-1 rounded-full">Ragu: <span id="admin-stat-ragu">0</span></span>
+                                <span class="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 sm:px-3 py-1 rounded-full">Absen: <span id="admin-stat-absen">0</span></span>
+                            </div>
+                        </div>
+
+                        <div id="admin-rsvp-table" class="mt-4 space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+                            <p class="text-xs text-slate-400 text-center py-8">Memuat data tamu dari database...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer AQUEST TECH -->
+        <footer class="border-t border-slate-200 bg-white py-4 px-4 sm:px-6 text-center text-xs text-slate-500">
+            &copy; 2026 <strong class="text-aquest-navy">AQUEST TECH</strong> — Platform Undangan Pernikahan Digital.
+        </footer>
+    </div>
+
+
+    <!-- =====================================================================
+         MODE 2: TAMPILAN UNDANGAN PERNIKAHAN PUBLIK (FULLSCREEN / TAMU)
+    ====================================================================== -->
+    <div id="public-invitation-app" class="hidden bg-[#E5DCD5] text-boho-brown font-sans antialiased selection:bg-boho-rose selection:text-white min-h-screen w-full overflow-x-hidden">
+
+        <!-- Tombol Kembali ke Studio AQUEST TECH -->
+        <button id="back-to-studio-btn" type="button" onclick="returnToStudio()" class="fixed top-3 left-3 sm:top-4 sm:left-4 z-50 bg-aquest-navy/90 hover:bg-aquest-navy text-white text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-full shadow-lg backdrop-blur-md border border-white/20 flex items-center gap-2 transition">
+            <i class="fa-solid fa-arrow-left"></i> <span>Kembali ke AQUEST TECH</span>
+        </button>
+
+        <!-- Container Undangan Responsif di HP, Laptop & PC -->
+        <div id="invitation-template-root" class="w-full max-w-md md:max-w-2xl lg:max-w-3xl mx-auto bg-boho-cream min-h-screen shadow-2xl relative overflow-hidden">
+
+            <!-- 1. COVER UNDANGAN (OVERLAY PEMBUKA) -->
+            <div id="cover-modal" class="fixed inset-0 z-40 w-full max-w-md md:max-w-2xl lg:max-w-3xl mx-auto bg-boho-cream flex flex-col justify-between items-center text-center transition-all duration-1000 ease-in-out overflow-y-auto">
+                <div class="w-full relative pt-12 sm:pt-14 px-6">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-boho-brownLight mb-1">The Wedding Of</p>
+                    <h2 id="cover-couple-short" class="font-script text-4xl sm:text-5xl text-boho-roseDark mb-4">Ratu &amp; Roger</h2>
+                    <div class="w-44 h-44 sm:w-52 sm:h-52 mx-auto rounded-full overflow-hidden border-4 border-white shadow-xl">
+                        <img id="cover-photo-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Mempelai" onerror="this.src='https://placehold.co/400x400/F3E5DE/5A463E?text=Wedding'" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="px-6 py-6 space-y-3 max-w-md">
+                    <p class="text-xs text-boho-brownLight">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                    <div class="bg-white/85 backdrop-blur-sm border border-boho-rose/30 rounded-2xl px-5 py-3 shadow-sm">
+                        <p id="cover-guest-name" class="font-serif text-lg sm:text-xl font-bold text-boho-brown">Tamu Undangan</p>
+                    </div>
+                    <p class="text-[11px] text-boho-brownLight leading-relaxed">
+                        Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir dan memberikan doa restu pada acara pernikahan kami.
+                    </p>
+                </div>
+
+                <div class="pb-8 pt-2">
+                    <button type="button" onclick="openInvitation()" class="bg-boho-rose hover:bg-boho-roseDark text-white font-semibold text-xs sm:text-sm px-7 py-3 rounded-full shadow-lg shadow-boho-rose/30 transition flex items-center gap-2 active:scale-95">
+                        <i class="fa-regular fa-envelope-open"></i>
+                        <span>Buka Undangan</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- KONTEN UTAMA UNDANGAN -->
+            <main id="main-invitation-content" class="pb-24">
+                <!-- Hero Mempelai -->
+                <section class="relative bg-gradient-to-b from-boho-blush/80 to-boho-cream pt-14 pb-8 px-5 text-center">
+                    <div class="max-w-lg mx-auto">
+                        <div class="w-full max-w-sm mx-auto h-64 sm:h-72 rounded-3xl overflow-hidden shadow-md couple-fade-mask mb-4">
+                            <img id="pub-hero-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Pasangan Mempelai" onerror="this.src='https://placehold.co/600x400/F3E5DE/5A463E?text=Couple'" class="w-full h-full object-cover">
+                        </div>
+
+                        <p class="text-[11px] uppercase tracking-[0.22em] text-boho-brownLight">You&apos;re Invited to</p>
+                        <h1 class="font-script text-4xl sm:text-5xl text-boho-roseDark my-1">Our Wedding</h1>
+
+                        <div class="mt-4 space-y-1">
+                            <h2 id="pub-bride-name" class="font-serif text-xl sm:text-2xl font-bold text-boho-brown">Cut Ratu Meyriska, S.I.Kom.</h2>
+                            <p id="pub-bride-parents" class="text-xs text-boho-brownLight">Putri dari Bapak Ir. H. Suryadi &amp; Ibu Hj. Cut Suhartita</p>
+                        </div>
+
+                        <p class="font-script text-3xl text-boho-rose my-2">&amp;</p>
+
+                        <div class="space-y-1">
+                            <h2 id="pub-groom-name" class="font-serif text-xl sm:text-2xl font-bold text-boho-brown">Roger Danuarta, S.E.</h2>
+                            <p id="pub-groom-parents" class="text-xs text-boho-brownLight">Putra dari Bapak (Alm) Johnny Danuarta &amp; Ibu (Almh) Engraswati Atmadja</p>
+                        </div>
+
+                        <p id="pub-quote-text" class="mt-5 text-xs italic text-boho-brownLight bg-white/75 rounded-2xl p-4 border border-boho-rose/20 leading-relaxed">
+                            &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.&rdquo; (QS. Ar-Rum: 21)
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Save The Date & Countdown -->
+                <section id="section-acara" class="py-6 px-5 text-center space-y-5">
+                    <div>
+                        <p class="font-script text-2xl sm:text-3xl text-boho-roseDark mb-3">Save the Date</p>
+                        <div class="inline-block ribbon-banner px-6 py-2 rounded-md font-serif font-bold text-xs sm:text-sm shadow-sm">
+                            <span id="pub-date-ribbon">Minggu, 25 Agustus 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Countdown -->
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+                        <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-sm border border-boho-rose/20">
+                            <div id="cd-days" class="font-serif text-lg sm:text-2xl font-bold text-boho-roseDark">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-boho-brownLight">Hari</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-sm border border-boho-rose/20">
+                            <div id="cd-hours" class="font-serif text-lg sm:text-2xl font-bold text-boho-roseDark">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-boho-brownLight">Jam</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-sm border border-boho-rose/20">
+                            <div id="cd-minutes" class="font-serif text-lg sm:text-2xl font-bold text-boho-roseDark">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-boho-brownLight">Menit</div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-2.5 sm:p-3 shadow-sm border border-boho-rose/20">
+                            <div id="cd-seconds" class="font-serif text-lg sm:text-2xl font-bold text-boho-roseDark">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-boho-brownLight">Detik</div>
+                        </div>
+                    </div>
+
+                    <!-- Akad & Resepsi -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto text-left">
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-boho-rose/20 space-y-1">
+                            <h3 class="font-serif text-base font-bold text-boho-roseDark text-center pb-1 border-b border-boho-blush">Akad Nikah</h3>
+                            <p id="pub-akad-date" class="text-xs font-semibold text-boho-brown pt-1">Sabtu, 17 Agustus 2026</p>
+                            <p id="pub-akad-time" class="text-xs text-boho-brownLight">16.00 - 20.00 WIB</p>
+                            <p id="pub-akad-venue" class="text-xs font-medium text-boho-brown">Masjid Nurul Huda</p>
+                            <p id="pub-akad-city" class="text-xs text-boho-brownLight">Jakarta</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-boho-rose/20 space-y-1">
+                            <h3 class="font-serif text-base font-bold text-boho-roseDark text-center pb-1 border-b border-boho-blush">Resepsi Pernikahan</h3>
+                            <p id="pub-resepsi-date" class="text-xs font-semibold text-boho-brown pt-1">Minggu, 25 Agustus 2026</p>
+                            <p id="pub-resepsi-time" class="text-xs text-boho-brownLight">19.00 - 21.00 WIB</p>
+                            <p id="pub-resepsi-venue" class="text-xs font-medium text-boho-brown">The Ritz-Carlton</p>
+                            <p id="pub-resepsi-city" class="text-xs text-boho-brownLight">Jakarta</p>
+                        </div>
+                    </div>
+
+                    <!-- Lokasi & QR Code -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-boho-rose/20 max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                        <div id="qrcode-container" class="p-2 bg-white rounded-xl border border-slate-200 shrink-0 flex items-center justify-center"></div>
+                        <div class="space-y-2 flex-1">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-boho-roseDark">Lokasi Acara</p>
+                            <p id="pub-full-address" class="text-xs text-boho-brown leading-relaxed">Jl. DR. Ide Anak Agung Gde Agung, Mega Kuningan, Jakarta</p>
+                            <a id="pub-maps-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-boho-rose hover:bg-boho-roseDark text-white text-xs font-semibold px-4 py-2 rounded-full transition">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Buka Google Maps</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Galeri Foto -->
+                <section id="section-galeri" class="py-6 px-5 space-y-4">
+                    <h2 class="font-serif text-xl font-bold text-center text-boho-roseDark">Galeri Momen Bahagia</h2>
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-xl mx-auto">
+                        <img id="pub-gallery-1" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="Galeri 1" onerror="this.src='https://placehold.co/300x300/F3E5DE/5A463E?text=Foto+1'" class="w-full h-28 sm:h-40 object-cover rounded-xl shadow-sm">
+                        <img id="pub-gallery-2" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="Galeri 2" onerror="this.src='https://placehold.co/300x300/F3E5DE/5A463E?text=Foto+2'" class="w-full h-28 sm:h-40 object-cover rounded-xl shadow-sm">
+                        <img id="pub-gallery-3" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80" alt="Galeri 3" onerror="this.src='https://placehold.co/300x300/F3E5DE/5A463E?text=Foto+3'" class="w-full h-28 sm:h-40 object-cover rounded-xl shadow-sm">
+                    </div>
+                </section>
+
+                <!-- Amplop Digital -->
+                <section id="section-hadiah" class="py-6 px-5 space-y-4">
+                    <div class="text-center max-w-md mx-auto">
+                        <h2 class="font-serif text-xl font-bold text-boho-roseDark">Wedding Gift</h2>
+                        <p class="text-xs text-boho-brownLight mt-1">Kehadiran dan doa restu Anda merupakan kado terindah bagi kami.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-xl mx-auto">
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-boho-rose/20 space-y-1.5">
+                            <p id="pub-bank1-name" class="text-xs font-bold uppercase tracking-wider text-boho-roseDark">BCA</p>
+                            <p id="pub-bank1-number" class="font-mono text-sm font-bold text-boho-brown">1234567890</p>
+                            <p id="pub-bank1-holder" class="text-xs text-boho-brownLight">a.n. Cut Ratu Meyriska</p>
+                            <button type="button" onclick="copyTextValue(document.getElementById('pub-bank1-number').textContent, 'Nomor rekening 1 disalin')" class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold bg-boho-blush hover:bg-boho-rose/30 text-boho-brown px-3 py-1.5 rounded-full transition">
+                                <i class="fa-regular fa-copy"></i> Salin No. Rekening
+                            </button>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-boho-rose/20 space-y-1.5">
+                            <p id="pub-bank2-name" class="text-xs font-bold uppercase tracking-wider text-boho-roseDark">Mandiri</p>
+                            <p id="pub-bank2-number" class="font-mono text-sm font-bold text-boho-brown">0987654321</p>
+                            <p id="pub-bank2-holder" class="text-xs text-boho-brownLight">a.n. Roger Danuarta</p>
+                            <button type="button" onclick="copyTextValue(document.getElementById('pub-bank2-number').textContent, 'Nomor rekening 2 disalin')" class="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold bg-boho-blush hover:bg-boho-rose/30 text-boho-brown px-3 py-1.5 rounded-full transition">
+                                <i class="fa-regular fa-copy"></i> Salin No. Rekening
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RSVP & Ucapan Doa Restu -->
+                <section id="section-rsvp" class="py-6 px-5 space-y-5">
+                    <div class="max-w-xl mx-auto bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-boho-rose/20 space-y-4">
+                        <div class="text-center">
+                            <h2 class="font-serif text-xl font-bold text-boho-roseDark">RSVP &amp; Ucapan</h2>
+                            <p class="text-xs text-boho-brownLight">Konfirmasi kehadiran serta kirimkan doa terbaik Anda.</p>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2">
+                                <div id="pub-stat-hadir" class="text-sm font-bold text-emerald-700">0</div>
+                                <div class="text-[10px] text-emerald-600 font-medium">Hadir</div>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-2">
+                                <div id="pub-stat-ragu" class="text-sm font-bold text-amber-700">0</div>
+                                <div class="text-[10px] text-amber-600 font-medium">Masih Ragu</div>
+                            </div>
+                            <div class="bg-rose-50 border border-rose-200 rounded-xl p-2">
+                                <div id="pub-stat-absen" class="text-sm font-bold text-rose-700">0</div>
+                                <div class="text-[10px] text-rose-600 font-medium">Berhalangan</div>
+                            </div>
+                        </div>
+
+                        <form id="rsvp-form" onsubmit="submitRsvpWish(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-boho-brown mb-1">Nama Anda</label>
+                                <input id="rsvp-name" type="text" required placeholder="Masukkan nama lengkap" class="w-full px-3.5 py-2.5 rounded-xl border border-boho-rose/30 text-sm focus:outline-none focus:border-boho-roseDark">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-boho-brown mb-1">Konfirmasi Kehadiran</label>
+                                    <select id="rsvp-status" onchange="handleRsvpStatusChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-boho-rose/30 text-sm bg-white focus:outline-none focus:border-boho-roseDark">
+                                        <option value="Hadir">Hadir</option>
+                                        <option value="Masih Ragu">Masih Ragu</option>
+                                        <option value="Berhalangan">Berhalangan</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-boho-brown mb-1">Jumlah Tamu</label>
+                                    <select id="rsvp-guests" class="w-full px-3.5 py-2.5 rounded-xl border border-boho-rose/30 text-sm bg-white focus:outline-none focus:border-boho-roseDark">
+                                        <option value="1">1 Orang</option>
+                                        <option value="2">2 Orang</option>
+                                        <option value="3">3 Orang</option>
+                                        <option value="4">4 Orang</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-boho-brown mb-1">Ucapan &amp; Doa Restu</label>
+                                <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan ucapan hangat untuk kedua mempelai..." class="w-full px-3.5 py-2.5 rounded-xl border border-boho-rose/30 text-sm focus:outline-none focus:border-boho-roseDark"></textarea>
+                            </div>
+
+                            <button type="submit" id="rsvp-submit-btn" class="w-full bg-boho-rose hover:bg-boho-roseDark text-white font-bold text-sm py-3 rounded-xl shadow-md transition active:scale-95">
+                                Kirim Ucapan &amp; RSVP
+                            </button>
+                        </form>
+
+                        <div id="rsvp-wishes-list" class="space-y-2.5 pt-3 border-t border-boho-blush max-h-80 overflow-y-auto">
+                            <p class="text-xs text-center text-boho-brownLight py-4">Memuat ucapan...</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- NAVIGASI BAWAH -->
+            <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-[400px] md:max-w-[460px] bg-boho-brown/95 backdrop-blur-md text-boho-cream rounded-full px-4 py-2.5 shadow-xl border border-white/10">
+                <div class="flex items-center justify-around text-[10px] font-medium">
+                    <a href="#section-acara" class="flex flex-col items-center gap-0.5 hover:text-boho-blush transition">
+                        <i class="fa-regular fa-calendar-check text-sm"></i>
+                        <span>Acara</span>
+                    </a>
+                    <a href="#section-galeri" class="flex flex-col items-center gap-0.5 hover:text-boho-blush transition">
+                        <i class="fa-regular fa-images text-sm"></i>
+                        <span>Galeri</span>
+                    </a>
+                    <a href="#section-hadiah" class="flex flex-col items-center gap-0.5 hover:text-boho-blush transition">
+                        <i class="fa-solid fa-gift text-sm"></i>
+                        <span>Amplop</span>
+                    </a>
+                    <a href="#section-rsvp" class="flex flex-col items-center gap-0.5 hover:text-boho-blush transition">
+                        <i class="fa-regular fa-comment-dots text-sm"></i>
+                        <span>RSVP</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         FIREBASE FIRESTORE INTEGRATION & AQUEST TECH APPLICATION LOGIC
+    ====================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDkpN6HFTVzfVnrfRuWJtlLTaI00_hTHkw",
+            authDomain: "undangan-web-e7a4f.firebaseapp.com",
+            projectId: "undangan-web-e7a4f",
+            storageBucket: "undangan-web-e7a4f.firebasestorage.app",
+            messagingSenderId: "1182088493",
+            appId: "1:1182088493:web:1e35978173d876371527a4",
+            measurementId: "G-97V2XFK4F0"
+        };
+
+        const appId = typeof __app_id !== "undefined" ? __app_id : "aquest-tech-wedding";
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let unsubscribeRsvp = null;
+
+        // Data proyek default AQUEST TECH
+        const defaultProjects = [
+            {
+                id: "ratu-roger",
+                slug: "ratu-roger",
+                coupleShort: "Ratu & Roger",
+                brideName: "Cut Ratu Meyriska, S.I.Kom.",
+                brideParents: "Putri dari Bapak Ir. H. Suryadi & Ibu Hj. Cut Suhartita",
+                groomName: "Roger Danuarta, S.E.",
+                groomParents: "Putra dari Bapak (Alm) Johnny Danuarta & Ibu (Almh) Engraswati Atmadja",
+                dateRibbon: "Minggu, 25 Agustus 2026",
+                countdownTarget: "2026-08-25T19:00",
+                akadDate: "Sabtu, 17 Agustus 2026",
+                akadTime: "16.00 - 20.00 WIB",
+                akadVenue: "Masjid Nurul Huda",
+                akadCity: "Jakarta",
+                resepsiDate: "Minggu, 25 Agustus 2026",
+                resepsiTime: "19.00 - 21.00 WIB",
+                resepsiVenue: "The Ritz-Carlton",
+                resepsiCity: "Jakarta",
+                fullAddress: "Jl. DR. Ide Anak Agung Gde Agung, Mega Kuningan, Jakarta",
+                mapsUrl: "https://maps.google.com/?q=The+Ritz+Carlton+Jakarta+Mega+Kuningan",
+                heroPhoto: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+                gallery1: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
+                gallery2: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80",
+                gallery3: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80",
+                quoteText: "“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.” (QS. Ar-Rum: 21)",
+                bank1Name: "BCA",
+                bank1Number: "1234567890",
+                bank1Holder: "a.n. Cut Ratu Meyriska",
+                bank2Name: "Mandiri",
+                bank2Number: "0987654321",
+                bank2Holder: "a.n. Roger Danuarta"
+            },
+            {
+                id: "nadia-arkan",
+                slug: "nadia-arkan",
+                coupleShort: "Nadia & Arkan",
+                brideName: "Nadia Kusuma Putri, S.Psi.",
+                brideParents: "Putri dari Bapak H. Hendrawan & Ibu Hj. Ratna Sari",
+                groomName: "Arkan Ramadhan, S.T.",
+                groomParents: "Putra dari Bapak Bambang Wijaya & Ibu Sri Wahyuni",
+                dateRibbon: "Sabtu, 14 November 2026",
+                countdownTarget: "2026-11-14T10:00",
+                akadDate: "Sabtu, 14 November 2026",
+                akadTime: "08.00 - 10.00 WIB",
+                akadVenue: "Masjid Agung Al-Azhar",
+                akadCity: "Jakarta Selatan",
+                resepsiDate: "Sabtu, 14 November 2026",
+                resepsiTime: "11.30 - 14.30 WIB",
+                resepsiVenue: "Balai Kartini",
+                resepsiCity: "Jakarta Selatan",
+                fullAddress: "Jl. Gatot Subroto Kav. 37, Kuningan, Jakarta Selatan",
+                mapsUrl: "https://maps.google.com/?q=Balai+Kartini+Jakarta",
+                heroPhoto: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=80",
+                gallery1: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+                gallery2: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80",
+                gallery3: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80",
+                quoteText: "“Cinta sejati bukan tentang menemukan seseorang yang sempurna, melainkan belajar melihat ketidaksempurnaan menjadi sempurna.”",
+                bank1Name: "BNI",
+                bank1Number: "1122334455",
+                bank1Holder: "a.n. Nadia Kusuma Putri",
+                bank2Name: "GoPay",
+                bank2Number: "081298765432",
+                bank2Holder: "a.n. Arkan Ramadhan"
+            }
+        ];
+
+        const state = {
+            projects: JSON.parse(JSON.stringify(defaultProjects)),
+            activeProjectId: "ratu-roger",
+            guestName: "Tamu Undangan"
+        };
+
+        function getActiveProject() {
+            return state.projects.find((p) => p.id === state.activeProjectId) || state.projects[0];
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById("toast-notification");
+            const msgEl = document.getElementById("toast-message");
+            const iconEl = document.getElementById("toast-icon");
+            if (!toast || !msgEl || !iconEl) return;
+
+            msgEl.textContent = message;
+            iconEl.className = isError
+                ? "fa-solid fa-circle-exclamation text-rose-400 text-base"
+                : "fa-solid fa-circle-check text-emerald-400 text-base";
+
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 3000);
+        }
+
+        window.copyTextValue = function (text, successMsg = "Berhasil disalin") {
+            if (!text) return;
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast(successMsg);
+            } catch (err) {
+                showToast("Gagal menyalin teks", true);
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        };
+
+        // Autentikasi Firebase terlebih dahulu sebelum akses Firestore
+        async function initFirebaseAuth() {
+            const setStatus = (mode) => {
+                const statusEl = document.getElementById("cloud-status");
+                if (!statusEl) return;
+                if (mode === "firestore") {
+                    statusEl.className = "hidden 2xl:flex items-center gap-1.5 text-[11px] font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-xl";
+                    statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Firestore Aktif</span>';
+                } else {
+                    statusEl.className = "hidden 2xl:flex items-center gap-1.5 text-[11px] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/25 px-3 py-1.5 rounded-xl";
+                    statusEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Mode Lokal</span>';
+                }
+            };
+
+            let signedIn = false;
+
+            if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                try {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                    signedIn = true;
+                } catch (customTokenErr) {
+                    console.warn("Custom token sign-in skipped:", customTokenErr?.code || customTokenErr);
+                }
+            }
+
+            if (!signedIn) {
+                try {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                    signedIn = true;
+                } catch (anonErr) {
+                    // auth/configuration-not-found terjadi jika Firebase Authentication belum diinisialisasi di console
+                    console.warn("Anonymous sign-in unavailable, continuing with Firestore direct:", anonErr?.code || anonErr);
+                }
+            }
+
+            try {
+                subscribeRsvpForProject(getActiveProject().id);
+                setStatus(signedIn ? "firestore" : "local");
+            } catch (firestoreErr) {
+                console.error("Firestore init error:", firestoreErr);
+                setStatus("local");
+            }
+        }
+
+        function subscribeRsvpForProject(projectId) {
+            if (unsubscribeRsvp) {
+                unsubscribeRsvp();
+                unsubscribeRsvp = null;
+            }
+
+            const rsvpCollection = collection(db, "artifacts", appId, "public", "data", `rsvp_${projectId}`);
+            unsubscribeRsvp = onSnapshot(
+                rsvpCollection,
+                (snapshot) => {
+                    const items = [];
+                    snapshot.forEach((docSnap) => {
+                        items.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    renderRsvpData(items);
+                },
+                (error) => {
+                    console.error("Firestore onSnapshot error:", error);
+                }
+            );
+        }
+
+        function renderRsvpData(items) {
+            let hadirCount = 0;
+            let raguCount = 0;
+            let absenCount = 0;
+
+            items.forEach((item) => {
+                const pax = parseInt(item.guests, 10) || 1;
+                if (item.status === "Hadir") hadirCount += pax;
+                else if (item.status === "Masih Ragu") raguCount += pax;
+                else absenCount += pax;
+            });
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = String(val);
+            };
+
+            setText("pub-stat-hadir", hadirCount);
+            setText("pub-stat-ragu", raguCount);
+            setText("pub-stat-absen", absenCount);
+            setText("admin-stat-hadir", hadirCount);
+            setText("admin-stat-ragu", raguCount);
+            setText("admin-stat-absen", absenCount);
+
+            const publicList = document.getElementById("rsvp-wishes-list");
+            const adminTable = document.getElementById("admin-rsvp-table");
+
+            if (!items.length) {
+                if (publicList) publicList.innerHTML = '<p class="text-xs text-center text-boho-brownLight py-4">Belum ada ucapan. Jadilah yang pertama mengirimkan doa restu!</p>';
+                if (adminTable) adminTable.innerHTML = '<p class="text-xs text-center text-slate-400 py-8">Belum ada data RSVP untuk proyek ini.</p>';
+                return;
+            }
+
+            const badgeClass = (status) => {
+                if (status === "Hadir") return "bg-emerald-100 text-emerald-800";
+                if (status === "Masih Ragu") return "bg-amber-100 text-amber-800";
+                return "bg-rose-100 text-rose-800";
+            };
+
+            if (publicList) {
+                publicList.innerHTML = items.map((item) => {
+                    const safeName = escapeHtml(item.name || "Tamu");
+                    const safeMsg = escapeHtml(item.message || "");
+                    const safeStatus = escapeHtml(item.status || "Hadir");
+                    return `
+                        <div class="p-3 rounded-2xl bg-boho-cream border border-boho-rose/15 space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-boho-brown">${safeName}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeClass(item.status)}">${safeStatus}</span>
+                            </div>
+                            <p class="text-xs text-boho-brownLight leading-relaxed">${safeMsg}</p>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            if (adminTable) {
+                adminTable.innerHTML = items.map((item) => {
+                    const safeName = escapeHtml(item.name || "Tamu");
+                    const safeMsg = escapeHtml(item.message || "");
+                    const safeStatus = escapeHtml(item.status || "Hadir");
+                    const pax = parseInt(item.guests, 10) || 1;
+                    return `
+                        <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 space-y-1.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs sm:text-sm font-bold text-slate-800">${safeName}</span>
+                                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeClass(item.status)}">${safeStatus} (${pax} org)</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">${safeMsg}</p>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        window.handleRsvpStatusChange = function () {
+            const statusEl = document.getElementById("rsvp-status");
+            const guestsEl = document.getElementById("rsvp-guests");
+            if (!statusEl || !guestsEl) return;
+            if (statusEl.value === "Berhalangan") {
+                guestsEl.value = "1";
+                guestsEl.disabled = true;
+            } else {
+                guestsEl.disabled = false;
+            }
+        };
+
+        window.submitRsvpWish = async function (event) {
+            event.preventDefault();
+            const nameInput = document.getElementById("rsvp-name");
+            const statusInput = document.getElementById("rsvp-status");
+            const guestsInput = document.getElementById("rsvp-guests");
+            const messageInput = document.getElementById("rsvp-message");
+            const submitBtn = document.getElementById("rsvp-submit-btn");
+
+            const payload = {
+                name: (nameInput?.value || "").trim(),
+                status: statusInput?.value || "Hadir",
+                guests: statusInput?.value === "Berhalangan" ? 0 : (parseInt(guestsInput?.value, 10) || 1),
+                message: (messageInput?.value || "").trim(),
+                createdAt: Date.now()
+            };
+
+            if (!payload.name || !payload.message) {
+                showToast("Mohon lengkapi nama dan ucapan.", true);
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            try {
+                const project = getActiveProject();
+                const rsvpCollection = collection(db, "artifacts", appId, "public", "data", `rsvp_${project.id}`);
+                await addDoc(rsvpCollection, payload);
+                if (messageInput) messageInput.value = "";
+                showToast("Terima kasih! Ucapan & RSVP Anda telah terkirim.");
+            } catch (err) {
+                console.error("Gagal menyimpan RSVP:", err);
+                showToast("Gagal mengirim RSVP ke database.", true);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        };
+
+        // Navigasi Tab Studio
+        window.switchStudioTab = function (tabName) {
+            const tabs = ["projects", "editor", "guests"];
+            tabs.forEach((t) => {
+                const section = document.getElementById(`studio-tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (section) section.classList.toggle("hidden", t !== tabName);
+                if (btn) {
+                    if (t === tabName) {
+                        btn.className = "flex-1 md:flex-initial justify-center px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold transition flex items-center gap-1.5 sm:gap-2 bg-indigo-600 text-white shadow-sm";
+                    } else {
+                        btn.className = "flex-1 md:flex-initial justify-center px-2.5 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/70 transition flex items-center gap-1.5 sm:gap-2";
+                    }
+                }
+            });
+            if (tabName === "editor") {
+                populateEditorFromProject(getActiveProject());
+                renderLivePreview();
+            } else if (tabName === "guests") {
+                updateGuestLinkPreview();
+            }
+        };
+
+        window.switchEditorSubTab = function (subTab) {
+            const groups = ["mempelai", "acara", "cerita", "hadiah"];
+            groups.forEach((g) => {
+                const groupEl = document.getElementById(`editor-group-${g}`);
+                const btnEl = document.getElementById(`subtab-btn-${g}`);
+                if (groupEl) groupEl.classList.toggle("hidden", g !== subTab);
+                if (btnEl) {
+                    btnEl.className = g === subTab
+                        ? "py-2 px-2.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition"
+                        : "py-2 px-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+                }
+            });
+        };
+
+        window.createNewProject = function () {
+            const idx = state.projects.length + 1;
+            const newId = `undangan-${Date.now().toString().slice(-5)}`;
+            const base = JSON.parse(JSON.stringify(defaultProjects[0]));
+            const newProj = {
+                ...base,
+                id: newId,
+                slug: newId,
+                coupleShort: `Mempelai ${idx}`,
+                brideName: `Mempelai Wanita ${idx}`,
+                groomName: `Mempelai Pria ${idx}`
+            };
+            state.projects.push(newProj);
+            state.activeProjectId = newProj.id;
+            renderProjectsGrid();
+            populateEditorFromProject(newProj);
+            switchStudioTab("editor");
+            subscribeRsvpForProject(newProj.id);
+            showToast("Proyek undangan baru dibuat!");
+        };
+
+        window.selectProject = function (projectId) {
+            state.activeProjectId = projectId;
+            renderProjectsGrid();
+            populateEditorFromProject(getActiveProject());
+            subscribeRsvpForProject(projectId);
+            updateGuestLinkPreview();
+            showToast("Proyek aktif diperbarui.");
+        };
+
+        window.deleteProject = function (projectId, event) {
+            if (event) event.stopPropagation();
+            if (state.projects.length <= 1) {
+                showToast("Minimal harus ada 1 proyek aktif.", true);
+                return;
+            }
+            state.projects = state.projects.filter((p) => p.id !== projectId);
+            if (state.activeProjectId === projectId) {
+                state.activeProjectId = state.projects[0].id;
+            }
+            renderProjectsGrid();
+            subscribeRsvpForProject(getActiveProject().id);
+            showToast("Proyek dihapus.");
+        };
+
+        function populateEditorFromProject(p) {
+            const setVal = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.value = val || "";
+            };
+            setVal("edit-coupleShort", p.coupleShort);
+            setVal("edit-slug", p.slug);
+            setVal("edit-brideName", p.brideName);
+            setVal("edit-brideParents", p.brideParents);
+            setVal("edit-groomName", p.groomName);
+            setVal("edit-groomParents", p.groomParents);
+            setVal("edit-dateRibbon", p.dateRibbon);
+            setVal("edit-countdownTarget", p.countdownTarget);
+            setVal("edit-akadDate", p.akadDate);
+            setVal("edit-akadTime", p.akadTime);
+            setVal("edit-akadVenue", p.akadVenue);
+            setVal("edit-akadCity", p.akadCity);
+            setVal("edit-resepsiDate", p.resepsiDate);
+            setVal("edit-resepsiTime", p.resepsiTime);
+            setVal("edit-resepsiVenue", p.resepsiVenue);
+            setVal("edit-resepsiCity", p.resepsiCity);
+            setVal("edit-fullAddress", p.fullAddress);
+            setVal("edit-mapsUrl", p.mapsUrl);
+            setVal("edit-heroPhoto", p.heroPhoto);
+            setVal("edit-gallery1", p.gallery1);
+            setVal("edit-gallery2", p.gallery2);
+            setVal("edit-gallery3", p.gallery3);
+            setVal("edit-quoteText", p.quoteText);
+            setVal("edit-bank1Name", p.bank1Name);
+            setVal("edit-bank1Number", p.bank1Number);
+            setVal("edit-bank1Holder", p.bank1Holder);
+            setVal("edit-bank2Name", p.bank2Name);
+            setVal("edit-bank2Number", p.bank2Number);
+            setVal("edit-bank2Holder", p.bank2Holder);
+        }
+
+        window.syncEditorToState = function () {
+            const p = getActiveProject();
+            const getVal = (id) => document.getElementById(id)?.value ?? "";
+
+            p.coupleShort = getVal("edit-coupleShort") || p.coupleShort;
+            p.slug = (getVal("edit-slug") || p.id).trim().toLowerCase().replace(/\s+/g, "-");
+            p.brideName = getVal("edit-brideName");
+            p.brideParents = getVal("edit-brideParents");
+            p.groomName = getVal("edit-groomName");
+            p.groomParents = getVal("edit-groomParents");
+            p.dateRibbon = getVal("edit-dateRibbon");
+            p.countdownTarget = getVal("edit-countdownTarget");
+            p.akadDate = getVal("edit-akadDate");
+            p.akadTime = getVal("edit-akadTime");
+            p.akadVenue = getVal("edit-akadVenue");
+            p.akadCity = getVal("edit-akadCity");
+            p.resepsiDate = getVal("edit-resepsiDate");
+            p.resepsiTime = getVal("edit-resepsiTime");
+            p.resepsiVenue = getVal("edit-resepsiVenue");
+            p.resepsiCity = getVal("edit-resepsiCity");
+            p.fullAddress = getVal("edit-fullAddress");
+            p.mapsUrl = getVal("edit-mapsUrl");
+            p.heroPhoto = getVal("edit-heroPhoto");
+            p.gallery1 = getVal("edit-gallery1");
+            p.gallery2 = getVal("edit-gallery2");
+            p.gallery3 = getVal("edit-gallery3");
+            p.quoteText = getVal("edit-quoteText");
+            p.bank1Name = getVal("edit-bank1Name");
+            p.bank1Number = getVal("edit-bank1Number");
+            p.bank1Holder = getVal("edit-bank1Holder");
+            p.bank2Name = getVal("edit-bank2Name");
+            p.bank2Number = getVal("edit-bank2Number");
+            p.bank2Holder = getVal("edit-bank2Holder");
+
+            renderProjectsGrid();
+            applyProjectToInvitation(p);
+            renderLivePreview();
+            updateGuestLinkPreview();
+        };
+
+        window.saveCurrentProject = function () {
+            syncEditorToState();
+            showToast("Perubahan undangan berhasil disimpan.");
+        };
+
+        function renderProjectsGrid() {
+            const grid = document.getElementById("projects-grid");
+            const activeBadge = document.getElementById("active-project-badge");
+            const activeProj = getActiveProject();
+
+            if (activeBadge && activeProj) {
+                activeBadge.textContent = `Aktif: ${activeProj.coupleShort}`;
+            }
+            if (!grid) return;
+
+            grid.innerHTML = state.projects.map((proj) => {
+                const isSelected = proj.id === state.activeProjectId;
+                return `
+                    <div onclick="selectProject('${proj.id}')" class="cursor-pointer rounded-2xl border p-4 transition flex flex-col justify-between gap-4 ${
+                        isSelected
+                            ? "bg-white border-indigo-500 ring-2 ring-indigo-500/20 shadow-md"
+                            : "bg-white border-slate-200/80 hover:border-indigo-300 shadow-sm"
+                    }">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                                    isSelected ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-600"
+                                }">${isSelected ? "Aktif" : "Proyek"}</span>
+                                ${state.projects.length > 1 ? `
+                                    <button type="button" onclick="deleteProject('${proj.id}', event)" title="Hapus proyek" class="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition">
+                                        <i class="fa-regular fa-trash-can text-xs"></i>
+                                    </button>
+                                ` : ""}
+                            </div>
+                            <h3 class="font-serif text-lg font-bold text-slate-800">${escapeHtml(proj.coupleShort)}</h3>
+                            <p class="text-xs text-slate-500 line-clamp-1">${escapeHtml(proj.brideName)} &amp; ${escapeHtml(proj.groomName)}</p>
+                            <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span>${escapeHtml(proj.dateRibbon)}</span>
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                            <button type="button" onclick="event.stopPropagation(); selectProject('${proj.id}'); switchStudioTab('editor');" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2 rounded-xl transition">
+                                Edit
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); selectProject('${proj.id}'); openPublicModeFromStudio();" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-2 rounded-xl transition">
+                                Buka Web
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function applyProjectToInvitation(p) {
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val || "";
+            };
+            const setImg = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val) el.src = val;
+            };
+
+            setText("cover-couple-short", p.coupleShort);
+            setText("cover-guest-name", state.guestName);
+            setImg("cover-photo-img", p.heroPhoto);
+            setImg("pub-hero-photo", p.heroPhoto);
+
+            setText("pub-bride-name", p.brideName);
+            setText("pub-bride-parents", p.brideParents);
+            setText("pub-groom-name", p.groomName);
+            setText("pub-groom-parents", p.groomParents);
+            setText("pub-quote-text", p.quoteText);
+            setText("pub-date-ribbon", p.dateRibbon);
+
+            setText("pub-akad-date", p.akadDate);
+            setText("pub-akad-time", p.akadTime);
+            setText("pub-akad-venue", p.akadVenue);
+            setText("pub-akad-city", p.akadCity);
+
+            setText("pub-resepsi-date", p.resepsiDate);
+            setText("pub-resepsi-time", p.resepsiTime);
+            setText("pub-resepsi-venue", p.resepsiVenue);
+            setText("pub-resepsi-city", p.resepsiCity);
+
+            setText("pub-full-address", p.fullAddress);
+            const mapsLink = document.getElementById("pub-maps-link");
+            if (mapsLink) mapsLink.href = p.mapsUrl || "https://maps.google.com";
+
+            setImg("pub-gallery-1", p.gallery1);
+            setImg("pub-gallery-2", p.gallery2);
+            setImg("pub-gallery-3", p.gallery3);
+
+            setText("pub-bank1-name", p.bank1Name);
+            setText("pub-bank1-number", p.bank1Number);
+            setText("pub-bank1-holder", p.bank1Holder);
+
+            setText("pub-bank2-name", p.bank2Name);
+            setText("pub-bank2-number", p.bank2Number);
+            setText("pub-bank2-holder", p.bank2Holder);
+
+            renderQrCode(p.mapsUrl || "https://maps.google.com");
+            updateCountdown();
+        }
+
+        function renderQrCode(url) {
+            const container = document.getElementById("qrcode-container");
+            if (!container || typeof QRCode === "undefined") return;
+            container.innerHTML = "";
+            try {
+                new QRCode(container, {
+                    text: url,
+                    width: 84,
+                    height: 84,
+                    colorDark: "#5A463E",
+                    colorLight: "#FFFFFF",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } catch (err) {
+                container.innerHTML = '<span class="text-[10px] text-slate-400">QR</span>';
+            }
+        }
+
+        function updateCountdown() {
+            const p = getActiveProject();
+            const targetTime = new Date(p.countdownTarget || "2026-08-25T19:00").getTime();
+            const now = Date.now();
+            const diff = Math.max(0, targetTime - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            const pad = (n) => String(n).padStart(2, "0");
+            const setEl = (id, v) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = pad(v);
+            };
+            setEl("cd-days", days);
+            setEl("cd-hours", hours);
+            setEl("cd-minutes", minutes);
+            setEl("cd-seconds", seconds);
+        }
+
+        function renderLivePreview() {
+            const previewContainer = document.getElementById("live-preview-container");
+            const p = getActiveProject();
+            if (!previewContainer || !p) return;
+
+            previewContainer.innerHTML = `
+                <div class="p-4 text-center space-y-3 pt-8">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-boho-brownLight">The Wedding Of</p>
+                    <h3 class="font-script text-3xl text-boho-roseDark">${escapeHtml(p.coupleShort)}</h3>
+                    <div class="w-36 h-36 mx-auto rounded-2xl overflow-hidden shadow">
+                        <img src="${escapeHtml(p.heroPhoto)}" alt="Preview" onerror="this.src='https://placehold.co/300x300/F3E5DE/5A463E?text=Wedding'" class="w-full h-full object-cover">
+                    </div>
+                    <div class="pt-1 space-y-0.5">
+                        <p class="font-serif text-sm font-bold text-boho-brown">${escapeHtml(p.brideName)}</p>
+                        <p class="font-script text-xl text-boho-rose">&amp;</p>
+                        <p class="font-serif text-sm font-bold text-boho-brown">${escapeHtml(p.groomName)}</p>
+                    </div>
+                    <div class="inline-block ribbon-banner px-4 py-1 rounded text-[11px] font-semibold">
+                        ${escapeHtml(p.dateRibbon)}
+                    </div>
+                    <div class="bg-white/90 rounded-2xl p-3 text-left space-y-2 border border-boho-rose/20">
+                        <div>
+                            <p class="text-[11px] font-bold text-boho-roseDark">Akad &amp; Resepsi</p>
+                            <p class="text-[11px] text-boho-brown">${escapeHtml(p.akadDate)} &bull; ${escapeHtml(p.akadVenue)}</p>
+                            <p class="text-[11px] text-boho-brownLight">${escapeHtml(p.resepsiDate)} &bull; ${escapeHtml(p.resepsiVenue)}</p>
+                        </div>
+                        <p class="text-[10px] text-boho-brownLight border-t border-boho-blush pt-1.5">${escapeHtml(p.fullAddress)}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Generator Link Tamu & WhatsApp
+        window.updateGuestLinkPreview = function () {
+            const nameInput = document.getElementById("guest-name-input");
+            const linkInput = document.getElementById("guest-generated-link");
+            const p = getActiveProject();
+            if (!linkInput || !p) return;
+
+            const rawName = (nameInput?.value || "").trim() || "Tamu Undangan";
+            const baseUrl = `${window.location.origin}${window.location.pathname}`;
+            const params = new URLSearchParams({
+                id: p.slug || p.id,
+                to: rawName
+            });
+            linkInput.value = `${baseUrl}?${params.toString()}`;
+        };
+
+        window.copyGuestLink = function () {
+            const linkInput = document.getElementById("guest-generated-link");
+            if (!linkInput || !linkInput.value) return;
+            copyTextValue(linkInput.value, "Tautan undangan tamu disalin!");
+        };
+
+        window.sendWhatsAppInvitation = function () {
+            const nameInput = document.getElementById("guest-name-input");
+            const waInput = document.getElementById("guest-wa-input");
+            const linkInput = document.getElementById("guest-generated-link");
+            const p = getActiveProject();
+
+            const guestName = (nameInput?.value || "").trim() || "Bapak/Ibu/Saudara/i";
+            const linkUrl = linkInput?.value || window.location.href;
+            const cleanPhone = (waInput?.value || "").replace(/\D/g, "");
+
+            const textMessage =
+                `Assalamu'alaikum Wr. Wb.\n` +
+                `Kepada Yth. *${guestName}*\n\n` +
+                `Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri acara pernikahan kami:\n` +
+                `*${p.brideName}* & *${p.groomName}*\n` +
+                `Tanggal: *${p.dateRibbon}*\n\n` +
+                `Buka undangan digital di sini:\n${linkUrl}\n\n` +
+                `Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.`;
+
+            const waUrl = cleanPhone
+                ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(textMessage)}`
+                : `https://wa.me/?text=${encodeURIComponent(textMessage)}`;
+
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        };
+
+        // Mode Publik & Cover
+        window.openInvitation = function () {
+            const cover = document.getElementById("cover-modal");
+            if (!cover) return;
+            cover.style.transform = "translateY(-100%)";
+            cover.style.opacity = "0";
+            setTimeout(() => {
+                cover.classList.add("hidden");
+            }, 600);
+        };
+
+        window.openPublicModeFromStudio = function () {
+            syncEditorToState();
+            const cover = document.getElementById("cover-modal");
+            if (cover) {
+                cover.classList.remove("hidden");
+                cover.style.transform = "translateY(0)";
+                cover.style.opacity = "1";
+            }
+            document.getElementById("studio-app")?.classList.add("hidden");
+            document.getElementById("public-invitation-app")?.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        window.returnToStudio = function () {
+            document.getElementById("public-invitation-app")?.classList.add("hidden");
+            document.getElementById("studio-app")?.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        // Inisialisasi awal dari URL parameter jika dibuka langsung sebagai undangan tamu
+        function initFromUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            const idParam = params.get("id");
+            const toParam = params.get("to");
+
+            if (toParam) {
+                state.guestName = toParam.trim();
+            }
+
+            if (idParam) {
+                const matched = state.projects.find((p) => p.id === idParam || p.slug === idParam);
+                if (matched) {
+                    state.activeProjectId = matched.id;
+                }
+                document.getElementById("studio-app")?.classList.add("hidden");
+                document.getElementById("public-invitation-app")?.classList.remove("hidden");
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            initFromUrlParams();
+            renderProjectsGrid();
+            populateEditorFromProject(getActiveProject());
+            applyProjectToInvitation(getActiveProject());
+            renderLivePreview();
+            updateGuestLinkPreview();
+            initFirebaseAuth();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
