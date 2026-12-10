@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F172A">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AQUEST TECH">
     <title>AQUEST TECH — Digital Wedding Invitation Studio</title>
 
     <!-- Tailwind CSS -->
@@ -193,6 +198,11 @@
                         <i class="fa-solid fa-eye"></i>
                         <span>Preview</span>
                     </button>
+
+                    <button id="pwa-install-btn" type="button" onclick="triggerPwaInstallPrompt()" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 active:scale-95" title="Install aplikasi di HP Android atau iPhone">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span class="hidden sm:inline">Install App</span>
+                    </button>
                 </div>
 
                 <!-- Navigation Tabs (Tampil setelah login Google) -->
@@ -264,6 +274,16 @@
                     <div id="gate-auth-status-box" class="rounded-2xl bg-white border border-slate-200/80 p-3.5 text-xs text-slate-600 flex items-center gap-2.5">
                         <i id="gate-auth-spinner" class="fa-solid fa-circle-notch fa-spin text-indigo-600"></i>
                         <span id="gate-auth-status-text">Memeriksa status sesi Google...</span>
+                    </div>
+
+                    <div class="rounded-2xl bg-indigo-50/80 border border-indigo-200/70 p-3.5 text-xs text-slate-700 flex items-center justify-between gap-3">
+                        <div class="leading-snug">
+                            <p class="font-bold text-slate-800">Install di Android / iPhone</p>
+                            <p class="text-[11px] text-slate-500">Tambahkan ke Layar Utama agar tampil seperti aplikasi.</p>
+                        </div>
+                        <button type="button" onclick="triggerPwaInstallPrompt()" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-[11px] px-3 py-2 rounded-xl transition">
+                            Install
+                        </button>
                     </div>
 
                     <div class="pt-2 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
@@ -860,6 +880,51 @@
         <footer class="border-t border-slate-200 bg-white py-4 px-4 sm:px-6 text-center text-xs text-slate-500">
             &copy; 2026 <strong class="text-aquest-navy">AQUEST TECH</strong> — Platform Undangan Pernikahan Digital.
         </footer>
+    </div>
+
+    <!-- Modal Panduan Install iPhone / Android -->
+    <div id="pwa-install-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white text-slate-800 max-w-md w-full rounded-3xl border border-slate-200 shadow-2xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow">
+                        <i class="fa-solid fa-mobile-screen-button text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-slate-900">Install Aplikasi di HP</h3>
+                        <p id="pwa-device-label" class="text-[11px] text-slate-500">Android &amp; iPhone (iOS)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePwaInstallModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div id="pwa-ios-steps" class="hidden space-y-2.5 text-xs bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                <p class="font-bold text-slate-800">Langkah Install di iPhone / iPad (Safari):</p>
+                <ol class="list-decimal list-inside space-y-1.5 text-slate-600 leading-relaxed">
+                    <li>Pastikan halaman terbuka di browser <strong>Safari</strong>.</li>
+                    <li>Ketuk ikon <strong>Share</strong> (kotak dengan panah ke atas <i class="fa-solid fa-arrow-up-from-bracket"></i>) di bilah bawah/atas.</li>
+                    <li>Gulir ke bawah lalu pilih <strong>Add to Home Screen</strong> (<em>Tambah ke Layar Utama</em>).</li>
+                    <li>Ketuk <strong>Add</strong> di pojok kanan atas.</li>
+                </ol>
+            </div>
+
+            <div id="pwa-android-steps" class="space-y-2.5 text-xs bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
+                <p class="font-bold text-slate-800">Langkah Install di Android (Chrome / Browser):</p>
+                <ol class="list-decimal list-inside space-y-1.5 text-slate-600 leading-relaxed">
+                    <li>Ketuk tombol <strong>Install App</strong> atau ikon <strong>Menu (⋮)</strong> di pojok kanan atas browser.</li>
+                    <li>Pilih <strong>Install app</strong> atau <strong>Add to Home screen</strong>.</li>
+                    <li>Konfirmasi instalasi agar ikon aplikasi muncul di layar HP Anda.</li>
+                </ol>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" onclick="closePwaInstallModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                    Mengerti
+                </button>
+            </div>
+        </div>
     </div>
 
 
@@ -1546,6 +1611,165 @@
         let unsubscribeRsvp = null;
         let countdownInterval = null;
         let isLockedGuestView = false;
+        let deferredPwaPrompt = null;
+        let pwaManifestUrl = null;
+        let pwaIconUrl = null;
+
+        function createPwaIconDataUri() {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#4F46E5"/>
+                        <stop offset="100%" stop-color="#06B6D4"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="112" fill="url(#g)"/>
+                <polygon points="256,118 394,232 256,396 118,232" fill="#FFFFFF" opacity="0.95"/>
+                <polygon points="256,156 350,234 256,348 162,234" fill="#4F46E5" opacity="0.22"/>
+            </svg>`;
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        }
+
+        function setupPwaSupport() {
+            try {
+                const iconUri = createPwaIconDataUri();
+                pwaIconUrl = iconUri;
+
+                let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+                if (!appleIcon) {
+                    appleIcon = document.createElement("link");
+                    appleIcon.rel = "apple-touch-icon";
+                    document.head.appendChild(appleIcon);
+                }
+                appleIcon.href = iconUri;
+
+                const startUrl = `${window.location.origin}${window.location.pathname}${window.location.search || ""}`;
+                const manifestObj = {
+                    name: "AQUEST TECH — Digital Wedding Invitation",
+                    short_name: "AQUEST TECH",
+                    description: "Platform Undangan Pernikahan Digital & Manajemen Tamu",
+                    start_url: startUrl,
+                    scope: `${window.location.origin}/`,
+                    display: "standalone",
+                    orientation: "portrait",
+                    background_color: "#0F172A",
+                    theme_color: "#0F172A",
+                    icons: [
+                        { src: iconUri, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+                        { src: iconUri, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                    ]
+                };
+
+                if (pwaManifestUrl) {
+                    URL.revokeObjectURL(pwaManifestUrl);
+                }
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+                pwaManifestUrl = URL.createObjectURL(manifestBlob);
+
+                let manifestLink = document.querySelector('link[rel="manifest"]');
+                if (!manifestLink) {
+                    manifestLink = document.createElement("link");
+                    manifestLink.rel = "manifest";
+                    document.head.appendChild(manifestLink);
+                }
+                manifestLink.href = pwaManifestUrl;
+
+                if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+                    const swCode = `
+                        const CACHE_NAME = "aquest-wedding-pwa-v1";
+                        self.addEventListener("install", (event) => {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener("activate", (event) => {
+                            event.waitUntil(self.clients.claim());
+                        });
+                        self.addEventListener("fetch", (event) => {
+                            if (event.request.method !== "GET") return;
+                            event.respondWith(
+                                fetch(event.request).catch(() => caches.match(event.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: "application/javascript" });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch((swErr) => {
+                        console.warn("Service Worker registration skipped:", swErr?.message || swErr);
+                    });
+                }
+            } catch (err) {
+                console.warn("PWA setup warning:", err);
+            }
+        }
+
+        function isIosDevice() {
+            const ua = window.navigator.userAgent || "";
+            return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        }
+
+        function isStandaloneMode() {
+            return window.matchMedia("(display-mode: standalone)").matches || Boolean(window.navigator.standalone);
+        }
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredPwaPrompt = e;
+            const btn = document.getElementById("pwa-install-btn");
+            if (btn) btn.classList.remove("hidden");
+        });
+
+        window.addEventListener("appinstalled", () => {
+            deferredPwaPrompt = null;
+            showToast("Aplikasi berhasil diinstal di perangkat Anda!");
+        });
+
+        window.openPwaInstallModal = function () {
+            const modal = document.getElementById("pwa-install-modal");
+            const iosBox = document.getElementById("pwa-ios-steps");
+            const androidBox = document.getElementById("pwa-android-steps");
+            const labelEl = document.getElementById("pwa-device-label");
+
+            const onIos = isIosDevice();
+            if (iosBox) iosBox.classList.toggle("hidden", !onIos);
+            if (androidBox) androidBox.classList.toggle("hidden", onIos);
+            if (labelEl) {
+                labelEl.textContent = onIos
+                    ? "Terdeteksi perangkat iPhone / iPad (iOS)"
+                    : "Terdeteksi perangkat Android / Desktop";
+            }
+            if (modal) {
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+        };
+
+        window.closePwaInstallModal = function () {
+            const modal = document.getElementById("pwa-install-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            }
+        };
+
+        window.triggerPwaInstallPrompt = async function () {
+            if (isStandaloneMode()) {
+                showToast("Aplikasi sudah berjalan dalam mode terinstal.");
+                return;
+            }
+            if (deferredPwaPrompt) {
+                try {
+                    deferredPwaPrompt.prompt();
+                    const choiceResult = await deferredPwaPrompt.userChoice;
+                    if (choiceResult?.outcome === "accepted") {
+                        showToast("Instalasi aplikasi dimulai...");
+                    }
+                    deferredPwaPrompt = null;
+                    return;
+                } catch (err) {
+                    console.warn("Install prompt error:", err);
+                }
+            }
+            window.openPwaInstallModal();
+        };
 
         function detectGuestViewFromLocation() {
             try {
@@ -2884,6 +3108,7 @@
         }
 
         window.addEventListener("DOMContentLoaded", () => {
+            setupPwaSupport();
             initFromUrlParams();
             const activeProj = getActiveProject();
             if (!isLockedGuestView) {
