@@ -36,14 +36,14 @@
                             surface: '#F8FAFC',
                         },
                         boho: {
-                            cream: '#FBF7F4',
-                            blush: '#F3E5DE',
-                            rose: '#C98A7E',
-                            roseDark: '#A66A5E',
-                            sage: '#8FA08E',
-                            brown: '#5A463E',
-                            brownLight: '#8C7369',
-                            gold: '#C5A059',
+                            cream: 'var(--tpl-bg, #FBF7F4)',
+                            blush: 'var(--tpl-surface, #F3E5DE)',
+                            rose: 'var(--tpl-primary, #C98A7E)',
+                            roseDark: 'var(--tpl-primary-dark, #A66A5E)',
+                            sage: 'var(--tpl-accent, #8FA08E)',
+                            brown: 'var(--tpl-text, #5A463E)',
+                            brownLight: 'var(--tpl-text-muted, #8C7369)',
+                            gold: 'var(--tpl-gold, #C5A059)',
                         }
                     }
                 }
@@ -52,6 +52,23 @@
     </script>
 
     <style>
+        :root {
+            --tpl-bg: #FBF7F4;
+            --tpl-surface: #F3E5DE;
+            --tpl-card: #FFFFFF;
+            --tpl-primary: #C98A7E;
+            --tpl-primary-dark: #A66A5E;
+            --tpl-accent: #8FA08E;
+            --tpl-text: #5A463E;
+            --tpl-text-muted: #8C7369;
+            --tpl-gold: #C5A059;
+            --tpl-outer-bg: #E5DCD5;
+            --tpl-ribbon-bg: #D8B4A8;
+            --tpl-ribbon-text: #4A352E;
+            --tpl-ribbon-fold: #C89F92;
+            --tpl-nav-bg: rgba(90, 70, 62, 0.95);
+            --tpl-nav-text: #FBF7F4;
+        }
         html, body {
             max-width: 100%;
             overflow-x: hidden;
@@ -69,8 +86,8 @@
         }
         .ribbon-banner {
             position: relative;
-            background: #D8B4A8;
-            color: #4A352E;
+            background: var(--tpl-ribbon-bg, #D8B4A8);
+            color: var(--tpl-ribbon-text, #4A352E);
         }
         .ribbon-banner::before,
         .ribbon-banner::after {
@@ -83,11 +100,28 @@
         }
         .ribbon-banner::before {
             left: -14px;
-            border-color: #C89F92 #C89F92 #C89F92 transparent;
+            border-color: var(--tpl-ribbon-fold, #C89F92) var(--tpl-ribbon-fold, #C89F92) var(--tpl-ribbon-fold, #C89F92) transparent;
         }
         .ribbon-banner::after {
             right: -14px;
-            border-color: #C89F92 transparent #C89F92 #C89F92;
+            border-color: var(--tpl-ribbon-fold, #C89F92) transparent var(--tpl-ribbon-fold, #C89F92) var(--tpl-ribbon-fold, #C89F92);
+        }
+        /* Override adaptif untuk kartu putih pada tema gelap (Luxury/Classic) */
+        .tpl-dark-mode #main-invitation-content .bg-white,
+        .tpl-dark-mode #cover-modal .bg-white\/85,
+        .tpl-dark-mode #main-invitation-content .bg-white\/75 {
+            background-color: var(--tpl-card) !important;
+            border-color: rgba(212, 175, 106, 0.28) !important;
+        }
+        .tpl-dark-mode #main-invitation-content input,
+        .tpl-dark-mode #main-invitation-content select,
+        .tpl-dark-mode #main-invitation-content textarea {
+            background-color: rgba(15, 23, 42, 0.65) !important;
+            color: var(--tpl-text) !important;
+            border-color: rgba(212, 175, 106, 0.35) !important;
+        }
+        .tpl-dark-mode #rsvp-wishes-list > div {
+            background-color: var(--tpl-surface) !important;
         }
         ::-webkit-scrollbar {
             width: 6px;
@@ -348,23 +382,29 @@
                 <!-- Grid Pilihan Template -->
                 <div class="space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="text-base sm:text-lg font-bold text-slate-800">Template Tersedia</h2>
+                        <div class="flex items-center gap-2.5">
+                            <h2 class="text-base sm:text-lg font-bold text-slate-800">Template Tersedia</h2>
+                            <span id="template-total-count" class="text-[11px] font-bold text-slate-600 bg-slate-200/80 px-2.5 py-0.5 rounded-full">8 Desain</span>
+                        </div>
                         <span id="active-project-badge" class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">Template Aktif: Boho Rustic Blush</span>
                     </div>
-                    <div id="templates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+                    <div id="templates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
                 </div>
             </section>
 
             <!-- TAB 2: EDITOR UNDANGAN & LIVE PREVIEW -->
             <section id="studio-tab-editor" class="hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
                     <!-- Kolom Kiri: Form Editor Data Undangan -->
-                    <div class="lg:col-span-7 xl:col-span-8 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-6 lg:p-7 space-y-6 min-w-0">
+                    <div class="xl:col-span-8 bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden min-w-0">
                         <!-- Header Editor -->
-                        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                        <div class="px-5 sm:px-7 py-4 sm:py-5 bg-slate-50/80 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <h2 class="text-base sm:text-lg font-bold text-slate-800">Editor Konten Undangan</h2>
-                                <p class="text-xs text-slate-500">Pilih kategori di bawah untuk mengubah data. Perubahan langsung tampil di Live Preview.</p>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+                                    <h2 class="text-base sm:text-lg font-extrabold text-slate-800 tracking-tight">Editor Konten Undangan</h2>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Kelola detail mempelai, jadwal, galeri foto, hingga rekening hadiah secara terstruktur.</p>
                             </div>
                             <button type="button" onclick="saveCurrentProject()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5 active:scale-95">
                                 <i class="fa-solid fa-floppy-disk"></i>
@@ -372,278 +412,342 @@
                             </button>
                         </div>
 
-                        <!-- Sub-Tab Navigasi Bagian Editor -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
-                            <button type="button" onclick="switchEditorSubTab('mempelai')" id="subtab-btn-mempelai" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-heart text-[11px]"></i>
-                                <span>Mempelai</span>
-                            </button>
-                            <button type="button" onclick="switchEditorSubTab('acara')" id="subtab-btn-acara" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
-                                <i class="fa-regular fa-calendar-check text-[11px]"></i>
-                                <span>Jadwal &amp; Lokasi</span>
-                            </button>
-                            <button type="button" onclick="switchEditorSubTab('cerita')" id="subtab-btn-cerita" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
-                                <i class="fa-regular fa-images text-[11px]"></i>
-                                <span>Foto &amp; Kutipan</span>
-                            </button>
-                            <button type="button" onclick="switchEditorSubTab('hadiah')" id="subtab-btn-hadiah" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-gift text-[11px]"></i>
-                                <span>Amplop Digital</span>
-                            </button>
-                        </div>
+                        <div class="p-5 sm:p-7 space-y-6">
+                            <!-- Sub-Tab Navigasi Bagian Editor -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/60">
+                                <button type="button" onclick="switchEditorSubTab('mempelai')" id="subtab-btn-mempelai" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-heart text-[11px]"></i>
+                                    <span>Mempelai</span>
+                                </button>
+                                <button type="button" onclick="switchEditorSubTab('acara')" id="subtab-btn-acara" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-calendar-check text-[11px]"></i>
+                                    <span>Jadwal &amp; Lokasi</span>
+                                </button>
+                                <button type="button" onclick="switchEditorSubTab('cerita')" id="subtab-btn-cerita" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-images text-[11px]"></i>
+                                    <span>Foto &amp; Kutipan</span>
+                                </button>
+                                <button type="button" onclick="switchEditorSubTab('hadiah')" id="subtab-btn-hadiah" class="py-2.5 px-3 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-gift text-[11px]"></i>
+                                    <span>Amplop Digital</span>
+                                </button>
+                            </div>
 
-                        <!-- Grup 1: Data Mempelai -->
-                        <div id="editor-group-mempelai" class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Panggilan Pasangan (Cover)</label>
-                                    <input id="edit-coupleShort" type="text" placeholder="Contoh: Ratu & Roger" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+                            <!-- Grup 1: Data Mempelai -->
+                            <div id="editor-group-mempelai" class="space-y-5">
+                                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-4">
+                                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                        <i class="fa-solid fa-id-card text-indigo-600"></i>
+                                        <span>Identitas Cover &amp; Tautan</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama Panggilan Pasangan (Cover)</label>
+                                            <input id="edit-coupleShort" type="text" placeholder="Contoh: Ratu & Roger" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Slug / ID Tautan Undangan</label>
+                                            <input id="edit-slug" type="text" placeholder="Contoh: ratu-roger" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                                        </div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Slug / ID Tautan Undangan</label>
-                                    <input id="edit-slug" type="text" placeholder="Contoh: ratu-roger" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:border-indigo-500">
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-rose-50/30 border border-rose-200/70 space-y-3.5">
+                                        <div class="flex items-center justify-between pb-2 border-b border-rose-100">
+                                            <div class="flex items-center gap-2 text-xs font-bold text-rose-700">
+                                                <span class="w-6 h-6 rounded-lg bg-rose-100 flex items-center justify-center"><i class="fa-solid fa-venus"></i></span>
+                                                <span>Mempelai Wanita</span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap &amp; Gelar</label>
+                                            <input id="edit-brideName" type="text" placeholder="Nama lengkap mempelai wanita" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Orang Tua</label>
+                                            <textarea id="edit-brideParents" rows="2" placeholder="Putri dari Bapak ... & Ibu ..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-sky-50/30 border border-sky-200/70 space-y-3.5">
+                                        <div class="flex items-center justify-between pb-2 border-b border-sky-100">
+                                            <div class="flex items-center gap-2 text-xs font-bold text-sky-700">
+                                                <span class="w-6 h-6 rounded-lg bg-sky-100 flex items-center justify-center"><i class="fa-solid fa-mars"></i></span>
+                                                <span>Mempelai Pria</span>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap &amp; Gelar</label>
+                                            <input id="edit-groomName" type="text" placeholder="Nama lengkap mempelai pria" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Orang Tua</label>
+                                            <textarea id="edit-groomParents" rows="2" placeholder="Putra dari Bapak ... & Ibu ..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"></textarea>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+                            <!-- Grup 2: Jadwal & Lokasi Acara -->
+                            <div id="editor-group-acara" class="hidden space-y-5">
+                                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-4">
+                                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                        <i class="fa-solid fa-clock text-indigo-600"></i>
+                                        <span>Save The Date &amp; Hitung Mundur</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Teks Tanggal Utama</label>
+                                            <input id="edit-dateRibbon" type="text" placeholder="Minggu, 25 Agustus 2026" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Target Waktu Countdown</label>
+                                            <input id="edit-countdownTarget" type="datetime-local" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <!-- Kartu Akad Nikah -->
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-3">
+                                        <div class="flex items-center gap-2 text-xs font-bold text-indigo-700 pb-2 border-b border-slate-200/70">
+                                            <i class="fa-solid fa-ring"></i>
+                                            <span>Detail Akad Nikah</span>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Hari &amp; Tanggal</label>
+                                                <input id="edit-akadDate" type="text" placeholder="Sabtu, 17 Agustus 2026" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Waktu</label>
+                                                <input id="edit-akadTime" type="text" placeholder="08.00 - 10.00 WIB" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gedung / Masjid</label>
+                                                <input id="edit-akadVenue" type="text" placeholder="Masjid Nurul Huda" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kota</label>
+                                                <input id="edit-akadCity" type="text" placeholder="Jakarta" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Kartu Resepsi Pernikahan -->
+                                    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-3">
+                                        <div class="flex items-center gap-2 text-xs font-bold text-indigo-700 pb-2 border-b border-slate-200/70">
+                                            <i class="fa-solid fa-champagne-glasses"></i>
+                                            <span>Detail Resepsi Pernikahan</span>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Hari &amp; Tanggal</label>
+                                                <input id="edit-resepsiDate" type="text" placeholder="Minggu, 25 Agustus 2026" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Waktu</label>
+                                                <input id="edit-resepsiTime" type="text" placeholder="19.00 - 21.00 WIB" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Gedung / Hotel</label>
+                                                <input id="edit-resepsiVenue" type="text" placeholder="The Ritz-Carlton" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kota</label>
+                                                <input id="edit-resepsiCity" type="text" placeholder="Jakarta" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-3.5">
+                                    <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                                        <i class="fa-solid fa-map-location-dot text-indigo-600"></i>
+                                        <span>Alamat &amp; Navigasi Peta</span>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap Lokasi Acara</label>
+                                        <textarea id="edit-fullAddress" rows="2" placeholder="Jl. ..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tautan Google Maps (Otomatis Update QR Code)</label>
+                                        <input id="edit-mapsUrl" type="url" placeholder="https://maps.google.com/..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-mono focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Grup 3: Foto & Kutipan -->
+                            <div id="editor-group-cerita" class="hidden space-y-5">
+                                <!-- Foto Utama Mempelai -->
+                                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                                    <img id="thumb-heroPhoto" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=300&q=80" alt="Thumb Utama" onerror="this.src='https://placehold.co/120x120/E2E8F0/475569?text=Hero'" class="w-20 h-20 rounded-2xl object-cover border border-slate-200 bg-white shrink-0 shadow-sm">
+                                    <div class="flex-1 w-full space-y-2.5">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <div>
+                                                <label class="text-xs font-bold text-slate-800 block">Foto Utama Mempelai (Cover &amp; Hero)</label>
+                                                <span class="text-[11px] text-slate-500">Unggah foto utama atau tempel tautan gambar langsung.</span>
+                                            </div>
+                                            <label id="upload-label-heroPhoto" class="cursor-pointer inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95">
+                                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                                <span>Upload Foto Utama</span>
+                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'heroPhoto', 'upload-label-heroPhoto')">
+                                            </label>
+                                        </div>
+                                        <input id="edit-heroPhoto" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-mono focus:outline-none focus:border-indigo-500">
+                                    </div>
+                                </div>
+
+                                <!-- Foto Galeri 1 - 6 -->
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Galeri Momen Bahagia (6 Foto)</h3>
+                                        <span class="text-[11px] text-slate-400">Rasio 1:1 / Lanskap disarankan</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                                        <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex items-center gap-3">
+                                            <img id="thumb-gallery1" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=200&q=80" alt="G1" onerror="this.src='https://placehold.co/100x100/E2E8F0/475569?text=1'" class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0">
+                                            <div class="flex-1 min-w-0 space-y-2">
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <label class="text-xs font-bold text-slate-700">Foto Galeri 1</label>
+                                                    <label id="upload-label-gallery1" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload</span>
+                                                        <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery1', 'upload-label-gallery1')">
+                                                    </label>
+                                                </div>
+                                                <input id="edit-gallery1" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-mono focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex items-center gap-3">
+                                            <img id="thumb-gallery2" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=200&q=80" alt="G2" onerror="this.src='https://placehold.co/100x100/E2E8F0/475569?text=2'" class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0">
+                                            <div class="flex-1 min-w-0 space-y-2">
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <label class="text-xs font-bold text-slate-700">Foto Galeri 2</label>
+                                                    <label id="upload-label-gallery2" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload</span>
+                                                        <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery2', 'upload-label-gallery2')">
+                                                    </label>
+                                                </div>
+                                                <input id="edit-gallery2" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-mono focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex items-center gap-3">
+                                            <img id="thumb-gallery3" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=200&q=80" alt="G3" onerror="this.src='https://placehold.co/100x100/E2E8F0/475569?text=3'" class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0">
+                                            <div class="flex-1 min-w-0 space-y-2">
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <label class="text-xs font-bold text-slate-700">Foto Galeri 3</label>
+                                                    <label id="upload-label-gallery3" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload</span>
+                                                        <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery3', 'upload-label-gallery3')">
+                                                    </label>
+                                                </div>
+                                                <input id="edit-gallery3" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-mono focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex items-center gap-3">
+                                            <img id="thumb-gallery4" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=200&q=80" alt="G4" onerror="this.src='https://placehold.co/100x100/E2E8F0/475569?text=4'" class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0">
+                                            <div class="flex-1 min-w-0 space-y-2">
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <label class="text-xs font-bold text-slate-700">Foto Galeri 4</label>
+                                                    <label id="upload-label-gallery4" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload</span>
+                                                        <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery4', 'upload-label-gallery4')">
+                                                    </label>
+                                                </div>
+                                                <input id="edit-gallery4" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-mono focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex items-center gap-3">
+                                            <img id="thumb-gallery5" src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=200&q=80" alt="G5" onerror="this.src='https://placehold.co/100x100/E2E8F0/475569?text=5'" class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0">
+                                            <div class="flex-1 min-w-0 space-y-2">
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <label class="text-xs font-bold text-slate-700">Foto Galeri 5</label>
+                                                    <label id="upload-label-gallery5" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload</span>
+                                                        <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery5', 'upload-label-gallery5')">
+                                                    </label>
+                                                </div>
+                                                <input id="edit-gallery5" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-mono focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3.5 rounded-2xl bg-slate-50/70 border border-slate-200/80 flex items-center gap-3">
+                                            <img id="thumb-gallery6" src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=200&q=80" alt="G6" onerror="this.src='https://placehold.co/100x100/E2E8F0/475569?text=6'" class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0">
+                                            <div class="flex-1 min-w-0 space-y-2">
+                                                <div class="flex items-center justify-between gap-2">
+                                                    <label class="text-xs font-bold text-slate-700">Foto Galeri 6</label>
+                                                    <label id="upload-label-gallery6" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
+                                                        <i class="fa-solid fa-upload"></i>
+                                                        <span>Upload</span>
+                                                        <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery6', 'upload-label-gallery6')">
+                                                    </label>
+                                                </div>
+                                                <input id="edit-gallery6" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-mono focus:outline-none focus:border-indigo-500">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-2">
+                                    <label class="block text-xs font-bold text-slate-700">Kutipan / Doa Pembuka</label>
+                                    <textarea id="edit-quoteText" rows="3" placeholder="Tuliskan ayat suci atau kutipan cinta..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Grup 4: Amplop Digital -->
+                            <div id="editor-group-hadiah" class="hidden space-y-4">
+                                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-3">
                                     <div class="flex items-center gap-2 text-xs font-bold text-indigo-700">
-                                        <i class="fa-solid fa-venus"></i>
-                                        <span>Mempelai Wanita</span>
+                                        <i class="fa-solid fa-building-columns"></i>
+                                        <span>Rekening / E-Wallet 1</span>
                                     </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap &amp; Gelar</label>
-                                        <input id="edit-brideName" type="text" placeholder="Nama lengkap mempelai wanita" oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Orang Tua</label>
-                                        <textarea id="edit-brideParents" rows="2" placeholder="Putri dari Bapak ... & Ibu ..." oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500"></textarea>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bank / E-Wallet</label>
+                                            <input id="edit-bank1Name" type="text" placeholder="BCA" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Rekening</label>
+                                            <input id="edit-bank1Number" type="text" placeholder="1234567890" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-mono focus:outline-none focus:border-indigo-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atas Nama</label>
+                                            <input id="edit-bank1Holder" type="text" placeholder="a.n. Nama Penerima" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
+                                        </div>
                                     </div>
                                 </div>
-
-                                <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
+                                <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200/80 space-y-3">
                                     <div class="flex items-center gap-2 text-xs font-bold text-indigo-700">
-                                        <i class="fa-solid fa-mars"></i>
-                                        <span>Mempelai Pria</span>
+                                        <i class="fa-solid fa-wallet"></i>
+                                        <span>Rekening / E-Wallet 2</span>
                                     </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap &amp; Gelar</label>
-                                        <input id="edit-groomName" type="text" placeholder="Nama lengkap mempelai pria" oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Orang Tua</label>
-                                        <textarea id="edit-groomParents" rows="2" placeholder="Putra dari Bapak ... & Ibu ..." oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500"></textarea>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Grup 2: Jadwal & Lokasi Acara -->
-                        <div id="editor-group-acara" class="hidden space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Teks Tanggal Utama (Save The Date)</label>
-                                    <input id="edit-dateRibbon" type="text" placeholder="Minggu, 25 Agustus 2026" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Target Waktu Countdown</label>
-                                    <input id="edit-countdownTarget" type="datetime-local" oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <!-- Kartu Akad Nikah -->
-                                <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
-                                    <p class="text-xs font-bold text-indigo-700">Detail Akad Nikah</p>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Hari &amp; Tanggal</label>
-                                        <input id="edit-akadDate" type="text" placeholder="Sabtu, 17 Agustus 2026" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Waktu Pelaksanaan</label>
-                                        <input id="edit-akadTime" type="text" placeholder="08.00 - 10.00 WIB" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Gedung / Masjid</label>
-                                        <input id="edit-akadVenue" type="text" placeholder="Masjid Nurul Huda" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kota</label>
-                                        <input id="edit-akadCity" type="text" placeholder="Jakarta" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                </div>
-
-                                <!-- Kartu Resepsi Pernikahan -->
-                                <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
-                                    <p class="text-xs font-bold text-indigo-700">Detail Resepsi Pernikahan</p>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Hari &amp; Tanggal</label>
-                                        <input id="edit-resepsiDate" type="text" placeholder="Minggu, 25 Agustus 2026" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Waktu Pelaksanaan</label>
-                                        <input id="edit-resepsiTime" type="text" placeholder="19.00 - 21.00 WIB" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Gedung / Hotel</label>
-                                        <input id="edit-resepsiVenue" type="text" placeholder="The Ritz-Carlton" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Kota</label>
-                                        <input id="edit-resepsiCity" type="text" placeholder="Jakarta" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Alamat Lengkap Lokasi Acara</label>
-                                <textarea id="edit-fullAddress" rows="2" placeholder="Jl. ..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"></textarea>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tautan Google Maps (Otomatis Update QR Code)</label>
-                                <input id="edit-mapsUrl" type="url" placeholder="https://maps.google.com/..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
-                            </div>
-                        </div>
-
-                        <!-- Grup 3: Foto & Kutipan -->
-                        <div id="editor-group-cerita" class="hidden space-y-5">
-                            <!-- Foto Utama Mempelai -->
-                            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2.5">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div>
-                                        <label class="text-xs font-bold text-slate-800 block">Foto Utama Mempelai (Cover &amp; Hero)</label>
-                                        <span class="text-[11px] text-slate-500">Unggah langsung dari perangkat atau tempel URL gambar.</span>
-                                    </div>
-                                    <label id="upload-label-heroPhoto" class="cursor-pointer inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95">
-                                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                                        <span>Upload Foto Utama</span>
-                                        <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'heroPhoto', 'upload-label-heroPhoto')">
-                                    </label>
-                                </div>
-                                <input id="edit-heroPhoto" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                            </div>
-
-                            <!-- Foto Galeri 1 - 6 -->
-                            <div class="space-y-2.5">
-                                <div class="flex items-center justify-between">
-                                    <h3 class="text-xs font-bold text-slate-800">Galeri Momen Bahagia (6 Foto)</h3>
-                                    <span class="text-[11px] text-slate-500">Format JPG / PNG / WebP</span>
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 1</label>
-                                            <label id="upload-label-gallery1" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
-                                                <i class="fa-solid fa-upload"></i>
-                                                <span>Upload</span>
-                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery1', 'upload-label-gallery1')">
-                                            </label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bank / E-Wallet</label>
+                                            <input id="edit-bank2Name" type="text" placeholder="Mandiri" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
                                         </div>
-                                        <input id="edit-gallery1" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-
-                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 2</label>
-                                            <label id="upload-label-gallery2" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
-                                                <i class="fa-solid fa-upload"></i>
-                                                <span>Upload</span>
-                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery2', 'upload-label-gallery2')">
-                                            </label>
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Rekening</label>
+                                            <input id="edit-bank2Number" type="text" placeholder="0987654321" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-mono focus:outline-none focus:border-indigo-500">
                                         </div>
-                                        <input id="edit-gallery2" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-
-                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 3</label>
-                                            <label id="upload-label-gallery3" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
-                                                <i class="fa-solid fa-upload"></i>
-                                                <span>Upload</span>
-                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery3', 'upload-label-gallery3')">
-                                            </label>
+                                        <div>
+                                            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atas Nama</label>
+                                            <input id="edit-bank2Holder" type="text" placeholder="a.n. Nama Penerima" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
                                         </div>
-                                        <input id="edit-gallery3" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-
-                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 4</label>
-                                            <label id="upload-label-gallery4" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
-                                                <i class="fa-solid fa-upload"></i>
-                                                <span>Upload</span>
-                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery4', 'upload-label-gallery4')">
-                                            </label>
-                                        </div>
-                                        <input id="edit-gallery4" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-
-                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 5</label>
-                                            <label id="upload-label-gallery5" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
-                                                <i class="fa-solid fa-upload"></i>
-                                                <span>Upload</span>
-                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery5', 'upload-label-gallery5')">
-                                            </label>
-                                        </div>
-                                        <input id="edit-gallery5" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-
-                                    <div class="p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-2">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <label class="text-xs font-bold text-slate-700">Foto Galeri 6</label>
-                                            <label id="upload-label-gallery6" class="cursor-pointer inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition">
-                                                <i class="fa-solid fa-upload"></i>
-                                                <span>Upload</span>
-                                                <input type="file" accept="image/*" class="hidden" onchange="handleImgbbFileSelect(event, 'gallery6', 'upload-label-gallery6')">
-                                            </label>
-                                        </div>
-                                        <input id="edit-gallery6" type="url" placeholder="https://i.ibb.co/..." oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Kutipan / Doa Pembuka</label>
-                                <textarea id="edit-quoteText" rows="3" placeholder="Tuliskan ayat suci atau kutipan cinta..." oninput="syncEditorToState()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500"></textarea>
-                            </div>
-                        </div>
-
-                        <!-- Grup 4: Amplop Digital -->
-                        <div id="editor-group-hadiah" class="hidden space-y-4">
-                            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
-                                <p class="text-xs font-bold text-indigo-700">Rekening / E-Wallet 1</p>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bank / E-Wallet</label>
-                                        <input id="edit-bank1Name" type="text" placeholder="BCA" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Rekening</label>
-                                        <input id="edit-bank1Number" type="text" placeholder="1234567890" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atas Nama</label>
-                                        <input id="edit-bank1Holder" type="text" placeholder="a.n. Nama Penerima" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-3">
-                                <p class="text-xs font-bold text-indigo-700">Rekening / E-Wallet 2</p>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Bank / E-Wallet</label>
-                                        <input id="edit-bank2Name" type="text" placeholder="Mandiri" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Rekening</label>
-                                        <input id="edit-bank2Number" type="text" placeholder="0987654321" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
-                                    </div>
-                                    <div>
-                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Atas Nama</label>
-                                        <input id="edit-bank2Holder" type="text" placeholder="a.n. Nama Penerima" oninput="syncEditorToState()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:border-indigo-500">
                                     </div>
                                 </div>
                             </div>
@@ -651,14 +755,19 @@
                     </div>
 
                     <!-- Kolom Kanan: Live Preview Bingkai Ponsel -->
-                    <div class="lg:col-span-5 xl:col-span-4 flex flex-col items-center lg:sticky lg:top-24 min-w-0 w-full">
-                        <p class="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-1.5">
-                            <i class="fa-solid fa-mobile-screen-button text-indigo-600"></i>
-                            <span>Live Preview Mobile</span>
-                        </p>
-                        <div class="w-full max-w-[330px] sm:max-w-[360px] h-[560px] sm:h-[640px] xl:h-[680px] bg-slate-900 rounded-[38px] sm:rounded-[44px] p-2.5 sm:p-3 shadow-2xl border-4 border-slate-800 relative">
-                            <div class="w-24 sm:w-28 h-4 sm:h-5 bg-slate-900 rounded-b-2xl absolute top-2.5 sm:top-3 left-1/2 -translate-x-1/2 z-30"></div>
-                            <div id="live-preview-container" class="w-full h-full bg-boho-cream rounded-[28px] sm:rounded-[32px] overflow-y-auto overflow-x-hidden relative text-boho-brown"></div>
+                    <div class="xl:col-span-4 flex flex-col items-center xl:sticky xl:top-24 min-w-0 w-full">
+                        <div class="w-full max-w-[360px] bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 flex flex-col items-center">
+                            <div class="w-full flex items-center justify-between mb-3 px-1">
+                                <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-mobile-screen-button text-indigo-600"></i>
+                                    <span>Live Preview Mobile</span>
+                                </span>
+                                <span class="text-[10px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Real-Time</span>
+                            </div>
+                            <div class="w-full max-w-[310px] h-[560px] bg-slate-900 rounded-[40px] p-2.5 shadow-xl border-4 border-slate-800 relative">
+                                <div class="w-24 h-4 bg-slate-900 rounded-b-2xl absolute top-2.5 left-1/2 -translate-x-1/2 z-30"></div>
+                                <div id="live-preview-container" class="w-full h-full bg-boho-cream rounded-[30px] overflow-y-auto overflow-x-hidden relative text-boho-brown"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -739,7 +848,7 @@
     <!-- =====================================================================
          MODE 2: TAMPILAN UNDANGAN PERNIKAHAN PUBLIK (FULLSCREEN / TAMU)
     ====================================================================== -->
-    <div id="public-invitation-app" class="hidden bg-[#E5DCD5] text-boho-brown font-sans antialiased selection:bg-boho-rose selection:text-white min-h-screen w-full overflow-x-hidden">
+    <div id="public-invitation-app" style="background-color: var(--tpl-outer-bg);" class="hidden text-boho-brown font-sans antialiased selection:bg-boho-rose selection:text-white min-h-screen w-full overflow-x-hidden transition-colors duration-300">
 
         <!-- Tombol Kembali ke Studio AQUEST TECH -->
         <button id="back-to-studio-btn" type="button" onclick="returnToStudio()" class="fixed top-3 left-3 sm:top-4 sm:left-4 z-50 bg-aquest-navy/90 hover:bg-aquest-navy text-white text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-full shadow-lg backdrop-blur-md border border-white/20 flex items-center gap-2 transition">
@@ -976,7 +1085,7 @@
             </main>
 
             <!-- NAVIGASI BAWAH -->
-            <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-[400px] md:max-w-[460px] bg-boho-brown/95 backdrop-blur-md text-boho-cream rounded-full px-4 py-2.5 shadow-xl border border-white/10">
+            <nav style="background-color: var(--tpl-nav-bg); color: var(--tpl-nav-text);" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-[400px] md:max-w-[460px] backdrop-blur-md rounded-full px-4 py-2.5 shadow-xl border border-white/15">
                 <div class="flex items-center justify-around text-[10px] font-medium">
                     <a href="#section-acara" class="flex flex-col items-center gap-0.5 hover:text-boho-blush transition">
                         <i class="fa-regular fa-calendar-check text-sm"></i>
@@ -1041,10 +1150,210 @@
             {
                 id: "boho-rustic-blush",
                 name: "Boho Rustic Blush",
-                badge: "Template Utama",
-                description: "Nuansa krem hangat, dusty rose, tipografi serif & script klasik dengan countdown, galeri, QR lokasi, amplop digital, dan RSVP real-time.",
+                badge: "Terpopuler",
+                description: "Nuansa krem hangat, dusty rose, dan tipografi klasik romantis dengan tata letak lembut nan intim.",
                 thumbnail: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
-                palette: ["#FBF7F4", "#F3E5DE", "#C98A7E", "#5A463E"]
+                palette: ["#FBF7F4", "#F3E5DE", "#C98A7E", "#5A463E"],
+                isDark: false,
+                themeVars: {
+                    bg: "#FBF7F4",
+                    surface: "#F3E5DE",
+                    card: "#FFFFFF",
+                    primary: "#C98A7E",
+                    primaryDark: "#A66A5E",
+                    accent: "#8FA08E",
+                    text: "#5A463E",
+                    textMuted: "#8C7369",
+                    gold: "#C5A059",
+                    outerBg: "#E5DCD5",
+                    ribbonBg: "#D8B4A8",
+                    ribbonText: "#4A352E",
+                    ribbonFold: "#C89F92",
+                    navBg: "rgba(90, 70, 62, 0.95)",
+                    navText: "#FBF7F4"
+                }
+            },
+            {
+                id: "emerald-royal-gold",
+                name: "Emerald Royal Gold",
+                badge: "Mewah & Eksklusif",
+                description: "Perpaduan hijau zamrud kerajaan dan aksen emas berkilau untuk nuansa resepsi megah penuh wibawa.",
+                thumbnail: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80",
+                palette: ["#092B1E", "#123D2B", "#D4AF6A", "#FBF8F1"],
+                isDark: true,
+                themeVars: {
+                    bg: "#092B1E",
+                    surface: "#123D2B",
+                    card: "#103526",
+                    primary: "#D4AF6A",
+                    primaryDark: "#E9CFA0",
+                    accent: "#9BB09A",
+                    text: "#FBF8F1",
+                    textMuted: "#D9D2C2",
+                    gold: "#D4AF6A",
+                    outerBg: "#051911",
+                    ribbonBg: "#D4AF6A",
+                    ribbonText: "#092B1E",
+                    ribbonFold: "#B58E49",
+                    navBg: "rgba(18, 61, 43, 0.96)",
+                    navText: "#E9CFA0"
+                }
+            },
+            {
+                id: "modern-minimalist-ivory",
+                name: "Modern Minimalist Ivory",
+                badge: "Clean Editorial",
+                description: "Desain putih gading bersih dengan kontras charcoal modern, fokus pada tipografi dan foto prewedding.",
+                thumbnail: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+                palette: ["#FAFAFA", "#EFECE6", "#27272A", "#71717A"],
+                isDark: false,
+                themeVars: {
+                    bg: "#FAFAFA",
+                    surface: "#EFECE6",
+                    card: "#FFFFFF",
+                    primary: "#3F3F46",
+                    primaryDark: "#18181B",
+                    accent: "#A1A1AA",
+                    text: "#18181B",
+                    textMuted: "#52525B",
+                    gold: "#A89068",
+                    outerBg: "#E4E4E7",
+                    ribbonBg: "#27272A",
+                    ribbonText: "#FAFAFA",
+                    ribbonFold: "#18181B",
+                    navBg: "rgba(24, 24, 27, 0.95)",
+                    navText: "#FAFAFA"
+                }
+            },
+            {
+                id: "sage-botanical-garden",
+                name: "Sage Botanical Garden",
+                badge: "Garden Party",
+                description: "Nuansa hijau sage segar dan putih alami yang terinspirasi dari pesta pernikahan taman terbuka.",
+                thumbnail: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+                palette: ["#F4F7F4", "#E2ECE3", "#5F7A61", "#2F3E30"],
+                isDark: false,
+                themeVars: {
+                    bg: "#F4F7F4",
+                    surface: "#E2ECE3",
+                    card: "#FFFFFF",
+                    primary: "#5F7A61",
+                    primaryDark: "#3E5640",
+                    accent: "#88A48A",
+                    text: "#2F3E30",
+                    textMuted: "#586B59",
+                    gold: "#B89B5E",
+                    outerBg: "#D7E2D8",
+                    ribbonBg: "#6F8B71",
+                    ribbonText: "#FFFFFF",
+                    ribbonFold: "#536C55",
+                    navBg: "rgba(47, 62, 48, 0.95)",
+                    navText: "#F4F7F4"
+                }
+            },
+            {
+                id: "javanese-heritage-classic",
+                name: "Javanese Heritage Classic",
+                badge: "Adat Tradisional",
+                description: "Sentuhan cokelat sogan keraton dan emas klasik yang sakral untuk pernikahan bernuansa adat Nusantara.",
+                thumbnail: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=80",
+                palette: ["#1E140E", "#2F2017", "#D4A359", "#F7EFE5"],
+                isDark: true,
+                themeVars: {
+                    bg: "#1E140E",
+                    surface: "#2F2017",
+                    card: "#281B13",
+                    primary: "#D4A359",
+                    primaryDark: "#ECC683",
+                    accent: "#A67C46",
+                    text: "#F7EFE5",
+                    textMuted: "#D6C5B3",
+                    gold: "#D4A359",
+                    outerBg: "#120B08",
+                    ribbonBg: "#C99649",
+                    ribbonText: "#1E140E",
+                    ribbonFold: "#9E7130",
+                    navBg: "rgba(47, 32, 23, 0.96)",
+                    navText: "#ECC683"
+                }
+            },
+            {
+                id: "midnight-navy-luxury",
+                name: "Midnight Navy Luxury",
+                badge: "Ballroom Malam",
+                description: "Biru malam elegan dengan aksen champagne gold yang memukau untuk resepsi ballroom malam hari.",
+                thumbnail: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80",
+                palette: ["#0D1B2A", "#1B263B", "#E0C084", "#F8F9FA"],
+                isDark: true,
+                themeVars: {
+                    bg: "#0D1B2A",
+                    surface: "#1B263B",
+                    card: "#162235",
+                    primary: "#E0C084",
+                    primaryDark: "#F2DBA9",
+                    accent: "#778DA9",
+                    text: "#F8F9FA",
+                    textMuted: "#CBD5E1",
+                    gold: "#E0C084",
+                    outerBg: "#071019",
+                    ribbonBg: "#E0C084",
+                    ribbonText: "#0D1B2A",
+                    ribbonFold: "#B89758",
+                    navBg: "rgba(27, 38, 59, 0.96)",
+                    navText: "#F2DBA9"
+                }
+            },
+            {
+                id: "terracotta-sunset-boho",
+                name: "Terracotta Sunset Boho",
+                badge: "Warm & Artistic",
+                description: "Warna tanah terakota hangat berpadu krem pasir senja yang artistik dan kekinian.",
+                thumbnail: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=800&q=80",
+                palette: ["#FCF6F2", "#F4E2D6", "#C86D51", "#4A2C22"],
+                isDark: false,
+                themeVars: {
+                    bg: "#FCF6F2",
+                    surface: "#F4E2D6",
+                    card: "#FFFFFF",
+                    primary: "#C86D51",
+                    primaryDark: "#9E4D34",
+                    accent: "#D99B78",
+                    text: "#4A2C22",
+                    textMuted: "#7A5548",
+                    gold: "#C88A4B",
+                    outerBg: "#E6D2C5",
+                    ribbonBg: "#C86D51",
+                    ribbonText: "#FFFFFF",
+                    ribbonFold: "#9E4D34",
+                    navBg: "rgba(74, 44, 34, 0.95)",
+                    navText: "#FCF6F2"
+                }
+            },
+            {
+                id: "sakura-pastel-romance",
+                name: "Sakura Pastel Romance",
+                badge: "Soft & Sweet",
+                description: "Sentuhan merah muda sakura lembut dan ungu mauve manis untuk nuansa romantis bak negeri dongeng.",
+                thumbnail: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
+                palette: ["#FFF7FA", "#FCE7F0", "#D96B96", "#4E2A3A"],
+                isDark: false,
+                themeVars: {
+                    bg: "#FFF7FA",
+                    surface: "#FCE7F0",
+                    card: "#FFFFFF",
+                    primary: "#D96B96",
+                    primaryDark: "#B24872",
+                    accent: "#E598B6",
+                    text: "#4E2A3A",
+                    textMuted: "#7D5265",
+                    gold: "#C89D66",
+                    outerBg: "#EED6E1",
+                    ribbonBg: "#D96B96",
+                    ribbonText: "#FFFFFF",
+                    ribbonFold: "#B24872",
+                    navBg: "rgba(78, 42, 58, 0.95)",
+                    navText: "#FFF7FA"
+                }
             }
         ];
 
@@ -1740,6 +2049,10 @@
                 const el = document.getElementById(id);
                 if (el) el.value = val || "";
             };
+            const setThumb = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val) el.src = val;
+            };
             setVal("edit-coupleShort", p.coupleShort);
             setVal("edit-slug", p.slug);
             setVal("edit-brideName", p.brideName);
@@ -1765,6 +2078,13 @@
             setVal("edit-gallery4", p.gallery4);
             setVal("edit-gallery5", p.gallery5);
             setVal("edit-gallery6", p.gallery6);
+            setThumb("thumb-heroPhoto", p.heroPhoto);
+            setThumb("thumb-gallery1", p.gallery1);
+            setThumb("thumb-gallery2", p.gallery2);
+            setThumb("thumb-gallery3", p.gallery3);
+            setThumb("thumb-gallery4", p.gallery4);
+            setThumb("thumb-gallery5", p.gallery5);
+            setThumb("thumb-gallery6", p.gallery6);
             setVal("edit-quoteText", p.quoteText);
             setVal("edit-bank1Name", p.bank1Name);
             setVal("edit-bank1Number", p.bank1Number);
@@ -1777,6 +2097,10 @@
         window.syncEditorToState = function () {
             const p = getActiveProject();
             const getVal = (id) => document.getElementById(id)?.value ?? "";
+            const setThumb = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val) el.src = val;
+            };
             const prevSlug = normalizeWeddingId(p.slug || p.id);
 
             p.coupleShort = getVal("edit-coupleShort") || p.coupleShort;
@@ -1805,6 +2129,13 @@
             p.gallery4 = getVal("edit-gallery4");
             p.gallery5 = getVal("edit-gallery5");
             p.gallery6 = getVal("edit-gallery6");
+            setThumb("thumb-heroPhoto", p.heroPhoto);
+            setThumb("thumb-gallery1", p.gallery1);
+            setThumb("thumb-gallery2", p.gallery2);
+            setThumb("thumb-gallery3", p.gallery3);
+            setThumb("thumb-gallery4", p.gallery4);
+            setThumb("thumb-gallery5", p.gallery5);
+            setThumb("thumb-gallery6", p.gallery6);
             p.quoteText = getVal("edit-quoteText");
             p.bank1Name = getVal("edit-bank1Name");
             p.bank1Number = getVal("edit-bank1Number");
@@ -1835,11 +2166,15 @@
         function renderTemplatesGrid() {
             const grid = document.getElementById("templates-grid");
             const activeBadge = document.getElementById("active-project-badge");
+            const countBadge = document.getElementById("template-total-count");
             const activeProj = getActiveProject();
             const activeTpl = getTemplateById(activeProj?.templateId);
 
             if (activeBadge && activeTpl) {
                 activeBadge.textContent = `Template Aktif: ${activeTpl.name}`;
+            }
+            if (countBadge) {
+                countBadge.textContent = `${AVAILABLE_TEMPLATES.length} Desain`;
             }
             if (!grid) return;
 
@@ -1858,15 +2193,14 @@
                         <div>
                             <div class="relative h-44 w-full bg-slate-100 overflow-hidden">
                                 <img src="${escapeHtml(tpl.thumbnail)}" alt="${escapeHtml(tpl.name)}" onerror="this.src='https://placehold.co/600x400/F3E5DE/5A463E?text=Template'" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
                                 <span class="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
-                                    isSelected ? "bg-indigo-600 text-white shadow" : "bg-white/90 text-slate-700"
+                                    isSelected ? "bg-indigo-600 text-white shadow" : "bg-white/95 text-slate-700 shadow-sm"
                                 }">${isSelected ? "Sedang Digunakan" : escapeHtml(tpl.badge || "Template")}</span>
+                                <div class="absolute bottom-2.5 right-2.5 flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full shadow-sm">${swatches}</div>
                             </div>
-                            <div class="p-4 space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <h3 class="font-serif text-lg font-bold text-slate-800">${escapeHtml(tpl.name)}</h3>
-                                    <div class="flex items-center gap-1">${swatches}</div>
-                                </div>
+                            <div class="p-4 space-y-1.5">
+                                <h3 class="font-serif text-base sm:text-lg font-bold text-slate-800">${escapeHtml(tpl.name)}</h3>
                                 <p class="text-xs text-slate-500 leading-relaxed">${escapeHtml(tpl.description)}</p>
                             </div>
                         </div>
@@ -1884,7 +2218,39 @@
             }).join("");
         }
 
+        function applyThemeVariablesToRoot(tpl) {
+            const vars = tpl?.themeVars || AVAILABLE_TEMPLATES[0].themeVars;
+            const rootStyle = document.documentElement.style;
+            rootStyle.setProperty("--tpl-bg", vars.bg);
+            rootStyle.setProperty("--tpl-surface", vars.surface);
+            rootStyle.setProperty("--tpl-card", vars.card);
+            rootStyle.setProperty("--tpl-primary", vars.primary);
+            rootStyle.setProperty("--tpl-primary-dark", vars.primaryDark);
+            rootStyle.setProperty("--tpl-accent", vars.accent);
+            rootStyle.setProperty("--tpl-text", vars.text);
+            rootStyle.setProperty("--tpl-text-muted", vars.textMuted);
+            rootStyle.setProperty("--tpl-gold", vars.gold);
+            rootStyle.setProperty("--tpl-outer-bg", vars.outerBg);
+            rootStyle.setProperty("--tpl-ribbon-bg", vars.ribbonBg);
+            rootStyle.setProperty("--tpl-ribbon-text", vars.ribbonText);
+            rootStyle.setProperty("--tpl-ribbon-fold", vars.ribbonFold);
+            rootStyle.setProperty("--tpl-nav-bg", vars.navBg);
+            rootStyle.setProperty("--tpl-nav-text", vars.navText);
+
+            const publicApp = document.getElementById("public-invitation-app");
+            const templateRoot = document.getElementById("invitation-template-root");
+            if (publicApp) {
+                publicApp.classList.toggle("tpl-dark-mode", Boolean(tpl?.isDark));
+            }
+            if (templateRoot) {
+                templateRoot.classList.toggle("tpl-dark-mode", Boolean(tpl?.isDark));
+            }
+        }
+
         function applyProjectToInvitation(p) {
+            const activeTpl = getTemplateById(p?.templateId);
+            applyThemeVariablesToRoot(activeTpl);
+
             const setText = (id, val) => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = val || "";
@@ -1984,31 +2350,37 @@
             const p = getActiveProject();
             if (!previewContainer || !p) return;
 
+            const tpl = getTemplateById(p.templateId);
+            const v = tpl.themeVars;
+            previewContainer.style.backgroundColor = v.bg;
+            previewContainer.style.color = v.text;
+
             previewContainer.innerHTML = `
-                <div class="p-4 text-center space-y-3 pt-8">
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-boho-brownLight">The Wedding Of</p>
-                    <h3 class="font-script text-3xl text-boho-roseDark">${escapeHtml(p.coupleShort)}</h3>
-                    <div class="w-36 h-36 mx-auto rounded-2xl overflow-hidden shadow">
+                <div class="p-4 text-center space-y-3 pt-8" style="background: linear-gradient(to bottom, ${v.surface}, ${v.bg}); color: ${v.text};">
+                    <span class="inline-block text-[9px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full" style="background-color: ${v.card}; color: ${v.primaryDark}; border: 1px solid ${v.primary}40;">${escapeHtml(tpl.name)}</span>
+                    <p class="text-[10px] uppercase tracking-[0.2em]" style="color: ${v.textMuted};">The Wedding Of</p>
+                    <h3 class="font-script text-3xl" style="color: ${v.primaryDark};">${escapeHtml(p.coupleShort)}</h3>
+                    <div class="w-36 h-36 mx-auto rounded-2xl overflow-hidden shadow" style="border: 2px solid ${v.primary}66;">
                         <img src="${escapeHtml(p.heroPhoto)}" alt="Preview" onerror="this.src='https://placehold.co/300x300/F3E5DE/5A463E?text=Wedding'" class="w-full h-full object-cover">
                     </div>
                     <div class="pt-1 space-y-0.5">
-                        <p class="font-serif text-sm font-bold text-boho-brown">${escapeHtml(p.brideName)}</p>
-                        <p class="font-script text-xl text-boho-rose">&amp;</p>
-                        <p class="font-serif text-sm font-bold text-boho-brown">${escapeHtml(p.groomName)}</p>
+                        <p class="font-serif text-sm font-bold" style="color: ${v.text};">${escapeHtml(p.brideName)}</p>
+                        <p class="font-script text-xl" style="color: ${v.primary};">&amp;</p>
+                        <p class="font-serif text-sm font-bold" style="color: ${v.text};">${escapeHtml(p.groomName)}</p>
                     </div>
-                    <div class="inline-block ribbon-banner px-4 py-1 rounded text-[11px] font-semibold">
+                    <div class="inline-block px-4 py-1 rounded text-[11px] font-semibold shadow-sm" style="background-color: ${v.ribbonBg}; color: ${v.ribbonText};">
                         ${escapeHtml(p.dateRibbon)}
                     </div>
-                    <div class="bg-white/90 rounded-2xl p-3 text-left space-y-2 border border-boho-rose/20">
+                    <div class="rounded-2xl p-3 text-left space-y-2" style="background-color: ${v.card}; border: 1px solid ${v.primary}40;">
                         <div>
-                            <p class="text-[11px] font-bold text-boho-roseDark">Akad &amp; Resepsi</p>
-                            <p class="text-[11px] text-boho-brown">${escapeHtml(p.akadDate)} &bull; ${escapeHtml(p.akadVenue)}</p>
-                            <p class="text-[11px] text-boho-brownLight">${escapeHtml(p.resepsiDate)} &bull; ${escapeHtml(p.resepsiVenue)}</p>
+                            <p class="text-[11px] font-bold" style="color: ${v.primaryDark};">Akad &amp; Resepsi</p>
+                            <p class="text-[11px]" style="color: ${v.text};">${escapeHtml(p.akadDate)} &bull; ${escapeHtml(p.akadVenue)}</p>
+                            <p class="text-[11px]" style="color: ${v.textMuted};">${escapeHtml(p.resepsiDate)} &bull; ${escapeHtml(p.resepsiVenue)}</p>
                         </div>
-                        <p class="text-[10px] text-boho-brownLight border-t border-boho-blush pt-1.5">${escapeHtml(p.fullAddress)}</p>
+                        <p class="text-[10px] pt-1.5" style="color: ${v.textMuted}; border-top: 1px solid ${v.primary}30;">${escapeHtml(p.fullAddress)}</p>
                     </div>
-                    <div class="bg-white/90 rounded-2xl p-3 text-left space-y-2 border border-boho-rose/20">
-                        <p class="text-[11px] font-bold text-boho-roseDark">Galeri Momen (6 Foto)</p>
+                    <div class="rounded-2xl p-3 text-left space-y-2" style="background-color: ${v.card}; border: 1px solid ${v.primary}40;">
+                        <p class="text-[11px] font-bold" style="color: ${v.primaryDark};">Galeri Momen (6 Foto)</p>
                         <div class="grid grid-cols-3 gap-1.5">
                             <img src="${escapeHtml(p.gallery1)}" alt="G1" onerror="this.src='https://placehold.co/150x150/F3E5DE/5A463E?text=1'" class="w-full h-14 object-cover rounded-lg">
                             <img src="${escapeHtml(p.gallery2)}" alt="G2" onerror="this.src='https://placehold.co/150x150/F3E5DE/5A463E?text=2'" class="w-full h-14 object-cover rounded-lg">
