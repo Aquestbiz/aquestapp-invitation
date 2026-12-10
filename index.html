@@ -160,16 +160,50 @@
         <header class="sticky top-0 z-40 bg-aquest-navy/95 backdrop-blur-md text-white border-b border-slate-800/90 shadow-lg w-full">
             <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap md:flex-nowrap items-center justify-between gap-2 sm:gap-3">
                 <!-- Brand Logo -->
-                <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
-                        <i class="fa-solid fa-gem text-white text-base sm:text-lg"></i>
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden ring-2 ring-cyan-400/60 shadow-lg shadow-cyan-500/20 bg-slate-950 flex items-center justify-center shrink-0">
+                        <svg id="aquest-brand-logo-svg" viewBox="0 0 200 200" class="w-full h-full object-cover" role="img" aria-label="Logo AQUEST TECH">
+                            <defs>
+                                <radialGradient id="aqBgGrad" cx="50%" cy="42%" r="60%">
+                                    <stop offset="0%" stop-color="#132238"/>
+                                    <stop offset="70%" stop-color="#09101D"/>
+                                    <stop offset="100%" stop-color="#05080F"/>
+                                </radialGradient>
+                                <linearGradient id="aqRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="50%" stop-color="#0284C7"/>
+                                    <stop offset="100%" stop-color="#00E5FF"/>
+                                </linearGradient>
+                                <linearGradient id="aqWhiteMark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="100%" stop-color="#CBD5E1"/>
+                                </linearGradient>
+                                <linearGradient id="aqBlueMark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="55%" stop-color="#0EA5E9"/>
+                                    <stop offset="100%" stop-color="#1D4ED8"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="96" fill="url(#aqBgGrad)"/>
+                            <circle cx="100" cy="100" r="92" fill="none" stroke="url(#aqRingGrad)" stroke-width="5.5"/>
+                            <!-- Emblem A (Left White Wing + Right Cyan/Blue Arrow Wing) -->
+                            <polygon points="94,34 115,34 62,126 38,126" fill="url(#aqWhiteMark)"/>
+                            <polygon points="69,106 106,106 106,126 57,126" fill="url(#aqWhiteMark)"/>
+                            <polygon points="118,48 158,126 132,126 106,76" fill="url(#aqBlueMark)"/>
+                            <!-- Wordmark -->
+                            <text x="100" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="21" letter-spacing="0.5">
+                                <tspan fill="#FFFFFF">AQUEST</tspan>
+                                <tspan fill="#22D3EE">TECH</tspan>
+                            </text>
+                            <text x="100" y="162" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="5.6" letter-spacing="1.6" fill="#CBD5E1">DIGITAL SOLUTION FOR A BETTER FUTURE</text>
+                        </svg>
                     </div>
-                    <div class="leading-tight">
+                    <div class="leading-tight flex flex-col justify-center">
                         <div class="flex items-center gap-2">
                             <span class="font-extrabold tracking-wider text-sm sm:text-lg bg-gradient-to-r from-white to-cyan-200 bg-clip-text text-transparent">AQUEST TECH</span>
                             <span class="hidden xl:inline-flex text-[10px] font-semibold uppercase tracking-widest bg-indigo-500/20 text-cyan-300 border border-cyan-400/30 px-2 py-0.5 rounded-full">Wedding Studio</span>
                         </div>
-                        <p class="text-[11px] text-slate-400 hidden lg:block">Invitation Generator &amp; Guest Hub</p>
+                        <p class="text-[11px] text-slate-400 hidden lg:block">Digital Solution For A Better Future</p>
                     </div>
                 </div>
 
@@ -1049,14 +1083,15 @@
 
                     <!-- Lokasi & QR Code -->
                     <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-boho-rose/20 max-w-xl mx-auto flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-                        <div id="qrcode-container" class="p-2 bg-white rounded-xl border border-slate-200 shrink-0 flex items-center justify-center"></div>
-                        <div class="space-y-2 flex-1">
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-boho-roseDark">Lokasi Acara</p>
-                            <p id="pub-full-address" class="text-xs text-boho-brown leading-relaxed">Jl. DR. Ide Anak Agung Gde Agung, Mega Kuningan, Jakarta</p>
-                            <a id="pub-maps-link" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-boho-rose hover:bg-boho-roseDark text-white text-xs font-semibold px-4 py-2 rounded-full transition">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <span>Buka Google Maps</span>
-                            </a>
+            <!-- Logo Brand -->
+            <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-full border border-goldAccent/70 bg-emeraldMid flex items-center justify-center text-goldSoft">
+                    <i class="fa-solid fa-rings-wedding text-sm"></i>
+                </div>
+                <div class="leading-none">
+                    <span class="font-script text-2xl text-goldSoft tracking-wide">The Wedding</span>
+                </div>
+            </a>
                         </div>
                     </div>
                 </section>
@@ -1614,26 +1649,119 @@
         let deferredPwaPrompt = null;
         let pwaManifestUrl = null;
         let pwaIconUrl = null;
+        let pwaIcon192Url = null;
 
-        function createPwaIconDataUri() {
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#4F46E5"/>
-                        <stop offset="100%" stop-color="#06B6D4"/>
-                    </linearGradient>
-                </defs>
-                <rect width="512" height="512" rx="112" fill="url(#g)"/>
-                <polygon points="256,118 394,232 256,396 118,232" fill="#FFFFFF" opacity="0.95"/>
-                <polygon points="256,156 350,234 256,348 162,234" fill="#4F46E5" opacity="0.22"/>
-            </svg>`;
-            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        function createPwaIconDataUri(size = 512) {
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+
+            const cx = size / 2;
+            const cy = size / 2;
+            const outerR = size * 0.46;
+
+            if (!ctx) {
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+                    <circle cx="100" cy="100" r="96" fill="#09101D"/>
+                    <circle cx="100" cy="100" r="92" fill="none" stroke="#00E5FF" stroke-width="5.5"/>
+                    <polygon points="94,34 115,34 62,126 38,126" fill="#FFFFFF"/>
+                    <polygon points="69,106 106,106 106,126 57,126" fill="#FFFFFF"/>
+                    <polygon points="118,48 158,126 132,126 106,76" fill="#0EA5E9"/>
+                </svg>`;
+                return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+            }
+
+            const bgGrad = ctx.createRadialGradient(cx, size * 0.42, size * 0.05, cx, cy, outerR);
+            bgGrad.addColorStop(0, "#15253E");
+            bgGrad.addColorStop(0.75, "#09101D");
+            bgGrad.addColorStop(1, "#05080F");
+            ctx.fillStyle = "#05080F";
+            ctx.fillRect(0, 0, size, size);
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+            ctx.fillStyle = bgGrad;
+            ctx.fill();
+
+            const ringGrad = ctx.createLinearGradient(0, 0, size, size);
+            ringGrad.addColorStop(0, "#38BDF8");
+            ringGrad.addColorStop(0.5, "#0284C7");
+            ringGrad.addColorStop(1, "#00E5FF");
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+            ctx.strokeStyle = ringGrad;
+            ctx.lineWidth = Math.max(4, Math.round(size * 0.026));
+            ctx.stroke();
+
+            ctx.save();
+            const scale = size / 200;
+            ctx.scale(scale, scale);
+
+            const whiteGrad = ctx.createLinearGradient(38, 34, 115, 126);
+            whiteGrad.addColorStop(0, "#FFFFFF");
+            whiteGrad.addColorStop(1, "#CBD5E1");
+            ctx.fillStyle = whiteGrad;
+            ctx.beginPath();
+            ctx.moveTo(94, 34);
+            ctx.lineTo(115, 34);
+            ctx.lineTo(62, 126);
+            ctx.lineTo(38, 126);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(69, 106);
+            ctx.lineTo(106, 106);
+            ctx.lineTo(106, 126);
+            ctx.lineTo(57, 126);
+            ctx.closePath();
+            ctx.fill();
+
+            const blueGrad = ctx.createLinearGradient(106, 48, 158, 126);
+            blueGrad.addColorStop(0, "#38BDF8");
+            blueGrad.addColorStop(0.55, "#0EA5E9");
+            blueGrad.addColorStop(1, "#1D4ED8");
+            ctx.fillStyle = blueGrad;
+            ctx.beginPath();
+            ctx.moveTo(118, 48);
+            ctx.lineTo(158, 126);
+            ctx.lineTo(132, 126);
+            ctx.lineTo(106, 76);
+            ctx.closePath();
+            ctx.fill();
+
+            if (size >= 192) {
+                ctx.font = "800 20px Inter, Arial, sans-serif";
+                ctx.textBaseline = "middle";
+                const aquestText = "AQUEST ";
+                const techText = "TECH";
+                const totalW = ctx.measureText(aquestText + techText).width;
+                const startX = 100 - totalW / 2;
+
+                ctx.textAlign = "left";
+                ctx.fillStyle = "#FFFFFF";
+                ctx.fillText(aquestText, startX, 147);
+
+                ctx.fillStyle = "#22D3EE";
+                ctx.fillText(techText, startX + ctx.measureText(aquestText).width, 147);
+
+                ctx.textAlign = "center";
+                ctx.font = "600 5.4px Inter, Arial, sans-serif";
+                ctx.fillStyle = "#CBD5E1";
+                ctx.fillText("DIGITAL SOLUTION FOR A BETTER FUTURE", 100, 162);
+            }
+            ctx.restore();
+
+            return canvas.toDataURL("image/png");
         }
 
         function setupPwaSupport() {
             try {
-                const iconUri = createPwaIconDataUri();
-                pwaIconUrl = iconUri;
+                const icon192 = createPwaIconDataUri(192);
+                const icon512 = createPwaIconDataUri(512);
+                pwaIcon192Url = icon192;
+                pwaIconUrl = icon512;
 
                 let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
                 if (!appleIcon) {
@@ -1641,7 +1769,8 @@
                     appleIcon.rel = "apple-touch-icon";
                     document.head.appendChild(appleIcon);
                 }
-                appleIcon.href = iconUri;
+                appleIcon.setAttribute("sizes", "192x192");
+                appleIcon.href = icon192;
 
                 const startUrl = `${window.location.origin}${window.location.pathname}${window.location.search || ""}`;
                 const manifestObj = {
@@ -1655,8 +1784,8 @@
                     background_color: "#0F172A",
                     theme_color: "#0F172A",
                     icons: [
-                        { src: iconUri, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
-                        { src: iconUri, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                        { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+                        { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
                     ]
                 };
 
@@ -2833,54 +2962,164 @@
                     <h3 class="font-script text-3xl" style="color: ${v.primaryDark};">${escapeHtml(p.coupleShort)}</h3>
                     <div class="w-36 h-36 mx-auto rounded-2xl overflow-hidden shadow" style="border: 2px solid ${v.primary}66;">
                         <img src="${escapeHtml(p.heroPhoto)}" alt="Preview" onerror="this.src='https://placehold.co/300x300/F3E5DE/5A463E?text=Wedding'" class="w-full h-full object-cover">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden ring-2 ring-cyan-400/60 shadow-lg shadow-cyan-500/20 bg-slate-950 flex items-center justify-center shrink-0">
+                        <svg id="aquest-brand-logo-svg" viewBox="0 0 200 200" class="w-full h-full object-cover" role="img" aria-label="Logo AQUEST TECH">
+                            <defs>
+                                <radialGradient id="aqBgGrad" cx="50%" cy="42%" r="60%">
+                                    <stop offset="0%" stop-color="#132238"/>
+                                    <stop offset="70%" stop-color="#09101D"/>
+                                    <stop offset="100%" stop-color="#05080F"/>
+                                </radialGradient>
+                                <linearGradient id="aqRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="50%" stop-color="#0284C7"/>
+                                    <stop offset="100%" stop-color="#00E5FF"/>
+                                </linearGradient>
+                                <linearGradient id="aqWhiteMark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="100%" stop-color="#CBD5E1"/>
+                                </linearGradient>
+                                <linearGradient id="aqBlueMark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38BDF8"/>
+                                    <stop offset="55%" stop-color="#0EA5E9"/>
+                                    <stop offset="100%" stop-color="#1D4ED8"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="96" fill="url(#aqBgGrad)"/>
+                            <circle cx="100" cy="100" r="92" fill="none" stroke="url(#aqRingGrad)" stroke-width="5.5"/>
+                            <!-- Emblem A (Left White Wing + Right Cyan/Blue Arrow Wing) -->
+                            <polygon points="94,34 115,34 62,126 38,126" fill="url(#aqWhiteMark)"/>
+                            <polygon points="69,106 106,106 106,126 57,126" fill="url(#aqWhiteMark)"/>
+                            <polygon points="118,48 158,126 132,126 106,76" fill="url(#aqBlueMark)"/>
+                            <!-- Wordmark -->
+                            <text x="100" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="21" letter-spacing="0.5">
+                                <tspan fill="#FFFFFF">AQUEST</tspan>
+                                <tspan fill="#22D3EE">TECH</tspan>
+                            </text>
+                            <text x="100" y="162" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="5.6" letter-spacing="1.6" fill="#CBD5E1">DIGITAL SOLUTION FOR A BETTER FUTURE</text>
+                        </svg>
                     </div>
-                    <div class="pt-1 space-y-0.5">
-                        <p class="font-serif text-sm font-bold" style="color: ${v.text};">${escapeHtml(p.brideName)}</p>
-                        <p class="font-script text-xl" style="color: ${v.primary};">&amp;</p>
-                        <p class="font-serif text-sm font-bold" style="color: ${v.text};">${escapeHtml(p.groomName)}</p>
-                    </div>
-                    <div class="inline-block px-4 py-1 rounded text-[11px] font-semibold shadow-sm" style="background-color: ${v.ribbonBg}; color: ${v.ribbonText};">
-                        ${escapeHtml(p.dateRibbon)}
-                    </div>
-                    <div class="grid grid-cols-4 gap-1.5 max-w-[240px] mx-auto">
-                        <div class="rounded-xl p-1.5 shadow-sm" style="background-color: ${v.card}; border: 1px solid ${v.primary}35;">
-                            <div id="preview-cd-days" class="font-serif text-xs font-bold" style="color: ${v.primaryDark};">00</div>
-                            <div class="text-[9px]" style="color: ${v.textMuted};">Hari</div>
+                    <div class="leading-tight flex flex-col justify-center">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold tracking-wider text-sm sm:text-lg bg-gradient-to-r from-white to-cyan-200 bg-clip-text text-transparent">AQUEST TECH</span>
+                            <span class="hidden xl:inline-flex text-[10px] font-semibold uppercase tracking-widest bg-indigo-500/20 text-cyan-300 border border-cyan-400/30 px-2 py-0.5 rounded-full">Wedding Studio</span>
                         </div>
-                        <div class="rounded-xl p-1.5 shadow-sm" style="background-color: ${v.card}; border: 1px solid ${v.primary}35;">
-                            <div id="preview-cd-hours" class="font-serif text-xs font-bold" style="color: ${v.primaryDark};">00</div>
-                            <div class="text-[9px]" style="color: ${v.textMuted};">Jam</div>
-                        </div>
-                        <div class="rounded-xl p-1.5 shadow-sm" style="background-color: ${v.card}; border: 1px solid ${v.primary}35;">
-                            <div id="preview-cd-minutes" class="font-serif text-xs font-bold" style="color: ${v.primaryDark};">00</div>
-                            <div class="text-[9px]" style="color: ${v.textMuted};">Menit</div>
-                        </div>
-                        <div class="rounded-xl p-1.5 shadow-sm" style="background-color: ${v.card}; border: 1px solid ${v.primary}35;">
-                            <div id="preview-cd-seconds" class="font-serif text-xs font-bold" style="color: ${v.primaryDark};">00</div>
-                            <div class="text-[9px]" style="color: ${v.textMuted};">Detik</div>
-                        </div>
-                    </div>
-                    <div class="rounded-2xl p-3 text-left space-y-2" style="background-color: ${v.card}; border: 1px solid ${v.primary}40;">
-                        <div>
-                            <p class="text-[11px] font-bold" style="color: ${v.primaryDark};">Akad &amp; Resepsi</p>
-                            <p class="text-[11px]" style="color: ${v.text};">${escapeHtml(p.akadDate)} &bull; ${escapeHtml(p.akadVenue)}</p>
-                            <p class="text-[11px]" style="color: ${v.textMuted};">${escapeHtml(p.resepsiDate)} &bull; ${escapeHtml(p.resepsiVenue)}</p>
-                        </div>
-                        <p class="text-[10px] pt-1.5" style="color: ${v.textMuted}; border-top: 1px solid ${v.primary}30;">${escapeHtml(p.fullAddress)}</p>
-                    </div>
-                    <div class="rounded-2xl p-3 text-left space-y-2" style="background-color: ${v.card}; border: 1px solid ${v.primary}40;">
-                        <p class="text-[11px] font-bold" style="color: ${v.primaryDark};">Galeri Momen (6 Foto)</p>
-                        <div class="grid grid-cols-3 gap-1.5">
-                            <img src="${escapeHtml(p.gallery1)}" alt="G1" onerror="this.src='https://placehold.co/150x150/F3E5DE/5A463E?text=1'" class="w-full h-14 object-cover rounded-lg">
-                            <img src="${escapeHtml(p.gallery2)}" alt="G2" onerror="this.src='https://placehold.co/150x150/F3E5DE/5A463E?text=2'" class="w-full h-14 object-cover rounded-lg">
-                            <img src="${escapeHtml(p.gallery3)}" alt="G3" onerror="this.src='https://placehold.co/150x150/F3E5DE/5A463E?text=3'" class="w-full h-14 object-cover rounded-lg">
-                            <img src="${escapeHtml(p.gallery4)}" alt="G4" onerror="this.src='https://placehold.co/150x150/F3E5DE/5A463E?text=4'" class="w-full h-14 object-cover rounded-lg">
-                            <img src="${escapeHtml(p.gallery5)}" alt="G5" onerror="this.src='https://placehold.co/150x150/F3E5DE/5A463E?text=5'" class="w-full h-14 object-cover rounded-lg">
-                            <img src="${escapeHtml(p.gallery6)}" alt="G6" onerror="this.src='https://placehold.co/150x150/F3E5DE/5A463E?text=6'" class="w-full h-14 object-cover rounded-lg">
-                        </div>
+                        <p class="text-[11px] text-slate-400 hidden lg:block">Digital Solution For A Better Future</p>
                     </div>
                 </div>
-            `;
+        function createPwaIconDataUri(size = 512) {
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+
+            if (!ctx) {
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                    <defs>
+                        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#4F46E5"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="512" height="512" rx="112" fill="url(#g)"/>
+                    <polygon points="256,118 394,232 256,396 118,232" fill="#FFFFFF" opacity="0.95"/>
+                    <polygon points="256,156 350,234 256,348 162,234" fill="#4F46E5" opacity="0.22"/>
+                </svg>`;
+                return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+            }
+
+            const cx = size / 2;
+            const cy = size / 2;
+            const outerR = size * 0.46;
+
+            // Latar melingkar gelap bergradasi biru tua
+            const bgGrad = ctx.createRadialGradient(cx, size * 0.42, size * 0.05, cx, cy, outerR);
+            bgGrad.addColorStop(0, "#15253E");
+            bgGrad.addColorStop(0.75, "#09101D");
+            bgGrad.addColorStop(1, "#05080F");
+            ctx.fillStyle = "#05080F";
+            ctx.fillRect(0, 0, size, size);
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+            ctx.fillStyle = bgGrad;
+            ctx.fill();
+
+            // Cincin biru neon luar
+            const ringGrad = ctx.createLinearGradient(0, 0, size, size);
+            ringGrad.addColorStop(0, "#38BDF8");
+            ringGrad.addColorStop(0.5, "#0284C7");
+            ringGrad.addColorStop(1, "#00E5FF");
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+            ctx.strokeStyle = ringGrad;
+            ctx.lineWidth = Math.max(4, Math.round(size * 0.026));
+            ctx.stroke();
+
+            // Simbol "A" putih kiri & aksen biru kanan
+            ctx.save();
+            const scale = size / 200;
+            ctx.scale(scale, scale);
+
+            const whiteGrad = ctx.createLinearGradient(38, 34, 115, 126);
+            whiteGrad.addColorStop(0, "#FFFFFF");
+            whiteGrad.addColorStop(1, "#CBD5E1");
+            ctx.fillStyle = whiteGrad;
+            ctx.beginPath();
+            ctx.moveTo(94, 34);
+            ctx.lineTo(115, 34);
+            ctx.lineTo(62, 126);
+            ctx.lineTo(38, 126);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(69, 106);
+            ctx.lineTo(106, 106);
+            ctx.lineTo(106, 126);
+            ctx.lineTo(57, 126);
+            ctx.closePath();
+            ctx.fill();
+
+            const blueGrad = ctx.createLinearGradient(106, 48, 158, 126);
+            blueGrad.addColorStop(0, "#38BDF8");
+            blueGrad.addColorStop(0.55, "#0EA5E9");
+            blueGrad.addColorStop(1, "#1D4ED8");
+            ctx.fillStyle = blueGrad;
+            ctx.beginPath();
+            ctx.moveTo(118, 48);
+            ctx.lineTo(158, 126);
+            ctx.lineTo(132, 126);
+            ctx.lineTo(106, 76);
+            ctx.closePath();
+            ctx.fill();
+
+            if (size >= 192) {
+                ctx.font = "800 20px Inter, Arial, sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                const aquestText = "AQUEST ";
+                const techText = "TECH";
+                const totalW = ctx.measureText(aquestText + techText).width;
+                const startX = 100 - totalW / 2;
+
+                ctx.textAlign = "left";
+                ctx.fillStyle = "#FFFFFF";
+                ctx.fillText(aquestText, startX, 147);
+
+                ctx.fillStyle = "#22D3EE";
+                ctx.fillText(techText, startX + ctx.measureText(aquestText).width, 147);
+
+                ctx.textAlign = "center";
+                ctx.font = "600 5.4px Inter, Arial, sans-serif";
+                ctx.fillStyle = "#CBD5E1";
+                ctx.fillText("DIGITAL SOLUTION FOR A BETTER FUTURE", 100, 162);
+            }
+            ctx.restore();
+
+            return canvas.toDataURL("image/png");
         }
 
         function buildAppShareUrl(projectSlugOrId, guestName = "") {
