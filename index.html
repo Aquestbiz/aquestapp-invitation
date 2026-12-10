@@ -2391,6 +2391,7 @@
                 await syncUserOwnedProjectFromFirestore(googleUser);
                 updateGoogleAuthUI();
                 renderTemplatesGrid();
+                window.scrollTo({ top: 0, behavior: "instant" });
                 showToast(`Berhasil login sebagai ${googleUser.displayName || googleUser.email}`);
             } catch (err) {
                 console.error("Google login error:", err);
@@ -2518,6 +2519,7 @@
             };
 
             onAuthStateChanged(auth, async (user) => {
+                const wasLoggedOut = !googleUser;
                 googleUser = user || null;
                 if (googleUser && !detectGuestViewFromLocation()) {
                     isLockedGuestView = false;
@@ -2525,9 +2527,15 @@
                 updateGoogleAuthUI();
                 renderTemplatesGrid();
                 if (googleUser) {
+                    if (wasLoggedOut) {
+                        window.scrollTo({ top: 0, behavior: "instant" });
+                    }
                     await syncUserOwnedProjectFromFirestore(googleUser);
                     updateGoogleAuthUI();
                     renderTemplatesGrid();
+                    if (wasLoggedOut) {
+                        window.scrollTo({ top: 0, behavior: "instant" });
+                    }
                 }
             });
 
