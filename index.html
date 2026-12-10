@@ -177,7 +177,7 @@ body.public-page{background:#f3f1eb;min-height:100vh;padding:24px 14px 48px}.pub
   </section>
   <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getDatabase, ref, get, set, update, push, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 // Konfigurasi proyek Firebase AQUEST yang sudah Anda gunakan.
@@ -257,11 +257,34 @@ document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>
   document.querySelectorAll(".tab-content").forEach(p=>p.classList.add("hidden"));
   $("tab-"+btn.dataset.tab).classList.remove("hidden");
 }));
+// Login Google: gunakan popup dari klik langsung agar sesi tidak hilang saat
+// browser Android kembali ke halaman utama setelah redirect.
 async function signIn(){
-  try{provider.setCustomParameters({prompt:"select_account"});await signInWithRedirect(auth,provider);}
-  catch(e){console.error("Login Google gagal:",e);alert("Login Google gagal: "+(e.code||"error")+" — "+e.message);}
+  const buttons=[$("loginBtn"),$("heroLogin")];
+  buttons.forEach(b=>{if(b){b.disabled=true;b.textContent="Menghubungkan ke Google…";}});
+  try{
+    await setPersistence(auth,browserLocalPersistence);
+    provider.setCustomParameters({prompt:"select_account"});
+    const result=await signInWithPopup(auth,provider);
+    if(result && result.user){
+      currentUser=result.user;
+      console.info("Login Google berhasil:",result.user.email);
+      // onAuthStateChanged akan membuka dashboard setelah sesi Firebase aktif.
+    }
+  }catch(e){
+    console.error("Login Google gagal:",e);
+    const redirectFallback=["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported"].includes(e.code);
+    if(redirectFallback){
+      try{await signInWithRedirect(auth,provider);return;}
+      catch(redirectError){console.error("Redirect Google gagal:",redirectError);alert("Login Google gagal: "+(redirectError.code||"error")+" — "+redirectError.message);}
+    }else{
+      alert("Login Google gagal: "+(e.code||"error")+" — "+e.message+"\n\nPastikan domain aquestapp-invitation.vercel.app sudah ditambahkan di Firebase Authentication > Settings > Authorized domains.");
+    }
+  }finally{
+    buttons.forEach(b=>{if(b){b.disabled=false;b.textContent=b.id==="loginBtn"?"Masuk dengan Gmail":"Mulai dengan Google";}});
+  }
 }
-getRedirectResult(auth).then(result=>{if(result&&result.user)console.info("Login Google berhasil:",result.user.email);})
+getRedirectResult(auth).then(result=>{if(result&&result.user)console.info("Login Google via redirect berhasil:",result.user.email);})
 .catch(e=>{console.error("Hasil login Google:",e);alert("Login Google gagal: "+(e.code||"error")+" — "+e.message);});
 $("loginBtn").addEventListener("click",signIn); $("heroLogin").addEventListener("click",signIn);
 $("logoutBtn").addEventListener("click",async()=>{
@@ -283,6 +306,7 @@ async function checkPaid(uid){
 }
 onAuthStateChanged(auth,async user=>{
   currentUser=user;
+  console.info("Status autentikasi Firebase:",user?user.email:"belum login");
   welcome.classList.toggle("hidden",!!user);
   appArea.classList.toggle("hidden",!user);
   $("loginBtn").classList.toggle("hidden",!!user);
