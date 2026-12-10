@@ -258,18 +258,18 @@ document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>
   $("tab-"+btn.dataset.tab).classList.remove("hidden");
 }));
 async function signIn(){
-  try{await signInWithRedirect(auth,provider);}
-  catch(e){alert("Login Google gagal: "+e.code+" — "+e.message);}
+  try{provider.setCustomParameters({prompt:"select_account"});await signInWithRedirect(auth,provider);}
+  catch(e){console.error("Login Google gagal:",e);alert("Login Google gagal: "+(e.code||"error")+" — "+e.message);}
 }
-getRedirectResult(auth).catch(e=>{console.error("Hasil login Google:",e);alert("Login Google gagal: "+e.code+" — "+e.message);});
+getRedirectResult(auth).then(result=>{if(result&&result.user)console.info("Login Google berhasil:",result.user.email);})
+.catch(e=>{console.error("Hasil login Google:",e);alert("Login Google gagal: "+(e.code||"error")+" — "+e.message);});
 $("loginBtn").addEventListener("click",signIn); $("heroLogin").addEventListener("click",signIn);
 $("logoutBtn").addEventListener("click",()=>signOut(auth));
 
+const SUPER_ADMIN_EMAIL = "yosepabdulm@gmail.com";
+function isSuperAdmin(user){return !!user && (user.email||"").toLowerCase()===SUPER_ADMIN_EMAIL;}
 async function checkPaid(uid){
-  // Admin mengaktifkan akses dengan mengatur users/{uid}/access/paid = true.
   const accessSnap=await get(ref(db,`users/${uid}/access/paid`));
-  // Status paid hanya boleh diaktifkan oleh admin tepercaya melalui Firebase Console/backend.
-  // Jangan menerima status pembayaran yang ditulis langsung oleh browser pelanggan.
   return accessSnap.val()===true;
 }
 onAuthStateChanged(auth,async user=>{
@@ -279,18 +279,21 @@ onAuthStateChanged(auth,async user=>{
   $("loginBtn").classList.toggle("hidden",!!user);
   $("logoutBtn").classList.toggle("hidden",!user);
   $("userLabel").textContent=user ? (user.displayName||user.email) : "Belum login";
-  if(!user)return;
-  $("accessPill").textContent="Memeriksa akses…";
+  if(!user){workspace.classList.add("hidden");paywall.classList.add("hidden");hasPaidAccess=false;return;}
+  $("accessPill").textContent="Menyiapkan dashboard…";
   workspace.classList.add("hidden");paywall.classList.add("hidden");
   try{
-    await set(ref(db,`users/${user.uid}/profile`),{name:user.displayName||"",email:user.email||"",photoURL:user.photoURL||"",lastLoginAt:Date.now()});
-    hasPaidAccess=await checkPaid(user.uid);
-    $("accessPill").textContent=hasPaidAccess?"Akses aktif":"Menunggu pembayaran";
+    // Gagal menyimpan profil tidak boleh membatalkan proses masuk dashboard.
+    try{await set(ref(db,`users/${user.uid}/profile`),{name:user.displayName||"",email:user.email||"",photoURL:user.photoURL||"",lastLoginAt:Date.now()});}
+    catch(profileError){console.warn("Profil belum tersimpan:",profileError);}
+    // Super Admin langsung mendapat akses dashboard tanpa status pembayaran.
+    hasPaidAccess=isSuperAdmin(user)?true:await checkPaid(user.uid);
+    $("accessPill").textContent=isSuperAdmin(user)?"Super Admin":(hasPaidAccess?"Akses aktif":"Menunggu pembayaran");
     $("accessPill").style.background=hasPaidAccess?"#e3f1e5":"#fff1d9";
     workspace.classList.toggle("hidden",!hasPaidAccess);
     paywall.classList.toggle("hidden",hasPaidAccess);
     if(hasPaidAccess){renderTemplates();loadMyInvites();}
-  }catch(e){$("accessPill").textContent="Periksa konfigurasi Firebase";paywall.classList.remove("hidden");console.error(e);}
+  }catch(e){$("accessPill").textContent="Gagal memeriksa akses";paywall.classList.remove("hidden");console.error("Pemeriksaan akses:",e);}
 });
 
 async function saveInvitation(publish=false){
