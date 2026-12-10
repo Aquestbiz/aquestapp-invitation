@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a16">
+  <title>Undangan Pernikahan — AQUEST INVITATION</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.public-page{background:#f3f1eb;min-height:100vh;padding:24px 14px 48px}
+    .public-wrap{max-width:760px;margin:auto}.public-card{overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 18px 55px #18251c18}
+    .public-cover{min-height:390px;padding:70px 24px 54px;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#e5eee5,#f8f4e9);color:#304b3a}
+    .public-cover.gold{background:linear-gradient(145deg,#f4e8c9,#fffaf0);color:#765b2e}.public-cover.rose{background:linear-gradient(145deg,#f5e1df,#fff8f5);color:#805b5c}.public-cover.night{background:linear-gradient(145deg,#18231f,#34483d);color:#f5ecd9}
+    .public-cover img{width:150px;height:150px;object-fit:cover;border-radius:50%;margin:0 auto 22px;border:5px solid #ffffff99}.public-cover small{letter-spacing:.25em}.public-cover h1{font:400 clamp(2.1rem,7vw,4rem)/1.1 Georgia,serif;margin:20px 0}.public-cover h1 i{font-size:.7em}.public-cover p{letter-spacing:.12em}
+    .public-content{padding:34px clamp(20px,6vw,54px);text-align:center;color:#34443a}.public-content section{padding:25px 0;border-bottom:1px solid #e9e6dc}.public-content h2{font:400 1.7rem Georgia,serif}.public-content p{white-space:pre-line;line-height:1.8}.public-event{margin:18px auto;padding:20px;background:#f6f5ef;border-radius:16px;max-width:480px}.public-event b,.public-event span{display:block;margin:8px}.public-btn{display:inline-block;margin:8px;padding:12px 20px;border-radius:30px;background:#304b3a;color:white;text-decoration:none}.public-footer{text-align:center;padding:24px;color:#777;font-size:.85rem}.public-error{text-align:center;padding:80px 20px}.public-gallery{max-width:100%;max-height:420px;object-fit:contain;border-radius:14px}.hidden{display:none!important}
+  </style>
+</head>
+<body class="public-page">
+  <main class="public-wrap">
+    <article id="invitation" class="public-card hidden">
+      <header id="cover" class="public-cover sage">
+        <img id="coverImage" class="hidden" alt="Foto pasangan">
+        <small>THE WEDDING OF</small>
+        <h1><span id="groom">—</span><br><i>&</i><br><span id="bride">—</span></h1>
+        <p id="date">Dengan penuh kebahagiaan</p>
+      </header>
+      <div class="public-content">
+        <section><p id="opening"></p><h2 id="couple"></h2><p id="parents"></p></section>
+        <section><h2>Rangkaian Acara</h2><div class="public-event"><small>AKAD NIKAH</small><b id="akadDate"></b><span id="akadTime"></span><p id="akadPlace"></p></div><div class="public-event"><small>RESEPSI</small><b id="receptionDate"></b><span id="receptionTime"></span><p id="receptionPlace"></p></div><a id="maps" class="public-btn hidden" target="_blank" rel="noopener">Petunjuk Lokasi</a></section>
+        <section id="storySection" class="hidden"><h2 id="storyTitle">Cerita Kami</h2><p id="story"></p><p id="quote"></p></section>
+        <section id="giftSection" class="hidden"><h2>Hadiah</h2><p id="giftMessage"></p><p id="giftAccount"></p></section>
+        <section><h2>Konfirmasi Kehadiran</h2><p>Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir.</p><a id="rsvp" class="public-btn hidden" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a></section>
+      </div>
+    </article>
+    <div id="loading" class="public-error">Memuat undangan…</div>
+    <div id="error" class="public-error hidden"><h2>Undangan tidak ditemukan</h2><p>Periksa kembali tautan undangan atau hubungi pemilik undangan.</p><a class="public-btn" href="/">Kembali ke AQUEST INVITATION</a></div>
+    <footer class="public-footer">Dibuat dengan AQUEST INVITATION</footer>
+  </main>
+  <script type="module" src="public.js"></script>
+</body>
+</html>

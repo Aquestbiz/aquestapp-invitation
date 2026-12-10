@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a16">
+  <meta name="description" content="AQUEST INVITATION — platform undangan digital premium. Pilih template, edit, dan bagikan undangan.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>AQUEST INVITATION — Wedding Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">AQ</span><span>AQUEST <b>INVITATION</b></span></a>
+    <div class="top-actions">
+      <button id="installBtn" class="btn btn-light hidden" type="button">Pasang aplikasi</button>
+      <span id="userLabel" class="muted">Belum login</span>
+      <button id="loginBtn" class="btn btn-light">Masuk dengan Google</button>
+      <button id="logoutBtn" class="btn btn-ghost hidden">Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="welcome" class="welcome">
+      <div class="hero-copy">
+        <p class="eyebrow">WEDDING WEBSITE BUILDER</p>
+        <h1>Buat undangan yang<br><em>jadi cerita kalian.</em></h1>
+        <p>Pilih desain, atur setiap detail secara visual, lalu bagikan undangan digital kepada keluarga dan sahabat.</p>
+        <button id="heroLogin" class="btn btn-primary">Mulai dengan Google</button>
+      </div>
+      <div class="hero-card">
+        <div class="mini-invite">
+          <div class="mini-flower">✦</div><small>THE WEDDING OF</small>
+          <h2>Aditya <i>&</i> Anisa</h2><p>20 · 12 · 2026</p>
+          <div class="mini-line"></div><small>YOU ARE INVITED</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="appArea" class="hidden">
+      <nav class="app-nav" aria-label="Navigasi aplikasi">
+        <a href="#dashboard" class="nav-item active">⌂ <span>Beranda</span></a>
+        <a href="#templates" class="nav-item">▧ <span>Template</span></a>
+        <a href="#editor" class="nav-item">✎ <span>Editor</span></a>
+        <a href="#my-invitations" class="nav-item">♡ <span>Undangan</span></a>
+      </nav>
+      <div class="section-heading" id="dashboard">
+        <div><p class="eyebrow">RUANG KREASI</p><h2>Dashboard undangan</h2></div>
+        <span id="accessPill" class="pill">Memeriksa akses…</span>
+      </div>
+      <div id="paywall" class="notice hidden">
+        <h3>Akses editor belum aktif</h3>
+        <p>Editor hanya tersedia untuk pelanggan yang sudah menyelesaikan pembayaran dan diverifikasi admin.</p>
+        <p class="muted">Setelah pembayaran dikonfirmasi, admin perlu mengaktifkan akses akun Firebase Anda.</p>
+      </div>
+
+      <div id="workspace" class="hidden">
+        <div class="section-heading compact"><div><p class="eyebrow">LANGKAH 01</p><h2>Pilih template</h2></div></div>
+        <div id="templates" class="template-grid"></div>
+
+        <div class="editor-layout" id="editor">
+          <section class="panel editor-panel">
+            <div class="panel-title"><div><p class="eyebrow">LANGKAH 02</p><h2>Editor visual</h2></div><span class="live-dot">● LIVE</span></div>
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="couple">Mempelai</button>
+              <button class="tab" data-tab="event">Acara</button>
+              <button class="tab" data-tab="story">Cerita</button>
+              <button class="tab" data-tab="gallery">Galeri</button>
+              <button class="tab" data-tab="extras">Lainnya</button>
+            </div>
+            <div id="tab-couple" class="tab-content">
+              <label>Nama mempelai pria<input data-field="groom" placeholder="Nama lengkap pria"></label>
+              <label>Nama mempelai wanita<input data-field="bride" placeholder="Nama lengkap wanita"></label>
+              <label>Nama orang tua pria<input data-field="groomParents" placeholder="Putra dari Bapak… dan Ibu…"></label>
+              <label>Nama orang tua wanita<input data-field="brideParents" placeholder="Putri dari Bapak… dan Ibu…"></label>
+              <label>Kalimat pembuka<textarea data-field="opening" rows="3">Dengan memohon rahmat dan ridho Tuhan, kami bermaksud menyelenggarakan pernikahan putra-putri kami.</textarea></label>
+            </div>
+            <div id="tab-event" class="tab-content hidden">
+              <label>Tanggal akad<input data-field="akadDate" placeholder="Sabtu, 20 Desember 2026"></label>
+              <label>Waktu akad<input data-field="akadTime" placeholder="08.00 WIB"></label>
+              <label>Lokasi akad<textarea data-field="akadPlace" rows="2" placeholder="Nama gedung / alamat"></textarea></label>
+              <label>Tanggal resepsi<input data-field="receptionDate" placeholder="Sabtu, 20 Desember 2026"></label>
+              <label>Waktu resepsi<input data-field="receptionTime" placeholder="11.00–14.00 WIB"></label>
+              <label>Lokasi resepsi<textarea data-field="receptionPlace" rows="2" placeholder="Nama gedung / alamat"></textarea></label>
+              <label>Link Google Maps<input data-field="maps" placeholder="https://maps.google.com/..."></label>
+            </div>
+            <div id="tab-story" class="tab-content hidden">
+              <label>Judul cerita<input data-field="storyTitle" placeholder="Cerita kami"></label>
+              <label>Perjalanan cinta<textarea data-field="story" rows="6" placeholder="Ceritakan perjalanan kalian…"></textarea></label>
+              <label>Doa / kutipan<textarea data-field="quote" rows="3" placeholder="Tuliskan kutipan pilihan…"></textarea></label>
+            </div>
+            <div id="tab-gallery" class="tab-content hidden">
+              <label>Foto utama pasangan<input id="coverUpload" type="file" accept="image/*"></label>
+              <div id="uploadStatus" class="muted small"></div>
+              <label>URL musik latar (opsional)<input data-field="musicUrl" placeholder="URL file audio"></label>
+              <p class="hint">Foto diunggah ke Firebase Storage. Pastikan Storage sudah diaktifkan.</p>
+            </div>
+            <div id="tab-extras" class="tab-content hidden">
+              <label>Nomor rekening / e-wallet<input data-field="giftAccount" placeholder="Bank, nomor rekening, atas nama"></label>
+              <label>Pesan hadiah<textarea data-field="giftMessage" rows="2" placeholder="Kehadiran dan doa Anda…"></textarea></label>
+              <label>Kontak RSVP<input data-field="rsvpContact" placeholder="Nomor WhatsApp penerima RSVP"></label>
+              <label>Warna tema<select data-field="theme"><option value="sage">Sage & ivory</option><option value="gold">Gold luxury</option><option value="rose">Dusty rose</option><option value="night">Midnight</option></select></label>
+              <label>Slug / alamat undangan<input data-field="slug" placeholder="aditya-anisa"></label>
+              <p class="hint">Slug akan digunakan pada alamat publik setelah website dipasang di domain.</p>
+            </div>
+            <div class="editor-footer">
+              <button id="saveBtn" class="btn btn-primary">Simpan ke Firebase</button>
+              <button id="publishBtn" class="btn btn-light">Terbitkan undangan</button>
+              <span id="saveStatus" class="muted small"></span>
+            </div>
+          </section>
+
+          <section class="panel preview-panel">
+            <div class="preview-head"><div><p class="eyebrow">PRATINJAU LANGSUNG</p><h2>Preview undangan</h2></div><span class="pill">Mobile view</span></div>
+            <div id="preview" class="invite-preview sage">
+              <div class="preview-cover">
+                <div class="ornament">✦</div><small>THE WEDDING OF</small>
+                <h2><span id="pGroom">Nama Pria</span><br><i>&</i><br><span id="pBride">Nama Wanita</span></h2>
+                <p id="pDate">Tanggal pernikahan</p>
+                <div class="ornament">❧</div>
+              </div>
+              <div class="preview-body">
+                <p id="pOpening">Dengan memohon rahmat dan ridho Tuhan…</p>
+                <h3 id="pCouple">Nama Pria & Nama Wanita</h3>
+                <p id="pParents" class="muted"></p>
+                <div class="preview-event"><small>AKAD NIKAH</small><b id="pAkadDate">Tanggal akad</b><span id="pAkadTime">Waktu akad</span><p id="pAkadPlace">Lokasi akad</p></div>
+                <div class="preview-event"><small>RESEPSI</small><b id="pReceptionDate">Tanggal resepsi</b><span id="pReceptionTime">Waktu resepsi</span><p id="pReceptionPlace">Lokasi resepsi</p></div>
+                <p id="pStory" class="preview-story"></p>
+                <a id="pMaps" class="map-link hidden" target="_blank" rel="noopener">Lihat lokasi di Google Maps ↗</a>
+                <div class="preview-end">Terima kasih atas doa dan kehadiran Anda.</div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="panel saved-panel" id="my-invitations">
+          <div class="panel-title"><div><p class="eyebrow">TERSIMPAN DI AKUN</p><h2>Undangan saya</h2></div><button id="newInviteBtn" class="btn btn-light">Undangan baru</button></div>
+          <div id="myInvites" class="saved-list"><p class="muted">Belum ada undangan tersimpan.</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 AQUEST INVITATION · Made with care <span class="pwa-status" id="pwaStatus">Aplikasi web</span></footer>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.warn));
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "profile": {
+          ".write": "auth != null && auth.uid === $uid"
+        },
+        "access": {
+          ".write": false
+        }
+      }
+    },
+    "invitations": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && root.child('users').child(auth.uid).child('access').child('paid').val() === true"
+      }
+    },
+    "publicInvitations": {
+      "$slug": {
+        ".read": "data.child('published').val() === true",
+        ".write": "auth != null && newData.child('ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('access').child('paid').val() === true"
+      }
+    }
+  }
+}
