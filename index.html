@@ -8,17 +8,39 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
   <title>AQUEST INVITATION — Wedding Editor</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--bg:#f4f5f1;--ink:#1b2922;--muted:#778078;--green:#193d2d;--line:#e4e8e1;--card:#fff;--gold:#c6a66b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,textarea,select{font:inherit}.topbar{height:72px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:#12271e;color:white}.brand{display:flex;gap:11px;align-items:center;color:white;text-decoration:none;font-size:14px;letter-spacing:2px}.brand b{font-weight:400;color:#c9b17e}.brand-mark{display:grid;place-items:center;width:37px;height:37px;border:1px solid #bda36e;border-radius:50%;font-family:Georgia;font-size:15px;color:#d7c18e}.top-actions{display:flex;align-items:center;gap:12px}.muted{color:var(--muted)}.topbar .muted{color:#c4d0c8;font-size:12px}.btn{border:0;border-radius:8px;padding:12px 17px;font-weight:600;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--green);color:white}.btn-light{background:#e9eee8;color:#20382b}.btn-ghost{background:transparent;color:white;border:1px solid #567061}.hidden{display:none!important}main{max-width:1400px;margin:auto;padding:38px 5vw 70px}.welcome{min-height:400px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:40px;padding:38px 4vw;background:#e9eee7;border-radius:18px;overflow:hidden}.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:700;color:#8a9a8d;margin:0 0 12px}.hero-copy h1{font:500 clamp(38px,5vw,65px)/1.1 'Playfair Display',serif;margin:0 0 18px}.hero-copy h1 em{color:#647e69}.hero-copy>p:not(.eyebrow){max-width:500px;color:#66736a;line-height:1.8;margin-bottom:25px}.hero-card{display:grid;place-items:center;min-height:310px;background:radial-gradient(circle at 50% 40%,#c8d4c7,#91a994);border-radius:14px}.mini-invite{width:210px;min-height:270px;background:#faf8f0;text-align:center;padding:30px 15px;box-shadow:0 20px 45px #1c332a33;color:#3d5143}.mini-invite small{font-size:8px;letter-spacing:2px}.mini-flower{font-size:24px;color:#b79a63;margin-bottom:15px}.mini-invite h2{font:26px 'Playfair Display';margin:24px 0 10px}.mini-invite h2 i{color:#ad956b}.mini-invite p{font-size:10px;letter-spacing:2px}.mini-line{height:1px;background:#d8cba9;margin:25px auto;width:55%}.section-heading{display:flex;justify-content:space-between;align-items:end;margin:42px 0 20px}.section-heading h2,.panel h2{font:500 27px 'Playfair Display';margin:0}.pill{border-radius:30px;background:#e8eee8;color:#43604c;padding:7px 12px;font-size:11px}.notice{padding:24px;border:1px solid #eadbb8;background:#fffaf0;border-radius:12px;margin:20px 0}.notice h3{margin-top:0}.notice p{color:#756a55;line-height:1.6}.template-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}.template-card{border:2px solid transparent;border-radius:12px;background:white;padding:10px;text-align:left;cursor:pointer}.template-card.selected{border-color:#52755b}.template-art{height:115px;display:grid;place-items:center;text-align:center;font:19px 'Playfair Display';margin-bottom:10px;border-radius:7px}.art-sage{background:#e4e9df;color:#526b55}.art-gold{background:#20221f;color:#d5bd83}.art-rose{background:#f1e2df;color:#9b6d70}.art-night{background:#202a3b;color:#d8c9a4}.template-card b{font-size:12px}.template-card small{display:block;color:var(--muted);margin-top:4px}.editor-layout{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(320px,1.1fr);gap:18px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px}.panel-title,.preview-head{display:flex;justify-content:space-between;align-items:center}.live-dot{font-size:10px;color:#5b9868}.tabs{display:flex;gap:5px;overflow:auto;border-bottom:1px solid var(--line);margin:20px 0}.tab{border:0;background:transparent;padding:10px 11px;color:#7a857d;white-space:nowrap;cursor:pointer;font-size:12px}.tab.active{color:#234531;border-bottom:2px solid #52755b;font-weight:700}.tab-content label{display:block;font-size:12px;font-weight:600;margin:14px 0;color:#48554b}.tab-content input,.tab-content textarea,.tab-content select{display:block;width:100%;margin-top:7px;border:1px solid #dfe5df;border-radius:7px;padding:11px;background:#fbfcfa;outline:none;font-size:13px;color:#26372c}.tab-content input:focus,.tab-content textarea:focus{border-color:#7d9c83}.hint{font-size:11px;color:#879189;line-height:1.6}.editor-footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:17px;margin-top:20px}.small{font-size:11px}.preview-panel{position:sticky;top:15px}.preview-head{margin-bottom:16px}.invite-preview{max-width:420px;margin:auto;border-radius:10px;overflow:hidden;box-shadow:0 8px 28px #24352a12;background:#fffdf7;color:#3e5144;font-family:'Playfair Display',serif}.preview-cover{min-height:390px;padding:55px 20px 35px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#e6ebe2}.preview-cover small,.preview-event small{font:9px 'DM Sans';letter-spacing:2px}.preview-cover h2{font:34px/1.25 'Playfair Display';margin:25px 0}.preview-cover h2 i{font-size:22px;color:#a58c5f}.preview-cover p{font:11px 'DM Sans';letter-spacing:2px}.ornament{font-size:25px;color:#a58c5f}.preview-body{text-align:center;padding:28px 25px;font-size:13px;line-height:1.7}.preview-body h3{font:24px 'Playfair Display'}.preview-event{padding:18px;margin:18px 0;border:1px solid #e6e4d9;display:flex;flex-direction:column;gap:5px}.preview-event b{font-size:17px}.preview-event span,.preview-event p{font:12px 'DM Sans';margin:0}.preview-story{white-space:pre-wrap}.map-link{color:#54765b;font:12px 'DM Sans'}.preview-end{margin-top:30px;font-style:italic;color:#7b896f}.invite-preview.gold .preview-cover{background:#252923;color:#e3d2a9}.invite-preview.rose .preview-cover{background:#f2e2df;color:#805e60}.invite-preview.night{background:#202a3b;color:#eee5d2}.invite-preview.night .preview-cover{background:#202a3b;color:#eee5d2}.invite-preview.night .preview-event{border-color:#526071}.saved-panel{margin-top:20px}.saved-list{margin-top:16px}.saved-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:13px}.saved-item button{font-size:11px}footer{text-align:center;padding:25px;color:#89938b;font-size:11px;letter-spacing:1px}
+@media(max-width:850px){.welcome{grid-template-columns:1fr}.hero-card{min-height:250px}.template-grid{grid-template-columns:repeat(2,1fr)}.editor-layout{grid-template-columns:1fr}.preview-panel{position:static}.topbar{padding:0 4vw}.top-actions .muted{display:none}}
+@media(max-width:480px){main{padding:22px 4vw 45px}.topbar{height:64px}.brand{font-size:11px;letter-spacing:1px}.brand-mark{width:32px;height:32px}.top-actions .btn{padding:9px 10px;font-size:11px}.welcome{padding:28px 22px}.panel{padding:15px}.template-grid{gap:9px}.template-art{height:95px}.section-heading h2,.panel h2{font-size:23px}.editor-footer .btn{flex:1}.saved-item{align-items:flex-start;flex-direction:column}}
+
+
+/* PWA app navigation and install affordance */
+.app-nav{display:flex;gap:8px;position:sticky;top:8px;z-index:20;margin:10px 0 26px;padding:8px;background:#ffffffed;backdrop-filter:blur(14px);border:1px solid #e7e9e2;border-radius:18px;box-shadow:0 8px 24px #14251b0b}
+.nav-item{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 8px;border-radius:12px;text-decoration:none;color:#536257;font-size:.9rem;font-weight:650}
+.nav-item:hover,.nav-item:focus{background:#eaf0e8;color:#1c3828}
+@media(max-width:640px){
+  .app-nav{position:fixed;top:auto;bottom:10px;left:10px;right:10px;margin:0;border-radius:18px;padding:7px;box-shadow:0 8px 32px #10211625}
+  .nav-item{flex-direction:column;gap:2px;font-size:.68rem;padding:7px 4px}
+  body{padding-bottom:80px}
+  .topbar{gap:8px;padding:12px 14px}
+  .top-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  #userLabel{display:none}
+  .top-actions .btn{font-size:.75rem;padding:9px 11px}
+}
+.pwa-status{margin-left:8px;color:#718074;font-size:.75rem}
+
+/* Tampilan undangan publik */
+body.public-page{background:#f3f1eb;min-height:100vh;padding:24px 14px 48px}.public-wrap{max-width:760px;margin:auto}.public-card{overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 18px 55px #18251c18}.public-cover{min-height:390px;padding:70px 24px 54px;display:grid;place-content:center;text-align:center;background:linear-gradient(145deg,#e5eee5,#f8f4e9);color:#304b3a}.public-cover.gold{background:linear-gradient(145deg,#f4e8c9,#fffaf0);color:#765b2e}.public-cover.rose{background:linear-gradient(145deg,#f5e1df,#fff8f5);color:#805b5c}.public-cover.night{background:linear-gradient(145deg,#18231f,#34483d);color:#f5ecd9}.public-cover img{width:150px;height:150px;object-fit:cover;border-radius:50%;margin:0 auto 22px;border:5px solid #ffffff99}.public-cover small{letter-spacing:.25em}.public-cover h1{font:400 clamp(2.1rem,7vw,4rem)/1.1 Georgia,serif;margin:20px 0}.public-cover h1 i{font-size:.7em}.public-cover p{letter-spacing:.12em}.public-content{padding:34px clamp(20px,6vw,54px);text-align:center;color:#34443a}.public-content section{padding:25px 0;border-bottom:1px solid #e9e6dc}.public-content h2{font:400 1.7rem Georgia,serif}.public-content p{white-space:pre-line;line-height:1.8}.public-event{margin:18px auto;padding:20px;background:#f6f5ef;border-radius:16px;max-width:480px}.public-event b,.public-event span{display:block;margin:8px}.public-btn{display:inline-block;margin:8px;padding:12px 20px;border-radius:30px;background:#304b3a;color:white;text-decoration:none}.public-footer{text-align:center;padding:24px;color:#777;font-size:.85rem}.public-error{text-align:center;padding:80px 20px}.hidden{display:none!important}
+  </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">AQ</span><span>AQUEST <b>INVITATION</b></span></a>
     <div class="top-actions">
-      <button id="installBtn" class="btn btn-light hidden" type="button">Pasang aplikasi</button>
+      
       <span id="userLabel" class="muted">Belum login</span>
       <button id="loginBtn" class="btn btn-light">Masuk dengan Google</button>
       <button id="logoutBtn" class="btn btn-ghost hidden">Keluar</button>
@@ -95,10 +117,10 @@
               <label>Doa / kutipan<textarea data-field="quote" rows="3" placeholder="Tuliskan kutipan pilihan…"></textarea></label>
             </div>
             <div id="tab-gallery" class="tab-content hidden">
-              <label>Foto utama pasangan<input id="coverUpload" type="file" accept="image/*"></label>
-              <div id="uploadStatus" class="muted small"></div>
+              <label>URL foto utama pasangan<input id="coverUrl" type="url" placeholder="https://... (tautan gambar)"></label>
+              <div id="uploadStatus" class="muted small">Tanpa Firebase Storage: gunakan URL gambar publik.</div>
               <label>URL musik latar (opsional)<input data-field="musicUrl" placeholder="URL file audio"></label>
-              <p class="hint">Foto diunggah ke Firebase Storage. Pastikan Storage sudah diaktifkan.</p>
+              <p class="hint">Foto menggunakan tautan gambar publik. Firebase Storage tidak digunakan.</p>
             </div>
             <div id="tab-extras" class="tab-content hidden">
               <label>Nomor rekening / e-wallet<input data-field="giftAccount" placeholder="Bank, nomor rekening, atas nama"></label>
@@ -144,10 +166,209 @@
       </div>
     </section>
   </main>
-  <footer>© 2026 AQUEST INVITATION · Made with care <span class="pwa-status" id="pwaStatus">Aplikasi web</span></footer>
-  <script>
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.warn));
+  <footer>© 2026 AQUEST INVITATION · Made with care <span class="pwa-status" id="pwaStatus">Versi satu file</span></footer>
+  <section id="publicView" class="public-wrap hidden">
+    <article id="publicInvitation" class="public-card hidden">
+      <header id="publicCover" class="public-cover sage"><img id="publicCoverImage" class="hidden" alt="Foto pasangan"><small>THE WEDDING OF</small><h1><span id="publicGroom">—</span><br><i>&</i><br><span id="publicBride">—</span></h1><p id="publicDate"></p></header>
+      <div class="public-content"><section><p id="publicOpening"></p><h2 id="publicCouple"></h2><p id="publicParents"></p></section>
+      <section><h2>Rangkaian Acara</h2><div class="public-event"><small>AKAD NIKAH</small><b id="publicAkadDate"></b><span id="publicAkadTime"></span><p id="publicAkadPlace"></p></div><div class="public-event"><small>RESEPSI</small><b id="publicReceptionDate"></b><span id="publicReceptionTime"></span><p id="publicReceptionPlace"></p></div><a id="publicMaps" class="public-btn hidden" target="_blank" rel="noopener">Petunjuk Lokasi</a></section>
+      <section id="publicStorySection" class="hidden"><h2 id="publicStoryTitle">Cerita Kami</h2><p id="publicStory"></p><p id="publicQuote"></p></section><section id="publicGiftSection" class="hidden"><h2>Hadiah</h2><p id="publicGiftMessage"></p><p id="publicGiftAccount"></p></section><section><h2>Konfirmasi Kehadiran</h2><p>Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir.</p><a id="publicRsvp" class="public-btn hidden" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a></section></div>
+    </article><div id="publicLoading" class="public-error">Memuat undangan…</div><div id="publicError" class="public-error hidden"><h2>Undangan tidak ditemukan</h2><p>Periksa kembali tautan undangan atau hubungi pemilik undangan.</p><a class="public-btn" href="/">Kembali ke AQUEST INVITATION</a></div><footer class="public-footer">Dibuat dengan AQUEST INVITATION</footer>
+  </section>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, get, set, update, push, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+// Konfigurasi proyek Firebase AQUEST yang sudah Anda gunakan.
+const firebaseConfig = {
+  apiKey: "AIzaSyDkpN6HFTVzfVnrfRuWJtlLTaI00_hTHkw",
+  authDomain: "undangan-web-e7a4f.firebaseapp.com",
+  databaseURL: "https://undangan-web-e7a4f-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "undangan-web-e7a4f",
+  messagingSenderId: "1182088493",
+  appId: "1:1182088493:web:1e35978173d876371527a4",
+  measurementId: "G-97V2XFK4F0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const provider = new GoogleAuthProvider();
+
+const $ = (id) => document.getElementById(id);
+const welcome = $("welcome"), appArea = $("appArea"), workspace = $("workspace"), paywall = $("paywall");
+let currentUser = null, hasPaidAccess = false, selectedTemplate = "sage", currentInviteId = null;
+let formData = {theme:"sage"};
+const templates = [
+  {id:"sage",name:"Botanical Sage",desc:"Natural · Minimalis",art:"art-sage"},
+  {id:"gold",name:"Royal Gold",desc:"Mewah · Elegan",art:"art-gold"},
+  {id:"rose",name:"Dusty Romance",desc:"Lembut · Romantis",art:"art-rose"},
+  {id:"night",name:"Midnight Blue",desc:"Modern · Eksklusif",art:"art-night"}
+];
+
+function setStatus(message){$("saveStatus").textContent=message;}
+function safeText(value, fallback=""){return value && String(value).trim() ? String(value) : fallback;}
+function collectForm(){
+  document.querySelectorAll("[data-field]").forEach(el => { formData[el.dataset.field] = el.value; });
+  formData.theme = formData.theme || selectedTemplate;
+  return {...formData, templateId:selectedTemplate, updatedAt:Date.now()};
+}
+function fillForm(data={}){
+  formData = {...data};
+  if($("coverUrl")) $("coverUrl").value=data.coverImage||"";
+  document.querySelectorAll("[data-field]").forEach(el => { el.value = data[el.dataset.field] ?? (el.dataset.field==="theme" ? selectedTemplate : ""); });
+  selectedTemplate = data.templateId || data.theme || selectedTemplate;
+  renderTemplates(); renderPreview();
+}
+function renderTemplates(){
+  $("templates").innerHTML = "";
+  templates.forEach(t=>{
+    const button=document.createElement("button");
+    button.className="template-card"+(selectedTemplate===t.id?" selected":"");
+    button.innerHTML=`<div class="template-art ${t.art}">A <i>&</i> B</div><b>${t.name}</b><small>${t.desc}</small>`;
+    button.addEventListener("click",()=>{selectedTemplate=t.id;formData.theme=t.id;renderTemplates();renderPreview();});
+    $("templates").appendChild(button);
+  });
+}
+function renderPreview(){
+  const d=collectForm();
+  $("preview").className=`invite-preview ${d.theme||selectedTemplate}`;
+  $("pGroom").textContent=safeText(d.groom,"Nama Pria");
+  $("pBride").textContent=safeText(d.bride,"Nama Wanita");
+  $("pDate").textContent=safeText(d.receptionDate,"Tanggal pernikahan");
+  $("pOpening").textContent=safeText(d.opening,"Dengan memohon rahmat dan ridho Tuhan…");
+  $("pCouple").textContent=`${safeText(d.groom,"Nama Pria")} & ${safeText(d.bride,"Nama Wanita")}`;
+  $("pParents").textContent=[d.groomParents,d.brideParents].filter(Boolean).join(" · ");
+  $("pAkadDate").textContent=safeText(d.akadDate,"Tanggal akad");
+  $("pAkadTime").textContent=safeText(d.akadTime,"Waktu akad");
+  $("pAkadPlace").textContent=safeText(d.akadPlace,"Lokasi akad");
+  $("pReceptionDate").textContent=safeText(d.receptionDate,"Tanggal resepsi");
+  $("pReceptionTime").textContent=safeText(d.receptionTime,"Waktu resepsi");
+  $("pReceptionPlace").textContent=safeText(d.receptionPlace,"Lokasi resepsi");
+  $("pStory").textContent=[d.storyTitle,d.story,d.quote].filter(Boolean).join("\n\n");
+  const map=$("pMaps");
+  if(d.maps && /^https:\/\/(www\.)?(google\.com\/maps|maps\.app\.goo\.gl)/i.test(d.maps)){map.href=d.maps;map.classList.remove("hidden");}
+  else map.classList.add("hidden");
+}
+document.querySelectorAll("[data-field]").forEach(el=>el.addEventListener("input",renderPreview));
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
+  document.querySelectorAll(".tab-content").forEach(p=>p.classList.add("hidden"));
+  $("tab-"+btn.dataset.tab).classList.remove("hidden");
+}));
+async function signIn(){
+  try{await signInWithRedirect(auth,provider);}
+  catch(e){alert("Login Google gagal: "+e.code+" — "+e.message);}
+}
+getRedirectResult(auth).catch(e=>{console.error("Hasil login Google:",e);alert("Login Google gagal: "+e.code+" — "+e.message);});
+$("loginBtn").addEventListener("click",signIn); $("heroLogin").addEventListener("click",signIn);
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+
+async function checkPaid(uid){
+  // Admin mengaktifkan akses dengan mengatur users/{uid}/access/paid = true.
+  const accessSnap=await get(ref(db,`users/${uid}/access/paid`));
+  // Status paid hanya boleh diaktifkan oleh admin tepercaya melalui Firebase Console/backend.
+  // Jangan menerima status pembayaran yang ditulis langsung oleh browser pelanggan.
+  return accessSnap.val()===true;
+}
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  welcome.classList.toggle("hidden",!!user);
+  appArea.classList.toggle("hidden",!user);
+  $("loginBtn").classList.toggle("hidden",!!user);
+  $("logoutBtn").classList.toggle("hidden",!user);
+  $("userLabel").textContent=user ? (user.displayName||user.email) : "Belum login";
+  if(!user)return;
+  $("accessPill").textContent="Memeriksa akses…";
+  workspace.classList.add("hidden");paywall.classList.add("hidden");
+  try{
+    await set(ref(db,`users/${user.uid}/profile`),{name:user.displayName||"",email:user.email||"",photoURL:user.photoURL||"",lastLoginAt:Date.now()});
+    hasPaidAccess=await checkPaid(user.uid);
+    $("accessPill").textContent=hasPaidAccess?"Akses aktif":"Menunggu pembayaran";
+    $("accessPill").style.background=hasPaidAccess?"#e3f1e5":"#fff1d9";
+    workspace.classList.toggle("hidden",!hasPaidAccess);
+    paywall.classList.toggle("hidden",hasPaidAccess);
+    if(hasPaidAccess){renderTemplates();loadMyInvites();}
+  }catch(e){$("accessPill").textContent="Periksa konfigurasi Firebase";paywall.classList.remove("hidden");console.error(e);}
+});
+
+async function saveInvitation(publish=false){
+  if(!currentUser || !hasPaidAccess){alert("Akses editor hanya untuk pelanggan yang sudah membayar.");return;}
+  const data=collectForm();
+  if(!data.groom || !data.bride){alert("Isi nama kedua mempelai terlebih dahulu.");return;}
+  try{
+    setStatus("Menyimpan…");
+    const id=currentInviteId || push(ref(db,`invitations/${currentUser.uid}`)).key;
+    data.published=publish;
+    data.ownerUid=currentUser.uid;
+    data.invitationId=id;
+    data.slug=(data.slug||`${data.groom}-${data.bride}`).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    await set(ref(db,`invitations/${currentUser.uid}/${id}`),data);
+    if (publish) {
+      await set(ref(db,`publicInvitations/${data.slug}`),{...data,ownerUid:currentUser.uid});
+    }
+    currentInviteId=id;
+    setStatus(publish?"Undangan berhasil diterbitkan di database.":"Tersimpan ke Firebase.");
+    loadMyInvites();
+    if(publish) { const publicUrl=`https://aquestapp-invitation.vercel.app/?undangan=${encodeURIComponent(data.slug)}`; setStatus(`Terbit! Tautan: ${publicUrl}`); alert(`Undangan berhasil diterbitkan!\n\nTautan undangan:\n${publicUrl}`); }
+  }catch(e){setStatus("Gagal menyimpan: "+e.message);console.error(e);}
+}
+$("saveBtn").addEventListener("click",()=>saveInvitation(false));
+$("publishBtn").addEventListener("click",()=>saveInvitation(true));
+$("newInviteBtn").addEventListener("click",()=>{currentInviteId=null;fillForm({theme:"sage"});setStatus("Undangan baru siap dibuat.");});
+
+let invitesListenerStartedFor = null;
+async function loadMyInvites(){
+  if(!currentUser || invitesListenerStartedFor === currentUser.uid)return;
+  invitesListenerStartedFor = currentUser.uid;
+  onValue(ref(db,`invitations/${currentUser.uid}`),snap=>{
+    const data=snap.val()||{};const list=$("myInvites");list.innerHTML="";
+    const entries=Object.entries(data);
+    if(!entries.length){list.innerHTML='<p class="muted">Belum ada undangan tersimpan.</p>';return;}
+    entries.forEach(([id,item])=>{
+      const row=document.createElement("div");row.className="saved-item";
+      const name=document.createElement("b");name.textContent=`${item.groom||"Mempelai"} & ${item.bride||""}`;
+      const detail=document.createElement("span");detail.className="muted";detail.textContent=`${item.published?"Terbit":"Draft"} · ${item.slug||id}`;
+      const edit=document.createElement("button");edit.className="btn btn-light";edit.textContent="Edit";
+      edit.addEventListener("click",()=>{currentInviteId=id;fillForm(item);window.scrollTo({top:$("templates").offsetTop-20,behavior:"smooth"});});
+      row.append(name,detail,edit);list.appendChild(row);
+    });
+  },err=>console.error(err));
+}
+$("coverUrl").addEventListener("input",e=>{formData.coverImage=e.target.value.trim();$("uploadStatus").textContent=formData.coverImage?"URL foto siap disimpan.":"Masukkan URL gambar publik.";});
+
+renderTemplates();renderPreview();
+
+// Tampilan undangan publik: gunakan tautan https://domain/?undangan=slug
+const params = new URLSearchParams(location.search);
+const publicSlug = params.get("undangan") || params.get("slug") || (location.pathname.startsWith("/u/") ? location.pathname.split("/").filter(Boolean).pop() : "");
+if (publicSlug) {
+  document.body.classList.add("public-page");
+  $("welcome").classList.add("hidden"); $("appArea").classList.add("hidden"); $("publicView").classList.remove("hidden");
+  document.querySelector(".topbar").classList.add("hidden");
+  document.querySelector("main").classList.add("hidden");
+  const put=(id,value)=>$(id).textContent=value||"";
+  const validPublicUrl=value=>{try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}};
+  async function loadPublicInvite(){
+    try{
+      const snap=await get(ref(db,`publicInvitations/${publicSlug}`)); const d=snap.val();
+      if(!d||d.published!==true) throw new Error("not-found");
+      put("publicGroom",d.groom||"Mempelai Pria");put("publicBride",d.bride||"Mempelai Wanita");put("publicDate",d.receptionDate||"Hari bahagia kami");put("publicOpening",d.opening);put("publicCouple",`${d.groom||""} & ${d.bride||""}`);put("publicParents",[d.groomParents,d.brideParents].filter(Boolean).join(" · "));
+      put("publicAkadDate",d.akadDate);put("publicAkadTime",d.akadTime);put("publicAkadPlace",d.akadPlace);put("publicReceptionDate",d.receptionDate);put("publicReceptionTime",d.receptionTime);put("publicReceptionPlace",d.receptionPlace);
+      put("publicStoryTitle",d.storyTitle||"Cerita Kami");put("publicStory",d.story);put("publicQuote",d.quote);$("publicStorySection").classList.toggle("hidden",![d.storyTitle,d.story,d.quote].some(Boolean));
+      put("publicGiftMessage",d.giftMessage);put("publicGiftAccount",d.giftAccount);$("publicGiftSection").classList.toggle("hidden",![d.giftMessage,d.giftAccount].some(Boolean));
+      const maps=validPublicUrl(d.maps);if(maps){$("publicMaps").href=maps;$("publicMaps").classList.remove("hidden");}
+      const phone=(d.rsvpContact||"").replace(/\D/g,"");if(phone.length>=8){$("publicRsvp").href=`https://wa.me/${phone}?text=${encodeURIComponent(`Halo, saya ingin konfirmasi kehadiran di pernikahan ${d.groom||""} dan ${d.bride||""}.`)}`;$("publicRsvp").classList.remove("hidden");}
+      const photo=validPublicUrl(d.coverImage);if(photo){$("publicCoverImage").src=photo;$("publicCoverImage").classList.remove("hidden");}
+      $("publicCover").className=`public-cover ${["sage","gold","rose","night"].includes(d.theme)?d.theme:"sage"}`;document.title=`Pernikahan ${d.groom||""} & ${d.bride||""} — AQUEST INVITATION`;
+      $("publicLoading").classList.add("hidden");$("publicInvitation").classList.remove("hidden");
+    }catch(e){console.error(e);$("publicLoading").classList.add("hidden");$("publicError").classList.remove("hidden");}
+  }
+  loadPublicInvite();
+}
+
+
   </script>
-  <script type="module" src="app.js"></script>
 </body>
 </html>
