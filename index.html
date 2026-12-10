@@ -1109,21 +1109,40 @@
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const firebaseConfig = typeof __firebase_config !== "undefined"
-            ? JSON.parse(__firebase_config)
-            : {
-                apiKey: "AIzaSyDummyKeyForAquestTechStudio12345",
-                authDomain: "aquest-wedding-studio.firebaseapp.com",
-                projectId: "aquest-wedding-studio",
-                storageBucket: "aquest-wedding-studio.appspot.com",
-                messagingSenderId: "100000000000",
-                appId: "1:100000000000:web:abcdef123456"
-            };
-
         const appId = typeof __app_id !== "undefined" ? __app_id : "aquest-tech-wedding";
         const SUPER_ADMIN_EMAIL = "yosepabdulm@gmail.com";
         const DEFAULT_IMGBB_API_KEY = "098f512fdb960ba801c59f6860087a9e";
 
+        function resolveRuntimeFirebaseConfig() {
+            const candidates = [
+                window.__FIREBASE_CONFIG__,
+                window.firebaseConfig,
+                typeof __firebase_config !== "undefined" ? __firebase_config : null
+            ];
+            for (const item of candidates) {
+                if (!item) continue;
+                if (typeof item === "string") {
+                    try {
+                        const parsed = JSON.parse(item);
+                        if (parsed && parsed.apiKey) return parsed;
+                    } catch (_) {}
+                } else if (typeof item === "object" && item.apiKey) {
+                    return item;
+                }
+            }
+            return {
+                apiKey: "",
+                authDomain: "",
+                projectId: "",
+                storageBucket: "",
+                messagingSenderId: "",
+                appId: ""
+            };
+        }
+
+        const firebaseConfig = resolveRuntimeFirebaseConfig();
+
+        let app = null;
         let auth = null;
         let db = null;
         let firebaseReady = false;
@@ -1137,22 +1156,22 @@
 
         if (hasValidFirebaseConfig) {
             try {
-                const app = initializeApp(firebaseConfig);
+                app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
                 firebaseReady = true;
             } catch (err) {
-                console.warn("Firebase berjalan dalam mode lokal:", err);
+                console.warn("Firebase init error:", err);
                 firebaseReady = false;
             }
         } else {
             const statusEl = document.getElementById("cloud-status");
             if (statusEl) {
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Mode Studio Lokal</span>`;
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Perlu Konfigurasi Firebase</span>`;
             }
             const gateStatus = document.getElementById("gate-auth-status-text");
             if (gateStatus) {
-                gateStatus.textContent = "Firebase API Key belum dikonfigurasi — klik tombol untuk masuk ke Studio Lokal.";
+                gateStatus.textContent = "Login Google memerlukan Firebase Config asli (apiKey, authDomain, projectId) agar tidak menggunakan sesi anonim.";
             }
         }
 
@@ -2295,12 +2314,15 @@
             });
 
             if (isLoading && statusText) {
-                statusText.textContent = "Menghubungkan ke akun Google Anda...";
+                statusText.textContent = "Membuka pop-up akun Google...";
             }
         }
 
         function handleSuccessfulGoogleLogin(user) {
-            if (!user) return;
+            if (!user || user.isAnonymous || !user.email) {
+                showToast("Login harus menggunakan akun Google (bukan anonim).", true);
+                return;
+            }
             googleUser = user;
 
             try {
@@ -2325,47 +2347,40 @@
 
         window.loginWithGoogle = async function () {
             if (!firebaseReady || !auth) {
-                handleSuccessfulGoogleLogin({
-                    uid: "studio-local-admin",
-                    displayName: "Kreator AQUEST TECH",
-                    email: SUPER_ADMIN_EMAIL,
-                    photoURL: ""
-                });
-                showToast("Masuk ke Studio (mode lokal — isi Firebase API Key untuk cloud auth).");
+                const statusText = document.getElementById("gate-auth-status-text");
+                const msg = "Konfigurasi Firebase Google Auth belum diisi. Masukkan apiKey, authDomain, dan projectId Firebase asli terlebih dahulu.";
+                if (statusText) statusText.textContent = msg;
+                showToast(msg, true);
                 return;
             }
             setLoginButtonsLoading(true);
             try {
                 const result = await signInWithPopup(auth, googleProvider);
-                if (result?.user) {
+                if (result?.user && !result.user.isAnonymous) {
                     handleSuccessfulGoogleLogin(result.user);
-                    showToast(`Selamat datang, ${result.user.displayName || result.user.email}!`);
+                    showToast(`Login Google berhasil: ${result.user.displayName || result.user.email}`);
                 }
             } catch (err) {
                 const code = err?.code || "";
-                if (code === "auth/invalid-api-key" || code === "auth/api-key-not-valid.-please-pass-a-valid-api-key.") {
-                    firebaseReady = false;
-                    handleSuccessfulGoogleLogin({
-                        uid: "studio-local-admin",
-                        displayName: "Kreator AQUEST TECH",
-                        email: SUPER_ADMIN_EMAIL,
-                        photoURL: ""
-                    });
-                    showToast("API Key Firebase belum valid; masuk ke mode Studio Lokal.", true);
-                } else if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
-                    showToast("Mengalihkan ke halaman login Google...");
+                const statusText = document.getElementById("gate-auth-status-text");
+                if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+                    showToast("Pop-up diblokir browser, mengalihkan ke login Google...");
                     await signInWithRedirect(auth, googleProvider).catch(() => {
-                        showToast("Gagal membuka login Google. Pastikan popup diizinkan.", true);
+                        showToast("Gagal mengalihkan ke halaman login Google.", true);
                     });
                 } else if (code === "auth/unauthorized-domain") {
                     const domain = window.location.hostname || "domain ini";
-                    const statusText = document.getElementById("gate-auth-status-text");
-                    if (statusText) {
-                        statusText.textContent = `Domain "${domain}" belum ditambahkan di Firebase Authorized domains.`;
-                    }
-                    showToast(`Domain "${domain}" belum diotorisasi di Firebase Console.`, true);
+                    const msg = `Domain "${domain}" belum terdaftar di Firebase Console > Authentication > Settings > Authorized domains.`;
+                    if (statusText) statusText.textContent = msg;
+                    showToast(msg, true);
+                } else if (code === "auth/invalid-api-key") {
+                    const msg = "Firebase apiKey tidak valid. Periksa kembali konfigurasi Firebase Anda.";
+                    if (statusText) statusText.textContent = msg;
+                    showToast(msg, true);
                 } else if (code !== "auth/popup-closed-by-user" && code !== "auth/cancelled-popup-request") {
-                    showToast(`Login Google gagal (${code || "periksa koneksi"}).`, true);
+                    const msg = `Login Google gagal (${code || "periksa konfigurasi Google Sign-In di Firebase"}).`;
+                    if (statusText) statusText.textContent = msg;
+                    showToast(msg, true);
                 }
             } finally {
                 setLoginButtonsLoading(false);
@@ -2442,16 +2457,22 @@
 
                 if (firebaseReady && db && paramId) {
                     const projRef = doc(db, "artifacts", appId, "public", "data", "projects", paramId);
-                    onSnapshot(projRef, (snap) => {
-                        if (snap.exists()) {
-                            const data = { id: snap.id, ...snap.data() };
-                            const idx = projects.findIndex((p) => p.id === data.id);
-                            if (idx >= 0) projects[idx] = data;
-                            else projects.push(data);
-                            activeProjectId = data.id;
-                            applyProjectToInvitation(data);
+                    onSnapshot(
+                        projRef,
+                        (snap) => {
+                            if (snap.exists()) {
+                                const data = { id: snap.id, ...snap.data() };
+                                const idx = projects.findIndex((p) => p.id === data.id);
+                                if (idx >= 0) projects[idx] = data;
+                                else projects.push(data);
+                                activeProjectId = data.id;
+                                applyProjectToInvitation(data);
+                            }
+                        },
+                        (err) => {
+                            console.warn("Guest project snapshot error:", err);
                         }
-                    });
+                    );
                 }
                 return;
             }
@@ -2459,12 +2480,14 @@
             if (firebaseReady && auth) {
                 getRedirectResult(auth)
                     .then((result) => {
-                        if (result?.user) handleSuccessfulGoogleLogin(result.user);
+                        if (result?.user && !result.user.isAnonymous) {
+                            handleSuccessfulGoogleLogin(result.user);
+                        }
                     })
                     .catch(() => {});
 
                 onAuthStateChanged(auth, (user) => {
-                    if (user) {
+                    if (user && !user.isAnonymous && user.email) {
                         handleSuccessfulGoogleLogin(user);
                     } else {
                         googleUser = null;
