@@ -1545,6 +1545,33 @@
         let googleUser = null;
         let unsubscribeRsvp = null;
         let countdownInterval = null;
+        let isLockedGuestView = false;
+
+        function detectGuestViewFromLocation() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const idParam = params.get("id");
+                const toParam = params.get("to");
+                const viewParam = params.get("view");
+                return Boolean(idParam || toParam || viewParam === "guest" || window.location.hash === "#guest");
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function enforceGuestOnlyDomLock() {
+            isLockedGuestView = true;
+            const backBtn = document.getElementById("back-to-studio-btn");
+            const studioApp = document.getElementById("studio-app");
+            const publicApp = document.getElementById("public-invitation-app");
+
+            if (backBtn) backBtn.remove();
+            if (studioApp) studioApp.remove();
+            if (publicApp) {
+                publicApp.classList.remove("hidden");
+                publicApp.style.display = "block";
+            }
+        }
 
         function getImgbbApiKey() {
             try {
@@ -1746,6 +1773,11 @@
         }
 
         function updateGoogleAuthUI() {
+            if (isLockedGuestView || detectGuestViewFromLocation()) {
+                enforceGuestOnlyDomLock();
+                return;
+            }
+
             const loginBtn = document.getElementById("google-login-btn");
             const badge = document.getElementById("google-user-badge");
             const nameEl = document.getElementById("google-user-name");
@@ -2172,6 +2204,11 @@
         };
 
         window.switchStudioTab = function (tabName) {
+            if (isLockedGuestView || detectGuestViewFromLocation()) {
+                enforceGuestOnlyDomLock();
+                return;
+            }
+
             const tabs = ["projects", "editor", "guests"];
             tabs.forEach((t) => {
                 const section = document.getElementById(`studio-tab-${t}`);
@@ -2617,17 +2654,13 @@
         }
 
         function setGuestOnlyMode(isGuestOnly) {
-            const backBtn = document.getElementById("back-to-studio-btn");
-            const studioApp = document.getElementById("studio-app");
-            const publicApp = document.getElementById("public-invitation-app");
-
-            if (isGuestOnly) {
-                if (backBtn) backBtn.classList.add("hidden");
-                if (studioApp) studioApp.remove();
-                if (publicApp) publicApp.classList.remove("hidden");
-            } else {
-                if (backBtn) backBtn.classList.remove("hidden");
+            if (isGuestOnly || detectGuestViewFromLocation()) {
+                enforceGuestOnlyDomLock();
+                return;
             }
+
+            const backBtn = document.getElementById("back-to-studio-btn");
+            if (backBtn) backBtn.classList.remove("hidden");
         }
 
         function updateGuestLinkPreview() {
@@ -2747,6 +2780,11 @@
         };
 
         window.openPublicModeFromStudio = function () {
+            if (isLockedGuestView || detectGuestViewFromLocation()) {
+                enforceGuestOnlyDomLock();
+                return;
+            }
+
             const proj = getActiveProject();
             applyProjectToInvitation(proj);
             const cover = document.getElementById("cover-modal");
@@ -2761,6 +2799,11 @@
         };
 
         window.returnToStudio = function () {
+            if (isLockedGuestView || detectGuestViewFromLocation()) {
+                enforceGuestOnlyDomLock();
+                return;
+            }
+
             document.getElementById("public-invitation-app")?.classList.add("hidden");
             document.getElementById("studio-app")?.classList.remove("hidden");
             updateGoogleAuthUI();
@@ -2772,8 +2815,11 @@
             const params = new URLSearchParams(window.location.search);
             const idParam = params.get("id");
             const toParam = params.get("to");
-            const viewParam = params.get("view");
-            const isSharedGuestLink = Boolean(idParam || toParam || viewParam === "guest" || window.location.hash === "#guest");
+            const isSharedGuestLink = detectGuestViewFromLocation();
+
+            if (isSharedGuestLink) {
+                isLockedGuestView = true;
+            }
 
             if (toParam) {
                 const decodedTo = decodeURIComponent(toParam).replace(/\+/g, " ").trim();
@@ -2809,9 +2855,7 @@
             }
 
             if (isSharedGuestLink) {
-                document.getElementById("studio-app")?.classList.add("hidden");
-                document.getElementById("public-invitation-app")?.classList.remove("hidden");
-                setGuestOnlyMode(true);
+                enforceGuestOnlyDomLock();
             } else {
                 setGuestOnlyMode(false);
             }
@@ -2820,13 +2864,20 @@
         window.addEventListener("DOMContentLoaded", () => {
             initFromUrlParams();
             const activeProj = getActiveProject();
-            updateGoogleAuthUI();
-            renderTemplatesGrid();
-            populateEditorFromProject(activeProj);
+            if (!isLockedGuestView) {
+                updateGoogleAuthUI();
+                renderTemplatesGrid();
+                populateEditorFromProject(activeProj);
+            }
             applyProjectToInvitation(activeProj);
-            renderLivePreview();
-            updateGuestLinkPreview();
+            if (!isLockedGuestView) {
+                renderLivePreview();
+                updateGuestLinkPreview();
+            }
             window.handleRsvpStatusChange();
+            if (isLockedGuestView) {
+                enforceGuestOnlyDomLock();
+            }
 
             if (countdownInterval) clearInterval(countdownInterval);
             countdownInterval = setInterval(updateCountdown, 1000);
