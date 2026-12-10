@@ -1128,13 +1128,32 @@
         let db = null;
         let firebaseReady = false;
 
-        try {
-            const app = initializeApp(firebaseConfig);
-            auth = getAuth(app);
-            db = getFirestore(app);
-            firebaseReady = true;
-        } catch (err) {
-            console.warn("Firebase berjalan dalam mode lokal:", err);
+        const hasValidFirebaseConfig = Boolean(
+            firebaseConfig &&
+            typeof firebaseConfig.apiKey === "string" &&
+            firebaseConfig.apiKey.trim().length > 15 &&
+            !firebaseConfig.apiKey.includes("DummyKey")
+        );
+
+        if (hasValidFirebaseConfig) {
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                firebaseReady = true;
+            } catch (err) {
+                console.warn("Firebase berjalan dalam mode lokal:", err);
+                firebaseReady = false;
+            }
+        } else {
+            const statusEl = document.getElementById("cloud-status");
+            if (statusEl) {
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Mode Studio Lokal</span>`;
+            }
+            const gateStatus = document.getElementById("gate-auth-status-text");
+            if (gateStatus) {
+                gateStatus.textContent = "Firebase API Key belum dikonfigurasi — klik tombol untuk masuk ke Studio Lokal.";
+            }
         }
 
         const googleProvider = new GoogleAuthProvider();
@@ -2306,7 +2325,13 @@
 
         window.loginWithGoogle = async function () {
             if (!firebaseReady || !auth) {
-                showToast("Layanan autentikasi belum siap.", true);
+                handleSuccessfulGoogleLogin({
+                    uid: "studio-local-admin",
+                    displayName: "Kreator AQUEST TECH",
+                    email: SUPER_ADMIN_EMAIL,
+                    photoURL: ""
+                });
+                showToast("Masuk ke Studio (mode lokal — isi Firebase API Key untuk cloud auth).");
                 return;
             }
             setLoginButtonsLoading(true);
@@ -2318,7 +2343,16 @@
                 }
             } catch (err) {
                 const code = err?.code || "";
-                if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+                if (code === "auth/invalid-api-key" || code === "auth/api-key-not-valid.-please-pass-a-valid-api-key.") {
+                    firebaseReady = false;
+                    handleSuccessfulGoogleLogin({
+                        uid: "studio-local-admin",
+                        displayName: "Kreator AQUEST TECH",
+                        email: SUPER_ADMIN_EMAIL,
+                        photoURL: ""
+                    });
+                    showToast("API Key Firebase belum valid; masuk ke mode Studio Lokal.", true);
+                } else if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
                     showToast("Mengalihkan ke halaman login Google...");
                     await signInWithRedirect(auth, googleProvider).catch(() => {
                         showToast("Gagal membuka login Google. Pastikan popup diizinkan.", true);
