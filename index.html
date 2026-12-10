@@ -345,13 +345,13 @@
                                     Pilih Template &amp; Kelola Undangan Anda
                                 </h2>
                                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
-                                    Setiap akun Google terhubung langsung dengan <strong>1 proyek undangan pribadi</strong>, penyimpanan terpisah di Firestore, serta tautan personal tamu otomatis.
+                                    Setiap akun Google terhubung langsung dengan proyek undangan pribadi, penyimpanan terpisah di Firestore, serta tautan personal tamu otomatis.
                                 </p>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                                 <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
-                                    <div class="font-bold text-cyan-300 mb-0.5"><i class="fa-solid fa-user-check mr-1"></i>1 Akun = 1 Proyek</div>
-                                    <p class="text-[11px] text-slate-300">Kuota proyek terikat per UID Google.</p>
+                                    <div class="font-bold text-cyan-300 mb-0.5"><i class="fa-solid fa-user-check mr-1"></i>Akses Fleksibel</div>
+                                    <p class="text-[11px] text-slate-300">Admin tanpa batas proyek, user 1 proyek.</p>
                                 </div>
                                 <div class="rounded-2xl bg-white/10 border border-white/10 p-3">
                                     <div class="font-bold text-emerald-300 mb-0.5"><i class="fa-solid fa-database mr-1"></i>Data Terpisah</div>
@@ -428,9 +428,32 @@
                 <div id="account-quota-banner" class="rounded-2xl border border-indigo-200/80 bg-indigo-50/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-700">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-shield-halved text-indigo-600"></i>
-                        <span id="quota-status-text">Login dengan akun Google untuk menggunakan kuota 1 proyek undangan Anda.</span>
+                        <span id="quota-status-text">Login dengan akun Google untuk menggunakan proyek undangan Anda.</span>
                     </div>
-                    <span id="quota-count-pill" class="font-bold text-indigo-700 bg-white border border-indigo-200 px-3 py-1 rounded-full self-start sm:self-auto">Kuota: 0 / 1 Proyek</span>
+                    <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                        <span id="quota-count-pill" class="font-bold text-indigo-700 bg-white border border-indigo-200 px-3 py-1 rounded-full">Kuota: 0 / 1 Proyek</span>
+                        <button id="admin-new-project-btn" type="button" onclick="createNewAdminProject()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-3 py-1 rounded-full shadow-sm transition items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Buat Proyek Baru</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Daftar Proyek Khusus Admin (yosepabdulm@gmail.com) -->
+                <div id="admin-projects-manager" class="hidden rounded-2xl border border-amber-300/80 bg-gradient-to-r from-amber-50/90 via-white to-indigo-50/70 p-4 sm:p-5 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-amber-500 text-white px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-crown"></i> Mode Super Admin
+                            </span>
+                            <h3 class="text-sm font-bold text-slate-800">Semua Proyek Undangan (<span id="admin-total-projects-count">1</span>)</h3>
+                        </div>
+                        <button type="button" onclick="createNewAdminProject()" class="bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-folder-plus"></i>
+                            <span>Tambah Undangan Klien</span>
+                        </button>
+                    </div>
+                    <div id="admin-projects-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
                 </div>
 
                 <!-- Grid Pilihan Template -->
@@ -1261,7 +1284,13 @@
         const STORAGE_KEY = "aquest_tech_wedding_projects_v1";
         const IMGBB_KEY_STORAGE = "aquest_tech_imgbb_api_key";
         const DEFAULT_IMGBB_API_KEY = "098f512fdb960ba801c59f6860087a9e";
+        const ADMIN_EMAILS = ["yosepabdulm@gmail.com"];
         const MAX_PROJECTS_PER_GOOGLE_ACCOUNT = 1;
+
+        function isSuperAdminUser(user = googleUser) {
+            const email = (user?.email || "").toLowerCase().trim();
+            return Boolean(email && ADMIN_EMAILS.includes(email));
+        }
 
         const TEMPLATE_PHOTO_POOL = [
             "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80",
@@ -2202,17 +2231,46 @@
                 }
 
                 const ownedCount = getOwnedProjectsCount(googleUser.uid);
-                const reachedLimit = ownedCount >= MAX_PROJECTS_PER_GOOGLE_ACCOUNT;
+                const isAdmin = isSuperAdminUser(googleUser);
+                const reachedLimit = !isAdmin && ownedCount >= MAX_PROJECTS_PER_GOOGLE_ACCOUNT;
+                const adminNewBtn = document.getElementById("admin-new-project-btn");
+                const adminManagerBox = document.getElementById("admin-projects-manager");
 
                 if (quotaPill) {
-                    quotaPill.textContent = `Kuota: ${ownedCount} / ${MAX_PROJECTS_PER_GOOGLE_ACCOUNT} Proyek`;
+                    if (isAdmin) {
+                        quotaPill.textContent = `Super Admin • Tanpa Batas (${state.projects.length} Proyek)`;
+                        quotaPill.className = "font-bold text-amber-800 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full";
+                    } else {
+                        quotaPill.textContent = `Kuota: ${ownedCount} / ${MAX_PROJECTS_PER_GOOGLE_ACCOUNT} Proyek`;
+                        quotaPill.className = "font-bold text-indigo-700 bg-white border border-indigo-200 px-3 py-1 rounded-full";
+                    }
+                }
+                if (adminNewBtn) {
+                    adminNewBtn.classList.toggle("hidden", !isAdmin);
+                    adminNewBtn.classList.toggle("inline-flex", isAdmin);
+                }
+                if (adminManagerBox) {
+                    adminManagerBox.classList.toggle("hidden", !isAdmin);
+                    if (isAdmin) renderAdminProjectsList();
                 }
                 if (quotaText) {
-                    quotaText.textContent = reachedLimit
-                        ? `Akun ${googleUser.email} sudah memiliki 1 proyek undangan. Pilih template untuk diterapkan ke proyek Anda lalu edit isinya.`
-                        : `Akun ${googleUser.email} siap menggunakan template untuk 1 proyek undangan pribadi.`;
+                    if (isAdmin) {
+                        quotaText.textContent = `Akun Admin (${googleUser.email}) memiliki akses penuh tanpa batasan jumlah proyek & bebas membuat undangan baru.`;
+                    } else {
+                        quotaText.textContent = reachedLimit
+                            ? `Akun ${googleUser.email} sudah memiliki 1 proyek undangan. Pilih template untuk diterapkan ke proyek Anda lalu edit isinya.`
+                            : `Akun ${googleUser.email} siap menggunakan template untuk 1 proyek undangan pribadi.`;
+                    }
                 }
             } else {
+                const adminNewBtn = document.getElementById("admin-new-project-btn");
+                const adminManagerBox = document.getElementById("admin-projects-manager");
+                if (adminNewBtn) {
+                    adminNewBtn.classList.add("hidden");
+                    adminNewBtn.classList.remove("inline-flex");
+                }
+                if (adminManagerBox) adminManagerBox.classList.add("hidden");
+
                 if (gateScreen) gateScreen.classList.remove("hidden");
                 if (dashboardMain) dashboardMain.classList.add("hidden");
                 if (previewBtn) previewBtn.classList.add("hidden");
@@ -2236,12 +2294,83 @@
 
                 if (quotaPill) {
                     quotaPill.textContent = `Kuota: 0 / ${MAX_PROJECTS_PER_GOOGLE_ACCOUNT} Proyek`;
+                    quotaPill.className = "font-bold text-indigo-700 bg-white border border-indigo-200 px-3 py-1 rounded-full";
                 }
                 if (quotaText) {
-                    quotaText.textContent = "Login dengan akun Google untuk menggunakan kuota 1 proyek undangan Anda.";
+                    quotaText.textContent = "Login dengan akun Google untuk menggunakan proyek undangan Anda.";
                 }
             }
         }
+
+        function renderAdminProjectsList() {
+            const container = document.getElementById("admin-projects-list");
+            const countEl = document.getElementById("admin-total-projects-count");
+            if (countEl) countEl.textContent = String(state.projects.length);
+            if (!container) return;
+
+            container.innerHTML = state.projects.map((proj) => {
+                const isCurrent = proj.id === state.activeProjectId;
+                const tpl = getTemplateById(proj.templateId);
+                return `
+                    <div onclick="switchActiveProject('${escapeHtml(proj.id)}')" class="cursor-pointer rounded-xl p-3 border transition flex items-center justify-between gap-2 ${
+                        isCurrent
+                            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
+                            : "bg-white hover:bg-slate-50 text-slate-800 border-slate-200"
+                    }">
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold truncate">${escapeHtml(proj.coupleShort || proj.id)}</p>
+                            <p class="text-[10px] truncate ${isCurrent ? "text-indigo-100" : "text-slate-500"}">/${escapeHtml(proj.slug || proj.id)} • ${escapeHtml(tpl.name)}</p>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            isCurrent ? "bg-white text-indigo-700" : "bg-slate-100 text-slate-600"
+                        }">${isCurrent ? "Aktif" : "Pilih"}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.switchActiveProject = function (projectId) {
+            const target = state.projects.find((p) => p.id === projectId);
+            if (!target) return;
+            state.activeProjectId = target.id;
+            populateEditorFromProject(target);
+            applyProjectToInvitation(target);
+            renderTemplatesGrid();
+            renderLivePreview();
+            updateGuestLinkPreview();
+            subscribeRsvpForProject(target.slug || target.id);
+            if (isSuperAdminUser(googleUser)) renderAdminProjectsList();
+            showToast(`Beralih ke proyek "${target.coupleShort || target.id}".`);
+        };
+
+        window.createNewAdminProject = async function () {
+            if (!isSuperAdminUser(googleUser)) {
+                showToast("Fitur tambah proyek tanpa batas hanya untuk akun admin.", true);
+                return;
+            }
+            const nextNum = state.projects.length + 1;
+            const newId = normalizeWeddingId(`undangan-klien-${nextNum}-${Date.now().toString(36).slice(-4)}`);
+            const baseProj = JSON.parse(JSON.stringify(defaultProjects[0]));
+            const newProj = {
+                ...baseProj,
+                id: newId,
+                slug: newId,
+                coupleShort: `Mempelai #${nextNum}`,
+                ownerUid: googleUser?.uid || "",
+                ownerEmail: googleUser?.email || ""
+            };
+            state.projects.push(newProj);
+            state.activeProjectId = newProj.id;
+            persistProjectsToBrowser();
+            await syncProjectToFirestore(newProj);
+            updateGoogleAuthUI();
+            renderTemplatesGrid();
+            populateEditorFromProject(newProj);
+            applyProjectToInvitation(newProj);
+            subscribeRsvpForProject(newProj.slug);
+            switchStudioTab("editor");
+            showToast(`Proyek baru "${newProj.coupleShort}" siap diedit!`);
+        };
 
         window.loginWithGoogle = async function () {
             try {
