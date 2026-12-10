@@ -1,230 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#062b1d">
-  <title>AQUEST INVITATION — Masuk</title>
-  <style>
-    :root{--green:#062b1d;--deep:#03170f;--gold:#d8b45d;--gold2:#f4d98e;--white:#f8f6ef;--muted:#b9c7bf;--line:rgba(225,196,117,.28)}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--white);background:radial-gradient(circle at 15% 15%,#145438 0,transparent 35%),linear-gradient(135deg,#03170f,#082f20 55%,#03170f);display:grid;place-items:center;padding:28px}
-    .shell{width:min(1100px,100%);min-height:650px;display:grid;grid-template-columns: .9fr 1.1fr;border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:0 25px 90px #0008;background:#03170f}
-    .brand{padding:48px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,rgba(7,66,42,.94),rgba(2,23,15,.97)),radial-gradient(circle at 50% 60%,#36734f,transparent 55%);position:relative}
-    .brand:after{content:"";position:absolute;inset:18px;border:1px solid rgba(216,180,93,.2);border-radius:18px;pointer-events:none}
-    .logo{font-family:Georgia,serif;color:var(--gold2);font-size:clamp(28px,4vw,44px);letter-spacing:5px;font-weight:700}.sublogo{color:#e9d7a7;letter-spacing:6px;font-size:12px;margin:6px 0 0 4px}
-    .brand-copy{position:relative;z-index:1}.brand-copy h1{font:italic 32px/1.3 Georgia,serif;color:#f5e9ca;margin:0 0 14px}.brand-copy p{color:#c5d2c9;line-height:1.8;max-width:360px}
-    .features{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}.feature{border:1px solid var(--line);background:#03170f99;border-radius:14px;padding:13px 15px;color:#e7d49b;font-size:13px}
-    .copyright{font-size:12px;color:#9eb0a5;position:relative;z-index:1}
-    .panel{padding:48px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#041c12,#020f0a)}
-    .card{width:min(460px,100%)}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}.card h2{font: bold 34px/1.15 Georgia,serif;margin:12px 0;color:var(--gold2)}.intro{color:var(--muted);line-height:1.6;margin:0 0 25px}
-    .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border:1px solid var(--line);border-radius:14px;margin-bottom:22px}.tab{border:0;background:transparent;color:#d7e0d9;padding:12px;border-radius:10px;font-weight:650;cursor:pointer}.tab.active{background:linear-gradient(120deg,#f3d88e,#c79a3e);color:#172016}
-    .google{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#f7f3e8;color:#172016;font-weight:750;font-size:15px;cursor:pointer}.google:hover,.submit:hover{filter:brightness(1.07)}
-    .or{display:flex;align-items:center;gap:12px;color:#9eada4;font-size:12px;margin:20px 0}.or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}
-    label{display:block;font-size:12px;color:#d6e0d9;margin:13px 0 7px}.field{width:100%;padding:14px 15px;border:1px solid #53695d;border-radius:11px;background:#061b12;color:white;font-size:15px;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b45d22}
-    .submit{width:100%;padding:15px;border:0;border-radius:11px;background:linear-gradient(110deg,#08794f,#0b9a65);color:white;font-weight:750;font-size:16px;cursor:pointer;margin-top:20px}
-    .under{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:14px;font-size:13px;color:#b9c7bf}.link{background:none;border:0;color:var(--gold2);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
-    .notice{display:none;margin-top:15px;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}.notice.error{display:block;background:#5b1e1e;color:#ffe0e0}.notice.ok{display:block;background:#10452f;color:#d9ffea}
-    .hidden{display:none!important}.dashboard{width:min(760px,100%);padding:32px;border:1px solid var(--line);border-radius:22px;background:#041c12}.dashboard h2{color:var(--gold2);font-family:Georgia,serif}.dashboard p{color:var(--muted);line-height:1.6}.signout{padding:11px 16px;border-radius:9px;border:1px solid var(--line);background:transparent;color:white;cursor:pointer}
-    @media(max-width:800px){body{padding:12px}.shell{grid-template-columns:1fr;min-height:0}.brand{padding:28px;gap:25px}.brand-copy h1{font-size:25px}.panel{padding:32px 22px}.features{gap:8px}.feature{font-size:12px}.copyright{margin-top:8px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061b12">
+<title>AQUEST INVITATION — Dashboard Pelanggan</title>
+<style>
+:root{--bg:#061b12;--panel:#0b2a1d;--panel2:#103a28;--gold:#e4c778;--text:#f7f5ee;--muted:#b4c4b9;--line:#294c39;--green:#087c51}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 5% 0,#16452f 0,transparent 35%),var(--bg);font-family:Inter,system-ui,Arial;color:var(--text)}button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}.authbox{width:min(440px,100%);padding:30px;background:#071f15;border:1px solid var(--line);border-radius:22px;box-shadow:0 25px 80px #0008}.brand{font:700 27px Georgia;color:var(--gold);letter-spacing:4px}.sub{font-size:10px;letter-spacing:5px;color:#d8c99d;margin:4px 0 24px}.auth h1{font:700 27px Georgia;margin:0 0 8px}.muted{color:var(--muted);line-height:1.6}.tabs{display:flex;gap:8px;margin:20px 0}.tab,.btn{border:1px solid var(--line);border-radius:10px;padding:12px 15px;background:#0a291b;color:var(--text)}.tab{flex:1}.tab.active{background:var(--gold);color:#172016;font-weight:700}.google{width:100%;padding:13px;border:0;border-radius:10px;background:#f6f2e8;color:#172016;font-weight:700}.or{text-align:center;color:var(--muted);font-size:12px;margin:17px}.field{display:block;width:100%;padding:13px 14px;border:1px solid #45614f;border-radius:10px;background:#04160e;color:white;margin:7px 0 14px;outline:none}.field:focus{border-color:var(--gold)}label{font-size:12px;color:#dce5de}.btn.primary{background:var(--green);border:0;font-weight:700}.btn.gold{background:linear-gradient(120deg,#f1dc9a,#c39a43);color:#192116;border:0;font-weight:750}.full{width:100%}.notice{padding:11px;border-radius:9px;font-size:13px;line-height:1.5;margin-top:12px}.error{background:#542323;color:#ffe0e0}.ok{background:#10452f;color:#d9ffea}
+.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:#04150e;border-right:1px solid var(--line);padding:23px 15px;display:flex;flex-direction:column;gap:24px}.sidebrand{font:700 22px Georgia;color:var(--gold);letter-spacing:3px;padding:0 10px}.sidebrand small{display:block;font:10px system-ui;letter-spacing:4px;color:#d7c99f;margin-top:5px}.nav{display:grid;gap:7px}.nav button{border:0;text-align:left;background:transparent;color:#c6d4cb;padding:12px;border-radius:9px}.nav button.active,.nav button:hover{background:#123d2a;color:var(--gold)}.sidefoot{margin-top:auto}.main{padding:28px;min-width:0;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.top h1{font:700 28px Georgia;margin:0 0 5px}.profile{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#172016;display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stat,.panel{background:linear-gradient(145deg,#0d3021,#092317);border:1px solid var(--line);border-radius:15px;padding:19px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font:700 27px Georgia;color:var(--gold);margin-top:8px}.section-title{font:700 20px Georgia;margin:27px 0 13px}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(120deg,#10432d,#0a261a);border:1px solid var(--line);border-radius:17px;padding:24px}.hero h2{font:700 24px Georgia;color:var(--gold2,var(--gold));margin:0 0 8px}.hero p{max-width:560px;color:#c4d4ca;line-height:1.6;margin:0 0 16px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.template{padding:0;overflow:hidden}.art{height:145px;display:grid;place-items:center;font:italic 25px Georgia;color:#fff1cf;background:linear-gradient(135deg,#164d34,#b99752)}.template:nth-child(2) .art{background:linear-gradient(135deg,#5c4941,#dfc6a0)}.template:nth-child(3) .art{background:linear-gradient(135deg,#253e50,#b6a4a0)}.template-body{padding:15px}.template-body h3{margin:0 0 7px;font-size:15px}.template-body p{margin:0 0 13px;color:var(--muted);font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{color:var(--gold);font-weight:700}.small{font-size:12px;color:var(--muted)}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}.table th{color:var(--gold)}.pill{font-size:11px;padding:5px 9px;border-radius:30px;background:#17452f;color:#d1f0db}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.formgrid .wide{grid-column:1/-1}.danger{background:#542323;border:0;color:#ffe0e0}.toast{margin:12px 0;padding:12px;border-radius:9px;background:#10452f;color:#d9ffea;font-size:13px}
+@media(max-width:820px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line)}.sidebrand{font-size:17px}.sidebrand small{font-size:8px}.nav{display:flex;overflow:auto;max-width:65vw}.nav button{white-space:nowrap;padding:9px}.sidefoot{margin:0}.sidefoot .btn{padding:9px}.main{padding:20px 14px}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.grid{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.cards{grid-template-columns:1fr}.top h1{font-size:23px}.profile .email{display:none}.hero{display:block;padding:19px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+</style>
 </head>
 <body>
-  <main class="shell" id="authShell">
-    <section class="brand">
-      <div>
-        <div class="logo">AQUEST</div><div class="sublogo">I N V I T A T I O N</div>
-      </div>
-      <div class="brand-copy">
-        <h1>Undangan Pernikahan Digital<br>yang Elegan & Praktis</h1>
-        <p>Buat momen istimewa menjadi lebih berkesan. Pilih desain, lengkapi cerita cinta, lalu bagikan undangan Anda dengan mudah.</p>
-      </div>
-      <div class="features"><div class="feature">◇ Template pilihan</div><div class="feature">✦ Proses mudah</div><div class="feature">✓ Akun pribadi</div></div>
-      <div class="copyright">AQUEST TECH · AQUEST INVITATION</div>
-    </section>
-    <section class="panel">
-      <div class="card">
-        <div class="eyebrow">Selamat datang</div>
-        <h2>AQUEST INVITATION</h2>
-        <p class="intro">Masuk atau buat akun untuk mulai mempersiapkan undangan pernikahan digital Anda.</p>
-        <div class="tabs">
-          <button class="tab active" id="loginTab" type="button">Login</button>
-          <button class="tab" id="registerTab" type="button">Daftar Manual</button>
-        </div>
-        <button class="google" id="googleBtn" type="button">🌐 &nbsp; Lanjutkan dengan Google</button>
-        <div class="or">atau gunakan email</div>
-        <form id="authForm">
-          <div id="nameWrap" class="hidden">
-            <label for="name">Nama lengkap</label>
-            <input class="field" id="name" type="text" autocomplete="name" placeholder="Nama Anda">
-          </div>
-          <label for="email">Alamat email</label>
-          <input class="field" id="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
-          <label for="password">Password</label>
-          <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" minlength="6" required>
-          <div id="confirmWrap" class="hidden">
-            <label for="confirmPassword">Ulangi password</label>
-            <input class="field" id="confirmPassword" type="password" autocomplete="new-password" placeholder="Ulangi password" minlength="6">
-          </div>
-          <div class="under" id="loginOptions"><span>Gunakan email yang terdaftar</span><button class="link" id="forgotBtn" type="button">Lupa password?</button></div>
-          <button class="submit" id="submitBtn" type="submit">Masuk</button>
-        </form>
-        <div id="notice" class="notice" role="status" aria-live="polite"></div>
-      </div>
-    </section>
-  </main>
-
-  <main id="dashboard" class="dashboard hidden">
-    <div class="eyebrow">Akun berhasil masuk</div>
-    <h2>Selamat datang di AQUEST INVITATION</h2>
-    <p id="userInfo"></p>
-    <p>Halaman ini adalah dashboard sementara. Berikutnya kita akan membangun katalog template, pemesanan, dan editor undangan.</p>
-    <button class="signout" id="signoutBtn" type="button">Keluar</button>
-  </main>
-
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script>
-    // Konfigurasi project Firebase AQUEST INVITATION
-    const firebaseConfig = {
-      apiKey: "AIzaSyBoRx4B6MGmnaTy_sdqSQUZJShfw7x7hYc",
-      authDomain: "aquest-invitations-app.firebaseapp.com",
-      databaseURL: "https://aquest-invitations-app-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "aquest-invitations-app",
-      storageBucket: "aquest-invitations-app.firebasestorage.app",
-      messagingSenderId: "732173184470",
-      appId: "1:732173184470:web:4b0b9e677e777c05dac877",
-      measurementId: "G-02860LF9PZ"
-    };
-
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.database();
-    const googleProvider = new firebase.auth.GoogleAuthProvider();
-
-    const $ = id => document.getElementById(id);
-    let mode = "login";
-
-    function showNotice(message, type = "error") {
-      const el = $("notice");
-      el.textContent = message;
-      el.className = "notice " + type;
-    }
-    function clearNotice() {
-      $("notice").textContent = "";
-      $("notice").className = "notice";
-    }
-    function setMode(nextMode) {
-      mode = nextMode;
-      clearNotice();
-      const registering = mode === "register";
-      $("loginTab").classList.toggle("active", !registering);
-      $("registerTab").classList.toggle("active", registering);
-      $("nameWrap").classList.toggle("hidden", !registering);
-      $("confirmWrap").classList.toggle("hidden", !registering);
-      $("loginOptions").classList.toggle("hidden", registering);
-      $("submitBtn").textContent = registering ? "Buat Akun" : "Masuk";
-      $("password").autocomplete = registering ? "new-password" : "current-password";
-    }
-    $("loginTab").addEventListener("click", () => setMode("login"));
-    $("registerTab").addEventListener("click", () => setMode("register"));
-
-    function friendlyError(error) {
-      const messages = {
-        "auth/email-already-in-use": "Email ini sudah terdaftar. Silakan login.",
-        "auth/invalid-email": "Format email tidak valid.",
-        "auth/weak-password": "Password terlalu lemah. Gunakan minimal 6 karakter.",
-        "auth/user-not-found": "Akun tidak ditemukan. Periksa email atau daftar dahulu.",
-        "auth/wrong-password": "Password salah. Silakan coba lagi.",
-        "auth/invalid-credential": "Email atau password tidak sesuai.",
-        "auth/popup-blocked": "Popup Google diblokir browser. Izinkan popup lalu coba lagi.",
-        "auth/popup-closed-by-user": "Jendela login Google ditutup sebelum selesai.",
-        "auth/unauthorized-domain": "Domain website belum diizinkan di Firebase Authentication.",
-        "auth/operation-not-allowed": "Metode login ini belum diaktifkan di Firebase Console.",
-        "auth/network-request-failed": "Koneksi internet bermasalah. Periksa jaringan Anda."
-      };
-      return messages[error.code] || ("Terjadi kendala: " + (error.message || error.code));
-    }
-
-    async function saveUserProfile(user, name) {
-      const ref = db.ref("users/" + user.uid);
-      const snapshot = await ref.once("value");
-      const old = snapshot.val() || {};
-      await ref.update({
-        uid: user.uid,
-        name: name || user.displayName || old.name || "",
-        email: user.email || "",
-        photoURL: user.photoURL || old.photoURL || "",
-        provider: user.providerData[0]?.providerId || "password",
-        role: old.role || "customer",
-        createdAt: old.createdAt || firebase.database.ServerValue.TIMESTAMP,
-        lastLoginAt: firebase.database.ServerValue.TIMESTAMP
-      });
-    }
-
-    $("authForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      clearNotice();
-      const email = $("email").value.trim();
-      const password = $("password").value;
-      const btn = $("submitBtn");
-      btn.disabled = true;
-      btn.textContent = "Memproses...";
-      try {
-        if (mode === "register") {
-          const name = $("name").value.trim();
-          const confirm = $("confirmPassword").value;
-          if (!name) throw new Error("Nama lengkap wajib diisi.");
-          if (password !== confirm) throw new Error("Konfirmasi password tidak sama.");
-          const result = await auth.createUserWithEmailAndPassword(email, password);
-          await result.user.updateProfile({ displayName: name });
-          await saveUserProfile(result.user, name);
-        } else {
-          const result = await auth.signInWithEmailAndPassword(email, password);
-          await saveUserProfile(result.user);
-        }
-      } catch (error) {
-        showNotice(error.code ? friendlyError(error) : error.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = mode === "register" ? "Buat Akun" : "Masuk";
-      }
-    });
-
-    $("googleBtn").addEventListener("click", async () => {
-      clearNotice();
-      try {
-        const result = await auth.signInWithPopup(googleProvider);
-        await saveUserProfile(result.user);
-      } catch (error) {
-        showNotice(friendlyError(error));
-      }
-    });
-
-    $("forgotBtn").addEventListener("click", async () => {
-      clearNotice();
-      const email = $("email").value.trim();
-      if (!email) return showNotice("Masukkan alamat email Anda terlebih dahulu.");
-      try {
-        await auth.sendPasswordResetEmail(email);
-        showNotice("Link reset password telah dikirim. Periksa kotak masuk email Anda.", "ok");
-      } catch (error) {
-        showNotice(friendlyError(error));
-      }
-    });
-
-    $("signoutBtn").addEventListener("click", () => auth.signOut());
-
-    auth.onAuthStateChanged(async user => {
-      if (!user) {
-        $("authShell").classList.remove("hidden");
-        $("dashboard").classList.add("hidden");
-        return;
-      }
-      $("userInfo").textContent = (user.displayName || user.email || "Pengguna") + " · " + user.email;
-      $("authShell").classList.add("hidden");
-      $("dashboard").classList.remove("hidden");
-    });
-  </script>
-</body>
-</html>
+<section id="authView" class="auth"><div class="authbox">
+ <div class="brand">AQUEST</div><div class="sub">I N V I T A T I O N</div>
+ <h1 id="authTitle">Masuk ke akun Anda</h1><p class="muted" id="authDesc">Kelola undangan pernikahan digital Anda dengan mudah.</p>
+ <div class="tabs"><button class="tab active" id="loginTab">Login</button><button class="tab" id="registerTab">Daftar manual</button></div>
+ <button class="google" id="googleBtn">🌐 &nbsp; Lanjutkan dengan Google</button><div class="or">ATAU DENGAN EMAIL</div>
+ <form id="authForm">
+  <div id="nameWrap" class="hidden"><label>Nama lengkap</label><input class="field" id="name" autocomplete="name" placeholder="Nama Anda"></div>
+  <label>Email</label><input class="field" id="email" type="email" required autocomplete="email" placeholder="nama@email.com">
+  <label>Password</label><input class="field" id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimal 6 karakter">
+  <div id="confirmWrap" class="hidden"><label>Ulangi password</label><input class="field" id="confirm" type="password" minlength="6" placeholder="Ulangi password"></div>
+  <button class="btn primary full" id="submitBtn">Masuk</button>
+ </form><div id="notice"></div>
+</div></section>
+<section id="appView" class="app hidden">
+ <aside class="sidebar"><div class="sidebrand">AQUEST<small>INVITATION</small></div>
+  <nav class="nav" id="nav">
+   <button data-page="home" class="active">▦ &nbsp; Beranda</button><button data-page="templates">◇ &nbsp; Pilih Template</button><button data-page="invitations">♡ &nbsp; Undangan Saya</button><button data-page="profile">♙ &nbsp; Profil Saya</button>
+  </nav>
+  <div class="sidefoot"><button class="btn danger full" id="logoutBtn">Keluar</button></div>
+ </aside>
+ <main class="main"><header class="top"><div><h1 id="pageTitle">Dashboard Pelanggan</h1><div class="small" id="pageSub">Ringkasan akun Anda</div></div><div class="profile"><div class="avatar" id="avatar">A</div><div><strong id="displayName"></strong><div class="email" id="displayEmail"></div></div></div></header><div id="content"></div></main>
+</section>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyBoRx4B6MGmnaTy_sdqSQUZJShfw7x7hYc",authDomain:"aquest-invitations-app.firebaseapp.com",databaseURL:"https://aquest-invitations-app-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"aquest-invitations-app",storageBucket:"aquest-invitations-app.firebasestorage.app",messagingSenderId:"732173184470",appId:"1:732173184470:web:4b0b9e677e777c05dac877",measurementId:"G-02860LF9PZ"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.database(),google=new firebase.auth.GoogleAuthProvider();const $=id=>document.getElementById(id);let mode="login",user=null,page="home";
+function showNotice(t,type="error"){const n=$("notice");n.className="notice "+type;n.textContent=t}
+function errorText(e){const m={"auth/email-already-in-use":"Email sudah terdaftar. Silakan login.","auth/invalid-email":"Format email tidak valid.","auth/weak-password":"Password minimal 6 karakter.","auth/user-not-found":"Akun tidak ditemukan.","auth/wrong-password":"Password salah.","auth/invalid-credential":"Email atau password tidak sesuai.","auth/popup-blocked":"Popup Google diblokir browser.","auth/unauthorized-domain":"Domain belum diizinkan di Firebase Authentication.","auth/operation-not-allowed":"Metode login belum diaktifkan di Firebase.","auth/network-request-failed":"Koneksi internet bermasalah."};return m[e.code]||e.message||"Terjadi kesalahan."}
+function setMode(m){mode=m;$("loginTab").classList.toggle("active",m==="login");$("registerTab").classList.toggle("active",m==="register");$("nameWrap").classList.toggle("hidden",m!=="register");$("confirmWrap").classList.toggle("hidden",m!=="register");$("authTitle").textContent=m==="login"?"Masuk ke akun Anda":"Buat akun pelanggan";$("authDesc").textContent=m==="login"?"Kelola undangan pernikahan digital Anda dengan mudah.":"Daftar untuk mulai membuat undangan digital.";$("submitBtn").textContent=m==="login"?"Masuk":"Buat akun";$("notice").textContent="";$("notice").className=""}
+$("loginTab").onclick=()=>setMode("login");$("registerTab").onclick=()=>setMode("register");
+async function saveProfile(u,n){const r=db.ref("users/"+u.uid),s=await r.once("value"),old=s.val()||{};await r.update({uid:u.uid,name:n||u.displayName||old.name||"Pelanggan",email:u.email||"",photoURL:u.photoURL||old.photoURL||"",provider:u.providerData[0]?.providerId||"password",role:old.role||"customer",createdAt:old.createdAt||firebase.database.ServerValue.TIMESTAMP,lastLoginAt:firebase.database.ServerValue.TIMESTAMP})}
+$("authForm").onsubmit=async e=>{e.preventDefault();$("submitBtn").disabled=true;try{const email=$("email").value.trim(),pass=$("password").value;if(mode==="register"){const n=$("name").value.trim();if(!n)throw Error("Nama lengkap wajib diisi.");if(pass!==$("confirm").value)throw Error("Konfirmasi password tidak sama.");const r=await auth.createUserWithEmailAndPassword(email,pass);await r.user.updateProfile({displayName:n});await saveProfile(r.user,n)}else{const r=await auth.signInWithEmailAndPassword(email,pass);await saveProfile(r.user)}}catch(e){showNotice(errorText(e))}finally{$("submitBtn").disabled=false}};
+$("googleBtn").onclick=async()=>{try{const r=await auth.signInWithPopup(google);await saveProfile(r.user)}catch(e){showNotice(errorText(e))}};
+$("logoutBtn").onclick=()=>auth.signOut();
+function setHeader(t,s){$("pageTitle").textContent=t;$("pageSub").textContent=s}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function home(){setHeader("Dashboard Pelanggan","Ringkasan akun dan aktivitas undangan Anda");const s=await db.ref("invitations/"+user.uid).once("value"),data=s.val()||{},all=Object.values(data);$("content").innerHTML=`<div class="grid"><div class="stat"><span>Total undangan</span><strong>${all.length}</strong></div><div class="stat"><span>Draft</span><strong>${all.filter(x=>x.status==="draft").length}</strong></div><div class="stat"><span>Status akun</span><strong style="font-size:19px">Aktif</strong></div></div><h2 class="section-title">Mulai buat undangan</h2><section class="hero"><div><h2>Hari istimewa dimulai di sini</h2><p>Pilih desain yang Anda sukai, lengkapi detail acara pernikahan, dan bagikan undangan digital kepada keluarga serta sahabat.</p><button class="btn gold" id="browseBtn">Jelajahi template</button></div><div style="font:60px Georgia;color:#e4c778">♡</div></section><h2 class="section-title">Layanan AQUEST</h2><div class="grid"><div class="panel"><strong>Desain pilihan</strong><p class="small">Pilih tampilan sesuai gaya pernikahan.</p></div><div class="panel"><strong>RSVP tamu</strong><p class="small">Pantau konfirmasi kehadiran.</p></div><div class="panel"><strong>Bagikan link</strong><p class="small">Sebarkan undangan secara online.</p></div></div>`;$("browseBtn").onclick=()=>go("templates")}
+function templateCard(title,desc,price,i){return `<article class="panel template"><div class="art">${["Eternal Love","Classic Gold","Modern Bloom"][i]}</div><div class="template-body"><h3>${title}</h3><p>${desc}</p><div class="row"><span class="price">${price}</span><button class="btn gold" data-pick="${title}">Pilih</button></div></div></article>`}
+function templates(){setHeader("Pilih Template","Jelajahi desain undangan digital");$("content").innerHTML=`<div class="cards">${templateCard("Eternal Love","Elegan dengan nuansa emerald dan gold","Rp99.000",0)}${templateCard("Classic Gold","Klasik dan romantis","Rp99.000",1)}${templateCard("Modern Bloom","Minimalis dan modern","Rp79.000",2)}</div><p class="small" style="margin-top:14px">Harga dan contoh desain ini masih berupa katalog awal. Fitur checkout dan pembayaran akan dibuat pada tahap berikutnya.</p>`;$("content").querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>createDraft(b.dataset.pick))}
+async function createDraft(t){try{const ref=db.ref("invitations/"+user.uid).push();await ref.set({id:ref.key,template:t,title:"Undangan "+t,status:"draft",createdAt:firebase.database.ServerValue.TIMESTAMP});go("invitations")}catch(e){alert("Gagal membuat draft: "+errorText(e)+". Periksa Rules Realtime Database.")}}
+async function invitations(){setHeader("Undangan Saya","Daftar draft undangan milik Anda");const s=await db.ref("invitations/"+user.uid).once("value"),data=s.val()||{},rows=Object.values(data);$("content").innerHTML=rows.length?`<div class="panel tablewrap"><table class="table"><thead><tr><th>Nama undangan</th><th>Template</th><th>Status</th><th>Tanggal dibuat</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.title||"Undangan")}</td><td>${esc(x.template||"-")}</td><td><span class="pill">${esc(x.status||"draft")}</span></td><td>${x.createdAt?new Date(x.createdAt).toLocaleDateString("id-ID"):"-"}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Anda belum memiliki undangan.<br><br><button class="btn gold" id="firstTemplate">Pilih template pertama</button></div>`;if($("firstTemplate"))$("firstTemplate").onclick=()=>go("templates")}
+function profile(){setHeader("Profil Saya","Informasi akun AQUEST INVITATION");$("content").innerHTML=`<div class="panel" style="max-width:620px"><div class="formgrid"><div><label>Nama lengkap</label><input class="field" value="${esc(user.displayName||"")}" disabled></div><div><label>Email</label><input class="field" value="${esc(user.email||"")}" disabled></div><div class="wide"><label>UID akun Firebase</label><input class="field" value="${esc(user.uid)}" disabled></div></div><span class="pill">Akun pelanggan</span><p class="small">Pengubahan profil dan foto akan ditambahkan pada pengembangan berikutnya.</p></div>`}
+function go(p){page=p;document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+async function render(){try{if(page==="home")await home();else if(page==="templates")templates();else if(page==="invitations")await invitations();else profile()}catch(e){$("content").innerHTML=`<div class="notice error">${esc(errorText(e))}<br>Periksa koneksi dan Rules Firebase.</div>`}}
+document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+auth.onAuthStateChanged(async u=>{user=u;if(!u){$("authView").classList.remove("hidden");$("appView").classList.add("hidden");return}try{await saveProfile(u);const s=await db.ref("users/"+u.uid).once("value"),p=s.val()||{};if(p.role==="admin"){await auth.signOut();showNotice("Akun ini memiliki akses administrator. Halaman ini khusus pelanggan.");return}$("displayName").textContent=p.name||u.displayName||"Pelanggan";$("displayEmail").textContent=u.email||"";$("avatar").textContent=($("displayName").textContent[0]||"A").toUpperCase();$("authView").classList.add("hidden");$("appView").classList.remove("hidden");go("home")}catch(e){$("authView").classList.remove("hidden");$("appView").classList.add("hidden");showNotice("Login berhasil, tetapi profil tidak dapat dibaca: "+errorText(e))}});
+</script>
+</body></html>
