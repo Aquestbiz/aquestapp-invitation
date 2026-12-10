@@ -1,5 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/u/:slug", "destination": "/invite.html?slug=:slug" }
-  ]
-}
