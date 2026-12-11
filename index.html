@@ -53,6 +53,88 @@ aside{background:#ffffffa8;border-right:1px solid #e9e4f4}
 .toast{background:#7050d4;color:#fff;border-radius:14px;box-shadow:0 10px 30px #39206b30}
 @media(max-width:760px){aside{background:#fff;border-bottom:1px solid #e9e4f4}.top{background:#ffffffed}}
 
+
+/* ===== Modern Premium UI refinement ===== */
+:root{--bg:#f6f4fc;--panel:#fff;--line:#ebe7f4;--cream:#29243b;--muted:#77718b}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:linear-gradient(145deg,#f8f7ff 0%,#f3efff 48%,#fbf8ff 100%);letter-spacing:-.01em}
+button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn{min-height:42px;padding:11px 18px;font-weight:700}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg,#8062e6,#6544ca);box-shadow:0 9px 24px #7656d629}
+.btn.primary:hover{background:linear-gradient(135deg,#8d72ec,#7050d8);box-shadow:0 12px 28px #7656d63d}
+.wrap,.content{width:min(100%,1180px)}
+.top{min-height:76px;padding:14px clamp(16px,4vw,42px);background:rgba(255,255,255,.88);box-shadow:0 5px 24px #35205c0b}
+.brand{font-size:21px;line-height:1.05}
+.brand small{font-size:9px;font-weight:800}
+.topright{gap:14px}
+#userLabel{font-size:12px;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shell{grid-template-columns:248px minmax(0,1fr);max-width:1440px;margin:0 auto;min-height:calc(100vh - 76px)}
+aside{padding:28px 16px;background:rgba(255,255,255,.62);border-right:1px solid #e9e4f4}
+.nav{gap:8px;position:sticky;top:96px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:12px 15px;font-size:13px;font-weight:700;letter-spacing:0;border:1px solid transparent}
+.nav button.active{background:linear-gradient(100deg,#f0ebff,#faf8ff);color:#6547c4;border-color:#e8e0ff;box-shadow:0 5px 16px #7656d60d}
+.nav button:hover{background:#f5f1ff;color:#6547c4}
+.content{padding:clamp(22px,4vw,42px);max-width:1180px}
+.heading{margin-bottom:28px}
+.heading h1{font-size:clamp(27px,3vw,35px);letter-spacing:-.035em;margin:0 0 8px}
+.heading p,.heading .muted{font-size:14px}
+.grid{gap:18px}
+.card{padding:22px;border-radius:20px;box-shadow:0 8px 28px #35205c09}
+.card h2,.card h3{color:#3c315d}
+.stat{font-size:32px}
+.hero{padding:clamp(24px,4vw,38px);margin-bottom:26px;border-radius:24px;overflow:hidden}
+.hero h2{font-size:clamp(25px,3vw,34px);line-height:1.2;max-width:620px}
+.hero p{max-width:650px}
+.template{border-radius:20px;transition:transform .2s,box-shadow .2s}
+.template:hover{transform:translateY(-4px);box-shadow:0 16px 34px #38245d17}
+.art{height:190px}
+.template .body{padding:20px}
+.field{min-height:46px;padding:12px 14px;margin:7px 0 17px;box-shadow:0 2px 8px #38245d05}
+label{display:block;font-weight:700;font-size:12px;margin-top:4px}
+.tablewrap{border-radius:16px}
+.table th,.table td{padding:15px 14px}
+.empty{padding:42px 24px;border-radius:18px}
+.auth{padding:28px 18px}
+.authbox{width:min(460px,100%);padding:clamp(25px,5vw,42px);border-radius:28px;box-shadow:0 28px 90px #49317b1b}
+.authbox h1{font-size:34px;letter-spacing:-.03em}
+.authbox .actions{display:grid;grid-template-columns:1fr 1fr}
+#googleBtn{min-height:46px}
+.modal{width:min(780px,calc(100vw - 28px));border-radius:24px}
+.modalhead{padding:20px 24px}
+.modalbody{padding:clamp(18px,3vw,28px)}
+.toast{bottom:24px;padding:13px 20px}
+.invite{padding:clamp(25px,5vw,42px) 24px}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}
+ aside{position:sticky;top:75px;z-index:2;padding:9px 12px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:0;border-bottom:1px solid #e9e4f4}
+ .nav{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;position:static}
+ .nav::-webkit-scrollbar{display:none}
+ .nav button{width:auto;min-width:max-content;min-height:42px;padding:10px 13px}
+ .content{padding:25px 20px}
+}
+@media(max-width:600px){
+ .top{min-height:66px;padding:12px 15px}
+ .brand{font-size:18px}
+ .topright{gap:8px}
+ #userLabel{display:none}
+ .shell{min-height:calc(100vh - 66px)}
+ aside{top:65px}
+ .content{padding:22px 15px}
+ .grid,.grid.two{grid-template-columns:1fr}
+ .hero{padding:23px}
+ .hero h2{font-size:26px}
+ .card{padding:18px}
+ .art{height:165px}
+ .table th,.table td{padding:12px 10px}
+ .authbox{padding:25px 21px}
+ .authbox h1{font-size:29px}
+ .formgrid{grid-template-columns:1fr}
+ .wide{grid-column:auto}
+ .actions .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
