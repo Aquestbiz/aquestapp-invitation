@@ -204,6 +204,12 @@ img,video,iframe{max-width:100%}
  .authbox{margin:12px auto}
  .modal{max-height:96vh}
 }
+
+/* PWA install button */
+#installAppBtn{display:none;align-items:center;gap:8px;border:0;background:linear-gradient(135deg,#8062e6,#6544ca);color:#fff;box-shadow:0 7px 18px #7656d633;border-radius:12px;font-weight:800}
+#installAppBtn.visible{display:inline-flex}
+#installAppBtn svg{width:17px;height:17px;flex:0 0 auto}
+@media(max-width:420px){#installAppBtn{padding:9px 11px;font-size:12px;gap:6px}}
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -217,7 +223,7 @@ img,video,iframe{max-width:100%}
 <body>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <section id="auth" class="auth"><div class="authbox"><div class="brand">AQUEST<small>INVITATION</small></div><p class="gold" style="letter-spacing:3px;font-size:10px;margin-top:25px">DIGITAL WEDDING PLATFORM</p><h1 id="authTitle">Selamat datang</h1><p class="muted" id="authDesc">Masuk untuk mengelola undangan digital Anda.</p><div class="actions"><button class="btn primary" id="loginTab">Masuk</button><button class="btn" id="registerTab">Daftar</button></div><button class="btn" id="googleBtn" style="width:100%;margin-top:15px">G Lanjutkan dengan Google</button><form id="authForm"><div id="nameField" class="hide"><label>Nama lengkap</label><input class="field" id="name" placeholder="Nama Anda"></div><label>Email</label><input class="field" id="email" type="email" required autocomplete="email"><label>Password</label><input class="field" id="password" type="password" required minlength="6" autocomplete="current-password"><button class="btn primary" id="authSubmit" style="width:100%">Masuk ke akun</button></form><p id="authError" class="muted"></p></div></section>
-<section id="app" class="app hide"><header class="top"><div class="brand">AQUEST<small>INVITATION</small></div><div class="topright"><span id="userLabel" class="muted"></span><button class="btn" id="logout">Keluar</button></div></header><div class="shell"><aside><nav class="nav" id="nav"><button data-page="home" class="active">⌂ Ringkasan</button><button data-page="templates">▧ Template</button><button data-page="invitations">♡ Undangan Saya</button><button data-page="payments">▤ Pembayaran</button><button data-page="profile">♙ Profil</button><button data-page="admin" id="adminNav" class="hide">◈ Panel Admin</button></nav></aside><main><div id="content" class="content"></div></main></div></section>
+<section id="app" class="app hide"><header class="top"><div class="brand">AQUEST<small>INVITATION</small></div><div class="topright"><button class="btn" id="installAppBtn" type="button" aria-label="Instal AQUEST INVITATION"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg><span>Install App</span></button><span id="userLabel" class="muted"></span><button class="btn" id="logout">Keluar</button></div></header><div class="shell"><aside><nav class="nav" id="nav"><button data-page="home" class="active">⌂ Ringkasan</button><button data-page="templates">▧ Template</button><button data-page="invitations">♡ Undangan Saya</button><button data-page="payments">▤ Pembayaran</button><button data-page="profile">♙ Profil</button><button data-page="admin" id="adminNav" class="hide">◈ Panel Admin</button></nav></aside><main><div id="content" class="content"></div></main></div></section>
 <section id="public" class="hide"><div class="content" id="publicContent"></div></section>
 <dialog id="editor" class="modal"><div class="modalhead"><div><span class="gold">INVITATION STUDIO</span><h2 id="editorTitle">Buat undangan</h2></div><button class="btn" data-close="editor">Tutup</button></div><form id="editorForm" class="modalbody"><input id="editId" type="hidden"><div class="formgrid"><div><label>Nama mempelai pria</label><input class="field" id="groom" required></div><div><label>Nama mempelai wanita</label><input class="field" id="bride" required></div><div><label>Tanggal acara</label><input class="field" id="eventDate" type="date" required></div><div><label>Waktu acara</label><input class="field" id="eventTime" type="time" value="10:00"></div><div class="wide"><label>Lokasi acara</label><input class="field" id="eventLocation" required></div><div class="wide"><label>Link Google Maps (opsional)</label><input class="field" id="mapUrl" type="url" placeholder="https://maps.google.com"></div><div class="wide"><label>Cerita / kata-kata undangan</label><textarea class="field" id="story" rows="4"></textarea></div></div><div class="actions"><button class="btn primary" type="submit">Simpan undangan</button></div></form></dialog>
 <dialog id="payment" class="modal"><div class="modalhead"><h2>Pembayaran QRIS</h2><button class="btn" data-close="payment">Tutup</button></div><div class="modalbody" id="paymentBody"></div></dialog>
@@ -267,5 +273,42 @@ if ('serviceWorker' in navigator) {
       .catch(error => console.warn('PWA service worker:', error));
   });
 }
+</script>
+
+<script>
+(() => {
+  const installButton = document.getElementById('installAppBtn');
+  if (!installButton) return;
+  let installPrompt = null;
+  const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const hideInstallButton = () => installButton.classList.remove('visible');
+  if (isStandalone()) hideInstallButton();
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    if (!isStandalone()) installButton.classList.add('visible');
+  });
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    hideInstallButton();
+    if (typeof toast === 'function') toast('AQUEST INVITATION berhasil dipasang!');
+  });
+  installButton.addEventListener('click', async () => {
+    if (isStandalone()) { hideInstallButton(); return; }
+    if (installPrompt) {
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      installPrompt = null;
+      if (choice && choice.outcome === 'accepted') hideInstallButton();
+      return;
+    }
+    const ua = navigator.userAgent || '';
+    if (/iphone|ipad|ipod/i.test(ua)) {
+      alert('Untuk memasang aplikasi: tekan tombol Bagikan di Safari, lalu pilih Tambahkan ke Layar Utama.');
+    } else {
+      alert('Aplikasi belum siap dipasang. Pastikan website dibuka melalui Chrome, gunakan HTTPS, lalu muat ulang halaman setelah deployment selesai.');
+    }
+  });
+})();
 </script>
 </body></html>
