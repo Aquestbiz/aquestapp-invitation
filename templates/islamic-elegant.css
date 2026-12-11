@@ -1,0 +1,15 @@
+/* Islamic Elegant invitation template — isolated styles */
+.islamic-invite{--islamic-emerald:#174c3b;--islamic-gold:#bd9a55;--islamic-cream:#fbf7ed;max-width:760px;margin:0 auto;padding:clamp(22px,5vw,52px);background:var(--islamic-cream);color:#254638;text-align:center;border:1px solid #e6d9bd;box-shadow:0 18px 55px #0002;font-family:Georgia,'Times New Roman',serif;position:relative;overflow:hidden}
+.islamic-invite:before{content:"";position:absolute;inset:12px;border:1px solid #c7aa70;pointer-events:none}
+.islamic-invite .islamic-bismillah{font-size:clamp(19px,4vw,27px);color:var(--islamic-emerald);margin:8px 0 22px;line-height:1.8}
+.islamic-invite .islamic-kicker{font:700 10px/1.6 Arial,sans-serif;letter-spacing:4px;color:var(--islamic-gold);text-transform:uppercase}
+.islamic-invite h1{font-size:clamp(29px,6vw,48px);line-height:1.18;color:var(--islamic-emerald);margin:18px 0}
+.islamic-invite .islamic-amp{color:var(--islamic-gold);font-style:italic}
+.islamic-invite p{font-size:15px;line-height:1.9;max-width:570px;margin:15px auto}
+.islamic-invite .islamic-rule{width:76px;height:1px;background:var(--islamic-gold);margin:25px auto}
+.islamic-invite .islamic-date{display:inline-block;padding:11px 20px;border-top:1px solid var(--islamic-gold);border-bottom:1px solid var(--islamic-gold);color:var(--islamic-emerald);font:600 13px Arial,sans-serif;letter-spacing:1px}
+.islamic-invite .islamic-place{margin:22px auto;padding:18px;background:#f2ead9;max-width:520px}
+.islamic-invite .islamic-place b{color:var(--islamic-emerald)}
+.islamic-invite a{color:#956f32;font-weight:700}
+.islamic-invite .islamic-footer{font:italic 14px/1.8 Georgia,serif;color:#718477;margin-top:28px}
+@media(max-width:480px){.islamic-invite{padding:24px 18px}.islamic-invite:before{inset:8px}.islamic-invite p{font-size:14px}}
