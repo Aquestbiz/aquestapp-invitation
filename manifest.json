@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "AQUEST INVITATION",
+  "short_name": "AQUEST",
+  "description": "Platform undangan pernikahan digital AQUEST INVITATION.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f5ff",
+  "theme_color": "#f7f5ff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
