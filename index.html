@@ -205,6 +205,14 @@ img,video,iframe{max-width:100%}
  .modal{max-height:96vh}
 }
 </style>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AQUEST INVITATION">
 </head>
 <body>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -251,4 +259,13 @@ async function copyLink(id){const url=location.origin+location.pathname+'?invite
 async function loadPublic(id){$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id)+'<div class="card" style="max-width:540px;margin:20px auto"><h2 style="font:600 22px Playfair Display;text-align:center">Konfirmasi Kehadiran</h2><form id="rsvp"><label>Nama tamu</label><input class="field" name="guestName" required><label>Kehadiran</label><select class="field" name="attendance"><option value="hadir">Hadir</option><option value="tidak_hadir">Tidak hadir</option></select><label>Jumlah tamu</label><input class="field" type="number" name="guests" min="1" max="10" value="1"><label>Ucapan / doa</label><textarea class="field" name="message" rows="3"></textarea><button class="btn primary" style="width:100%">Kirim RSVP</button></form></div>';$('rsvp').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),r=db.ref('rsvps/'+id).push();await r.set({guestName:f.get('guestName'),attendance:f.get('attendance'),guests:Number(f.get('guests')),message:f.get('message'),createdAt:Date.now()});toast('Terima kasih, RSVP terkirim.');e.target.reset()}}
 auth.onAuthStateChanged(async u=>{user=u;if(!u){$('app').classList.add('hide');if(!new URLSearchParams(location.search).has('invite'))$('auth').classList.remove('hide');return}try{await profile(u);const a=await db.ref('admins/'+u.uid).once('value');isAdmin=a.val()===true;$('adminNav').classList.toggle('hide',!isAdmin);if(new URLSearchParams(location.search).has('invite'))return;showApp()}catch(e){$('authError').textContent='Login berhasil, tetapi profil gagal dimuat: '+e.message}});
 const publicId=new URLSearchParams(location.search).get('invite');if(publicId)loadPublic(publicId).catch(e=>$('publicContent').textContent='Gagal memuat undangan: '+e.message);
-</script></body></html>
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' })
+      .catch(error => console.warn('PWA service worker:', error));
+  });
+}
+</script>
+</body></html>
