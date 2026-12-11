@@ -515,7 +515,6 @@ label{color:#42627d}
 .art.romantic-art{height:170px;background:linear-gradient(135deg,#d9d8c9,#42594a);color:#fff;font:italic 25px 'Playfair Display';padding:15px}
 @media(max-width:520px){.romantic-cover{min-height:580px}.romantic-cover h1{font-size:36px}.romantic-section{padding:48px 17px}.romantic-event-grid{grid-template-columns:1fr}.romantic-parents{grid-template-columns:1fr}.romantic-gift-grid{grid-template-columns:1fr 1fr}.romantic-event-card p{min-height:0}}
 
-
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -655,10 +654,10 @@ function setMode(v){registerMode=v;$('nameField').classList.toggle('hide',!v);$(
 $('authForm').onsubmit=async e=>{e.preventDefault();$('authError').textContent='';try{if(registerMode){const c=$('name').value.trim();const r=await auth.createUserWithEmailAndPassword($('email').value,$('password').value);await r.user.updateProfile({displayName:c});await profile(r.user)}else await auth.signInWithEmailAndPassword($('email').value,$('password').value)}catch(e){$('authError').textContent=e.message}};
 $('googleBtn').onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$('authError').textContent=e.message}};
 $('logout').onclick=()=>auth.signOut();
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;e.preventDefault();go(b.dataset.page)});
+$('nav').onclick=e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)};
 $$('[data-close]').forEach(b=>b.onclick=()=>$ (b.dataset.close).close());
 function showApp(){ $('auth').classList.add('hide');$('public').classList.add('hide');$('userLabel').textContent=user.displayName||user.email;$('adminUserLabel').textContent=user.displayName||user.email;if(isAdmin){$('app').classList.add('hide');$('adminApp').classList.remove('hide');adminGo('overview')}else{$('adminApp').classList.add('hide');$('app').classList.remove('hide');go('home')}}
-async function go(p){if(isAdmin&&p==='admin'){adminGo('overview');return}currentPage=p;$('#nav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('content').innerHTML='<div class="card" style="padding:24px;text-align:center">Memuat '+(p==='home'?'ringkasan':p==='templates'?'template':p==='invitations'?'undangan':p==='payments'?'pembayaran':'profil')+'...</div>';try{if(p==='home')await home();else if(p==='templates')templatesPage();else if(p==='invitations')await invitationsPage();else if(p==='payments')await paymentsPage();else if(p==='profile')profilePage()}catch(e){console.error('Gagal membuka menu '+p,e);$('content').innerHTML='<div class="card" style="padding:24px"><h3>Menu belum dapat dibuka</h3><p class="muted">'+esc(e.message||'Terjadi gangguan saat memuat data.')+'</p><button class="btn primary" id="retryCurrentPage">Coba lagi</button></div>';const retry=$('retryCurrentPage');if(retry)retry.onclick=()=>go(p)}}
+async function go(p){if(isAdmin&&p==='admin'){adminGo('overview');return}currentPage=p;$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));try{if(p==='home')await home();if(p==='templates')templatesPage();if(p==='invitations')await invitationsPage();if(p==='payments')await paymentsPage();if(p==='profile')profilePage()}catch(e){$('content').innerHTML='<div class="card">Tidak dapat memuat data: '+esc(e.message)+'. Periksa Firebase Realtime Database Rules.</div>'}}
 $('adminNavMenu').onclick=e=>{const b=e.target.closest('[data-admin-page]');if(b)adminGo(b.dataset.adminPage)};
 $('switchCustomer').onclick=()=>{if(isAdmin){$('adminApp').classList.add('hide');$('app').classList.remove('hide');go('home')}};
 $('adminLogout').onclick=()=>auth.signOut();
