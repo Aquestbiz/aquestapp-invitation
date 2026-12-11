@@ -942,23 +942,25 @@ async function adminInvitations(){const snap=await db.ref('publicInvitations').o
 async function adminSettings(){const q=(await db.ref('settings/public').once('value')).val()||{};$('adminContent').innerHTML=adminHeading('Pengaturan QRIS','Atur gambar QRIS yang digunakan pelanggan saat checkout.')+'<div class="grid two"><div class="card"><h3>Pengaturan QRIS</h3><form id="qrisForm"><label>URL gambar QRIS (HTTPS)</label><input class="field" name="url" type="url" placeholder="https://..." value="'+esc(q.qrisImageUrl||'')+'"><button class="btn primary">Simpan QRIS</button></form></div><div class="card"><h3>Keamanan Admin</h3><p class="muted">Hak akses admin ditentukan melalui node <code>/admins/UID</code> di Firebase Realtime Database. Jangan berikan akses admin dari form publik.</p></div></div>';$('qrisForm').onsubmit=async e=>{e.preventDefault();await db.ref('settings/public').update({qrisImageUrl:e.target.url.value.trim()});toast('QRIS tersimpan.')}}async function review(id,state){const s=await db.ref('payments/'+id).once('value'),p=s.val();if(!p)return;await db.ref('payments/'+id).update({status:state,reviewedAt:Date.now(),reviewedBy:user.uid});await db.ref('invitations/'+p.uid+'/'+p.invitationId).update({status:state==='approved'?'published':'rejected',publishedAt:state==='approved'?Date.now():null});if(state==='approved'){const inv=(await db.ref('invitations/'+p.uid+'/'+p.invitationId).once('value')).val();await db.ref('publicInvitations/'+p.invitationId).set({...inv,ownerUid:p.uid,status:'published'})}toast(state==='approved'?'Pembayaran disetujui.':'Pembayaran ditolak.');adminGo('payments')}
 async function copyLink(id){const guest=prompt('Nama tamu (kosongkan untuk link umum):','');const url=location.origin+location.pathname+'?invite='+encodeURIComponent(id)+(guest&&guest.trim()?'&to='+encodeURIComponent(guest.trim()):'');try{await navigator.clipboard.writeText(url);toast('Link undangan disalin.')}catch{prompt('Salin link ini:',url)}}
 async function sendInvitationWhatsApp(id){
+ const waWindow=window.open('about:blank','_blank');
+ if(!waWindow){toast('Izinkan pop-up browser untuk membuka WhatsApp.');return}
  try{
   const snap=await db.ref('invitations/'+user.uid+'/'+id).once('value'),d=snap.val();
-  if(!d||d.status!=='published'){toast('Undangan hanya dapat dikirim setelah diterbitkan.');return}
+  if(!d||d.status!=='published'){waWindow.close();toast('Undangan hanya dapat dikirim setelah diterbitkan.');return}
   const paid=await db.ref('payments').orderByChild('uid').equalTo(user.uid).once('value');
   const approved=Object.values(paid.val()||{}).some(p=>p.invitationId===id&&p.status==='approved');
-  if(!approved){toast('Fitur kirim undangan tersedia setelah pembayaran disetujui admin.');return}
+  if(!approved){waWindow.close();toast('Fitur kirim undangan tersedia setelah pembayaran disetujui admin.');return}
   const guest=(prompt('Masukkan nama tamu undangan:','')||'').trim();
-  if(!guest){toast('Nama tamu wajib diisi.');return}
+  if(!guest){waWindow.close();toast('Nama tamu wajib diisi.');return}
   const rawPhone=(prompt('Masukkan nomor WhatsApp tamu (contoh 081234567890):','')||'').trim();
-  if(!rawPhone)return;
+  if(!rawPhone){waWindow.close();return}
   let phone=rawPhone.replace(/\D/g,'');
   if(phone.startsWith('0'))phone='62'+phone.slice(1);else if(phone.startsWith('8'))phone='62'+phone;
-  if(phone.length<9||phone.length>15){toast('Nomor WhatsApp tidak valid.');return}
+  if(phone.length<9||phone.length>15){waWindow.close();toast('Nomor WhatsApp tidak valid.');return}
   const url=location.origin+location.pathname+'?invite='+encodeURIComponent(id)+'&to='+encodeURIComponent(guest);
   const message='Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:\n\n*'+guest+'*\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.\n\nUntuk detail lebih lengkap, dapat dilihat melalui tautan undangan berikut:\n*'+url+'*\n\nAtas kehadiran dan doa restunya, kami ucapkan terima kasih.\n\nWassalamu’alaikum Warahmatullahi Wabarakatuh.\nHormat kami,\n*'+(d.groom||'')+' & '+(d.bride||'')+'*';
-  window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener');
- }catch(error){toast('Gagal menyiapkan pesan: '+error.message)}
+  waWindow.location.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+ }catch(error){waWindow.close();toast('Gagal menyiapkan pesan: '+error.message)}
 }
 function bindRsvp(root,id,isPublic=false){const form=root.querySelector('#rsvp');if(!form)return;form.onsubmit=async e=>{e.preventDefault();if(!isPublic){toast('Ini hanya pratinjau RSVP. Form aktif pada link undangan yang sudah diterbitkan.');return}const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Mengirim...';try{const f=new FormData(form),ref=db.ref('rsvps/'+id).push();await ref.set({invitationId:id,guestName:String(f.get('guestName')||'').trim(),attendance:String(f.get('attendance')||'hadir'),guests:Math.max(1,Math.min(10,Number(f.get('guests')||1))),message:String(f.get('message')||'').trim(),createdAt:Date.now()});form.innerHTML='<div class="rsvp-success" style="text-align:center;padding:18px 8px"><div style="font-size:30px">✓</div><h3>Terima kasih!</h3><p>Konfirmasi kehadiran Anda berhasil dikirim.</p></div>'}catch(error){toast('RSVP gagal dikirim: '+error.message);button.disabled=false;button.textContent='Kirim Konfirmasi'}}}
 async function loadPublic(id){$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id);bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true)}
