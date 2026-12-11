@@ -515,6 +515,80 @@ label{color:#42627d}
 .art.romantic-art{height:170px;background:linear-gradient(135deg,#d9d8c9,#42594a);color:#fff;font:italic 25px 'Playfair Display';padding:15px}
 @media(max-width:520px){.romantic-cover{min-height:580px}.romantic-cover h1{font-size:36px}.romantic-section{padding:48px 17px}.romantic-event-grid{grid-template-columns:1fr}.romantic-parents{grid-template-columns:1fr}.romantic-gift-grid{grid-template-columns:1fr 1fr}.romantic-event-card p{min-height:0}}
 
+
+/* Login-only: Modern Tech / navy + neon purple */
+#auth.auth{display:grid;place-items:center;min-height:100vh;padding:clamp(16px,4vw,54px);overflow:hidden;position:relative;background:radial-gradient(ellipse at 12% 18%,#17466b 0,transparent 38%),radial-gradient(ellipse at 82% 78%,#42216f 0,transparent 42%),linear-gradient(135deg,#071426 0%,#0a1830 52%,#100e2b 100%);color:#f4f7ff}
+#auth.auth:before,#auth.auth:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(2px)}
+#auth.auth:before{width:420px;height:420px;top:-220px;right:-130px;border:1px solid #70ddff35;box-shadow:0 0 90px #4dd7ff12}
+#auth.auth:after{width:360px;height:360px;bottom:-240px;left:-100px;border:1px solid #a78bfa35;box-shadow:0 0 90px #9567ff18}
+#auth .auth-layout{position:relative;z-index:1;width:min(1160px,100%);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);align-items:center;gap:clamp(24px,5vw,76px)}
+#auth .auth-visual{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;min-width:0;min-height:650px;padding:clamp(8px,2vw,28px);background:transparent;border:0;overflow:visible}
+#auth .auth-visual-glow{position:absolute;inset:12% 3% 8%;background:radial-gradient(ellipse,#285a9b55,transparent 65%);filter:blur(25px);pointer-events:none}
+#auth .auth-visual-copy{position:relative;z-index:1;max-width:560px}
+#auth .auth-kicker{display:inline-flex;align-items:center;gap:9px;color:#75ddff;font-size:10px;font-weight:800;letter-spacing:3px}
+#auth .auth-kicker:before{content:"";width:24px;height:1px;background:currentColor}
+#auth .auth-visual-copy h2{font:500 clamp(32px,4.1vw,54px)/1.12 'DM Serif Display',Georgia,serif;color:#f4f6ff;letter-spacing:-.8px;margin:22px 0 14px}
+#auth .auth-visual-copy h2 em{font-weight:400;color:#8de5ff}
+#auth .auth-visual-copy p{max-width:390px;color:#a9bbd5;font-size:14px;line-height:1.8;margin:0}
+#auth .auth-art{position:relative;width:min(100%,590px);margin:-8px auto -18px;filter:drop-shadow(0 18px 45px #49b9ff24)}
+#auth .auth-art svg{display:block;width:100%;height:auto;max-height:440px;overflow:visible}
+#auth .auth-visual-foot{position:relative;z-index:1;color:#7188a8;font-size:9px;font-weight:800;letter-spacing:2px}
+#auth .auth-visual-foot span{color:#80e7ff;font-size:14px;margin-right:7px}
+#auth .authbox{width:100%;max-width:480px;justify-self:end;padding:clamp(26px,3.5vw,42px);border:1px solid #8ddfff38;border-radius:26px;background:linear-gradient(145deg,#12233beF,#10182cf2);box-shadow:0 28px 90px #02081788, inset 0 1px #ffffff12;backdrop-filter:blur(22px);color:#f4f7ff}
+#auth .brand-lockup{justify-content:flex-start;margin:0 auto 30px}
+#auth .brand-lockup span{color:#8be5ff;border-color:#365577}
+#auth .auth-form-kicker{margin:0 0 8px}
+#auth .authbox h1{font:500 34px/1.15 'DM Serif Display',Georgia,serif;color:#f5f7ff;margin:10px 0 8px}
+#auth .authbox>.muted{color:#9eb1cc;font-size:13px}
+#auth .authbox .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:25px 0 14px}
+#auth .btn{min-height:46px;border:1px solid #38516f;background:#172a45;color:#dceaff;border-radius:12px;box-shadow:none;font-weight:700}
+#auth .btn.primary{background:linear-gradient(120deg,#27c8ee,#8065f5);border:0;color:#07152b;box-shadow:0 9px 24px #40bfff30}
+#auth .btn:hover{transform:translateY(-1px);border-color:#75dfff}
+#auth #googleBtn{margin-top:0!important;background:#15243a;border-color:#45617e;color:#f4f7ff}
+#auth #googleBtn:before{content:"G";display:inline-grid;place-items:center;width:20px;height:20px;margin-right:10px;border-radius:50%;background:#fff;color:#4285f4;font-weight:800}
+#auth .authbox form{margin-top:22px}
+#auth .authbox label{color:#b9c9df;font-size:11px;font-weight:700}
+#auth .field{min-height:48px;padding:13px 14px;background:#0b1729;border:1px solid #304762;border-radius:12px;color:#f5f8ff;margin:7px 0 17px}
+#auth .field::placeholder{color:#7186a3}
+#auth .field:focus{outline:2px solid #43c9f4;border-color:#43c9f4;box-shadow:0 0 0 4px #43c9f41a}
+#auth #authSubmit{width:100%;margin-top:5px}
+#auth #authError{min-height:18px;color:#ff9aa8;font-size:12px}
+#auth .auth-security-note{margin-top:18px;padding-top:16px;border-top:1px solid #ffffff14;color:#8096b3;font-size:11px}
+#auth .auth-security-note span{color:#7be1ff;margin-right:7px}
+@media(max-width:900px){
+ #auth .auth-layout{grid-template-columns:minmax(0,1fr) minmax(330px,.9fr);gap:18px}
+ #auth .auth-visual{min-height:570px;padding:8px}
+ #auth .auth-visual-copy h2{font-size:clamp(29px,4.2vw,42px)}
+ #auth .auth-art{margin:0 auto}
+ #auth .auth-art svg{max-height:360px}
+ #auth .authbox{padding:27px 23px}
+}
+@media(max-width:700px){
+ #auth.auth{padding:22px 14px;align-items:start}
+ #auth .auth-layout{width:min(480px,100%);grid-template-columns:1fr;gap:8px}
+ #auth .auth-visual{min-height:0;padding:4px 8px 0;align-items:center;text-align:center}
+ #auth .auth-visual-copy h2{font-size:30px;margin:12px 0 8px}
+ #auth .auth-visual-copy p{font-size:12px;margin:0 auto}
+ #auth .auth-visual-foot{display:none}
+ #auth .auth-art{width:min(330px,85%);margin:-4px auto -8px}
+ #auth .auth-art svg{max-height:230px}
+ #auth .authbox{justify-self:center;max-width:480px;padding:24px 21px;border-radius:22px}
+ #auth .brand-lockup{justify-content:center;margin-bottom:22px}
+ #auth .authbox h1{font-size:30px}
+}
+@media(max-width:380px){
+ #auth .auth-visual-copy h2{font-size:26px}
+ #auth .auth-art{width:76%}
+ #auth .authbox{padding:21px 17px}
+ #auth .authbox .actions{gap:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #auth .authbox{animation:authCardIn .65s cubic-bezier(.2,.8,.2,1) both}
+ #auth .auth-art{animation:authArtFloat 7s ease-in-out infinite}
+}
+@keyframes authCardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes authArtFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -527,7 +601,80 @@ label{color:#42627d}
 </head>
 <body>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<section id="auth" class="auth"><div class="authbox"><div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>AQUEST INVITATION</span></div><p class="gold" style="letter-spacing:3px;font-size:10px;margin-top:25px">DIGITAL WEDDING PLATFORM</p><h1 id="authTitle">Selamat datang</h1><p class="muted" id="authDesc">Masuk untuk mengelola undangan digital Anda.</p><div class="actions"><button class="btn primary" id="loginTab">Masuk</button><button class="btn" id="registerTab">Daftar</button></div><button class="btn" id="googleBtn" style="width:100%;margin-top:15px">G Lanjutkan dengan Google</button><form id="authForm"><div id="nameField" class="hide"><label>Nama lengkap</label><input class="field" id="name" placeholder="Nama Anda"></div><label>Email</label><input class="field" id="email" type="email" required autocomplete="email"><label>Password</label><input class="field" id="password" type="password" required minlength="6" autocomplete="current-password"><button class="btn primary" id="authSubmit" style="width:100%">Masuk ke akun</button></form><p id="authError" class="muted"></p></div></section>
+<section id="auth" class="auth">
+<div class="auth-layout">
+<aside class="auth-visual" aria-label="Ilustrasi pasangan pengantin AQUEST INVITATION">
+<div class="auth-visual-glow"></div>
+<div class="auth-visual-copy"><span class="auth-kicker">AQUEST TECH PRESENTS</span><h2>Every love story<br><em>deserves a beautiful beginning.</em></h2><p>Wujudkan momen istimewa menjadi undangan digital yang berkesan.</p></div>
+<div class="auth-art">
+<svg viewBox="0 0 620 520" role="img" aria-label="Ilustrasi artistik pasangan pengantin dengan ornamen bunga" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="authNight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#132c4e"/><stop offset=".55" stop-color="#182c58"/><stop offset="1" stop-color="#34245e"/></linearGradient>
+<linearGradient id="authDress" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dcecff"/><stop offset="1" stop-color="#a9c7ec"/></linearGradient>
+<linearGradient id="authSuit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263c60"/><stop offset="1" stop-color="#101c34"/></linearGradient>
+<linearGradient id="authGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#70dfff"/></linearGradient>
+<radialGradient id="authAura"><stop stop-color="#56d8ff" stop-opacity=".35"/><stop offset="1" stop-color="#56d8ff" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="315" cy="260" rx="250" ry="225" fill="url(#authAura)"/>
+<circle cx="310" cy="250" r="205" fill="none" stroke="#8be7ff" stroke-opacity=".24" stroke-width="1.5"/>
+<circle cx="310" cy="250" r="190" fill="none" stroke="#d9c6ff" stroke-opacity=".2" stroke-dasharray="3 10"/>
+<!-- floral ornaments -->
+<g fill="none" stroke="#8fe5ff" stroke-width="2" stroke-linecap="round" opacity=".9">
+<path d="M76 405Q40 320 86 240Q112 194 91 145M78 333Q37 309 30 274M88 279Q132 260 143 222M84 214Q48 199 42 170M86 240Q120 225 128 194"/>
+<path d="M540 400Q584 319 535 235Q512 190 533 142M539 330Q580 304 590 270M532 275Q488 254 478 216M538 212Q575 194 580 166M535 239Q500 221 492 191"/>
+</g>
+<g fill="#a9eaff" opacity=".9">
+<g transform="translate(86 145)"><circle r="8"/><circle cx="-12" cy="0" r="7"/><circle cx="12" cy="0" r="7"/><circle cy="-12" r="7"/><circle cy="12" r="7"/><circle r="3" fill="#fff1bd"/></g>
+<g transform="translate(143 222) scale(.8)"><circle r="8"/><circle cx="-12" r="7"/><circle cx="12" r="7"/><circle cy="-12" r="7"/><circle cy="12" r="7"/><circle r="3" fill="#fff1bd"/></g>
+<g transform="translate(42 170) scale(.7)"><circle r="8"/><circle cx="-12" r="7"/><circle cx="12" r="7"/><circle cy="-12" r="7"/><circle cy="12" r="7"/><circle r="3" fill="#fff1bd"/></g>
+<g transform="translate(533 142)"><circle r="8"/><circle cx="-12" r="7"/><circle cx="12" r="7"/><circle cy="-12" r="7"/><circle cy="12" r="7"/><circle r="3" fill="#fff1bd"/></g>
+<g transform="translate(478 216) scale(.8)"><circle r="8"/><circle cx="-12" r="7"/><circle cx="12" r="7"/><circle cy="-12" r="7"/><circle cy="12" r="7"/><circle r="3" fill="#fff1bd"/></g>
+<g transform="translate(580 166) scale(.7)"><circle r="8"/><circle cx="-12" r="7"/><circle cx="12" r="7"/><circle cy="-12" r="7"/><circle cy="12" r="7"/><circle r="3" fill="#fff1bd"/></g>
+</g>
+<!-- bride veil and hair -->
+<path d="M215 193Q194 105 270 76Q350 69 365 172L382 365Q303 417 202 350Z" fill="#d8e9ff" fill-opacity=".25" stroke="#c6e9ff" stroke-opacity=".65" stroke-width="2"/>
+<path d="M224 193Q219 127 272 116Q329 112 344 183L337 262Q312 295 251 269Z" fill="#302747"/>
+<ellipse cx="283" cy="188" rx="43" ry="53" fill="#e8b99e"/>
+<path d="M239 180Q238 120 286 122Q331 122 331 180Q310 153 281 153Q260 153 239 180Z" fill="#29233f"/>
+<path d="M253 205Q282 220 310 204" fill="none" stroke="#a85e69" stroke-width="2" stroke-linecap="round"/>
+<path d="M222 252Q180 286 162 451Q265 497 360 451Q345 300 324 251Q286 280 222 252Z" fill="url(#authDress)" stroke="#e8f5ff" stroke-width="2"/>
+<path d="M220 257Q279 308 328 256M191 390Q270 425 346 390M177 440Q265 467 354 440" fill="none" stroke="#8cb7e5" stroke-opacity=".7" stroke-width="2"/>
+<path d="M238 132Q272 91 318 128" fill="none" stroke="url(#authGold)" stroke-width="5" stroke-linecap="round"/>
+<!-- groom -->
+<path d="M340 179Q345 111 402 109Q463 112 465 186L452 285Q397 315 352 274Z" fill="#18243b"/>
+<ellipse cx="404" cy="191" rx="39" ry="49" fill="#c98f73"/>
+<path d="M367 178Q365 126 406 126Q449 124 447 179Q424 151 404 151Q385 151 367 178Z" fill="#171c2b"/>
+<path d="M375 212Q402 226 430 210" fill="none" stroke="#8d4e55" stroke-width="2" stroke-linecap="round"/>
+<path d="M355 246Q406 271 450 246Q491 292 507 449Q416 488 330 450Q336 303 355 246Z" fill="url(#authSuit)" stroke="#7fa9d7" stroke-width="2"/>
+<path d="M373 250L404 300L435 250L416 339L395 339Z" fill="#eaf4ff"/>
+<path d="M404 300L414 323L404 360L394 323Z" fill="#6edcff"/>
+<path d="M365 265Q334 320 330 381M446 264Q478 315 485 382" fill="none" stroke="#88b8e8" stroke-opacity=".55" stroke-width="3"/>
+<!-- joined hands and bouquet -->
+<path d="M324 332Q346 314 365 338Q378 352 359 365Q339 379 319 358Z" fill="#e8b99e"/>
+<path d="M347 350Q366 329 382 348Q393 365 374 378Q355 386 342 369Z" fill="#c98f73"/>
+<g transform="translate(354 357)">
+<path d="M0 0L-18 74M0 0L16 76M0 0L0 83" stroke="#6e9c7e" stroke-width="3"/>
+<g fill="#a9eaff"><circle cx="-9" cy="-8" r="10"/><circle cx="9" cy="-8" r="10"/><circle cy="-19" r="10"/><circle cy="2" r="10"/></g><circle cy="-8" r="4" fill="#fff0b8"/>
+<g fill="#d6c5ff"><circle cx="22" cy="3" r="8"/><circle cx="32" cy="-6" r="8"/><circle cx="25" cy="-17" r="8"/><circle cx="15" cy="-10" r="8"/></g>
+</g>
+<g fill="#fff0b8"><circle cx="165" cy="105" r="3"/><circle cx="465" cy="80" r="3"/><circle cx="494" cy="180" r="2"/><circle cx="124" cy="330" r="2"/><circle cx="460" cy="390" r="2"/></g>
+</svg>
+</div>
+<div class="auth-visual-foot"><span>✦</span> CRAFTED WITH LOVE · AQUEST TECH</div>
+</aside>
+<div class="authbox">
+<div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>AQUEST INVITATION</span></div>
+<p class="auth-kicker auth-form-kicker">YOUR STORY STARTS HERE</p>
+<h1 id="authTitle">Selamat datang</h1>
+<p class="muted" id="authDesc">Masuk untuk mengelola undangan digital Anda.</p>
+<div class="actions"><button class="btn primary" id="loginTab">Masuk</button><button class="btn" id="registerTab">Daftar</button></div>
+<button class="btn" id="googleBtn" style="width:100%;margin-top:15px">G Lanjutkan dengan Google</button>
+<form id="authForm"><div id="nameField" class="hide"><label>Nama lengkap</label><input class="field" id="name" placeholder="Nama Anda"></div><label>Email</label><input class="field" id="email" type="email" required autocomplete="email"><label>Password</label><input class="field" id="password" type="password" required minlength="6" autocomplete="current-password"><button class="btn primary" id="authSubmit" style="width:100%">Masuk ke akun</button></form>
+<p id="authError" class="muted"></p>
+<div class="auth-security-note"><span>◈</span> Akses aman untuk perjalanan cerita Anda.</div>
+</div>
+</div>
+</section>
 <section id="app" class="app hide"><header class="top"><div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>AQUEST INVITATION</span></div><div class="topright"><button class="btn" id="installAppBtn" type="button" aria-label="Instal AQUEST INVITATION"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg><span>Install App</span></button><span id="userLabel" class="muted"></span><button class="btn" id="logout">Keluar</button></div></header><div class="shell"><aside><nav class="nav" id="nav"><button data-page="home" class="active">⌂ Ringkasan</button><button data-page="templates">▧ Template</button><button data-page="invitations">♡ Undangan Saya</button><button data-page="payments">▤ Pembayaran</button><button data-page="profile">♙ Profil</button></nav></aside><main><div id="content" class="content"></div></main></div></section>
 <section id="adminApp" class="admin-app hide">
 <header class="admin-top"><div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>ADMIN CONSOLE</span></div><div class="admin-top-right"><span id="adminUserLabel" class="muted"></span><button class="btn" id="switchCustomer">Dashboard Pelanggan</button><button class="btn" id="adminLogout">Keluar</button></div></header>
