@@ -1446,7 +1446,32 @@ async function profile(u){const r=db.ref('users/'+u.uid);const s=await r.once('v
 $('loginTab').onclick=()=>setMode(false);$('registerTab').onclick=()=>setMode(true);
 function setMode(v){registerMode=v;$('nameField').classList.toggle('hide',!v);$('authTitle').textContent=v?'Buat akun baru':'Selamat datang';$('authDesc').textContent=v?'Daftar untuk mulai membuat undangan digital.':'Masuk untuk mengelola undangan digital Anda.';$('authSubmit').textContent=v?'Daftar sekarang':'Masuk ke akun'}
 $('authForm').onsubmit=async e=>{e.preventDefault();$('authError').textContent='';try{if(registerMode){const c=$('name').value.trim();const r=await auth.createUserWithEmailAndPassword($('email').value,$('password').value);await r.user.updateProfile({displayName:c});await profile(r.user)}else await auth.signInWithEmailAndPassword($('email').value,$('password').value)}catch(e){$('authError').textContent=e.message}};
-$('googleBtn').onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$('authError').textContent=e.message}};
+$('googleBtn').onclick=async()=>{
+ const button=$('googleBtn');
+ button.disabled=true;
+ $('authError').textContent='';
+ const provider=new firebase.auth.GoogleAuthProvider();
+ try{
+  await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+   await auth.signInWithRedirect(provider);
+   return;
+  }
+  await auth.signInWithPopup(provider);
+ }catch(e){
+  console.error('Google sign-in gagal:',e);
+  $('authError').textContent='Login Google gagal: '+(e.message||e.code||'Silakan coba kembali.');
+  button.disabled=false;
+ }
+};
+auth.getRedirectResult().catch(e=>{
+ console.error('Hasil login Google redirect gagal:',e);
+ const message='Login Google gagal: '+(e.message||e.code||'Silakan coba kembali.');
+ const error=$('authError');
+ if(error)error.textContent=message;
+ const button=$('googleBtn');
+ if(button)button.disabled=false;
+});
 $('logout').onclick=()=>auth.signOut();
 $('nav').onclick=e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)};
 const customerMenu=()=>{const open=$('app').classList.contains('customer-menu-open');$('app').classList.toggle('customer-menu-open',!open);$('customerMenuToggle').setAttribute('aria-expanded',String(!open));$('customerMenuToggle').setAttribute('aria-label',open?'Buka menu navigasi':'Tutup menu navigasi');};
@@ -1666,7 +1691,36 @@ async function adminSettings(){const q=(await db.ref('settings/public').once('va
 async function copyLink(id){const guest=prompt('Nama tamu (kosongkan untuk link umum):','');const url=location.origin+location.pathname+'?invite='+encodeURIComponent(id)+(guest&&guest.trim()?'&to='+encodeURIComponent(guest.trim()):'');try{await navigator.clipboard.writeText(url);toast('Link undangan disalin.')}catch{prompt('Salin link ini:',url)}}
 function bindRsvp(root,id,isPublic=false){const form=root.querySelector('#rsvp');if(!form)return;form.onsubmit=async e=>{e.preventDefault();if(!isPublic){toast('Ini hanya pratinjau RSVP. Form aktif pada link undangan yang sudah diterbitkan.');return}const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Mengirim...';try{const f=new FormData(form),ref=db.ref('rsvps/'+id).push();await ref.set({invitationId:id,guestName:String(f.get('guestName')||'').trim(),attendance:String(f.get('attendance')||'hadir'),guests:Math.max(1,Math.min(10,Number(f.get('guests')||1))),message:String(f.get('message')||'').trim(),createdAt:Date.now()});form.innerHTML='<div class="rsvp-success" style="text-align:center;padding:18px 8px"><div style="font-size:30px">✓</div><h3>Terima kasih!</h3><p>Konfirmasi kehadiran Anda berhasil dikirim.</p></div>'}catch(error){toast('RSVP gagal dikirim: '+error.message);button.disabled=false;button.textContent='Kirim Konfirmasi'}}}
 async function loadPublic(id){$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id);bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true)}
-auth.onAuthStateChanged(async u=>{user=u;if(!u){if(paymentExpiryTimer)clearTimeout(paymentExpiryTimer);$('app').classList.add('hide');if(!new URLSearchParams(location.search).has('invite'))$('auth').classList.remove('hide');return}try{await profile(u);const a=await db.ref('admins/'+u.uid).once('value');isAdmin=a.val()===true;const legacyAdminNav=$('adminNav');if(legacyAdminNav)legacyAdminNav.classList.toggle('hide',!isAdmin);await loadTemplateCatalog(isAdmin);cleanupExpiredPayments().catch(e=>console.warn('Pembersihan transaksi kedaluwarsa:',e));if(new URLSearchParams(location.search).has('invite'))return;showApp()}catch(e){$('authError').textContent='Login berhasil, tetapi profil gagal dimuat: '+e.message}});
+auth.onAuthStateChanged(async u=>{
+ user=u;
+ if(!u){
+  isAdmin=false;
+  if(paymentExpiryTimer)clearTimeout(paymentExpiryTimer);
+  $('app').classList.add('hide');
+  $('adminApp').classList.add('hide');
+  if(!new URLSearchParams(location.search).has('invite'))$('auth').classList.remove('hide');
+  return;
+ }
+ $('auth').classList.add('hide');
+ $('authError').textContent='';
+ let adminCheckError=null;
+ try{await profile(u)}catch(e){console.warn('Profil pelanggan belum dapat disinkronkan:',e)}
+ try{
+  const a=await db.ref('admins/'+u.uid).once('value');
+  isAdmin=a.val()===true;
+ }catch(e){
+  isAdmin=false;
+  adminCheckError=e;
+  console.error('Pemeriksaan hak admin gagal:',e);
+ }
+ const legacyAdminNav=$('adminNav');
+ if(legacyAdminNav)legacyAdminNav.classList.toggle('hide',!isAdmin);
+ await loadTemplateCatalog(isAdmin);
+ cleanupExpiredPayments().catch(e=>console.warn('Pembersihan transaksi kedaluwarsa:',e));
+ if(new URLSearchParams(location.search).has('invite'))return;
+ showApp();
+ if(adminCheckError)toast('Dashboard pelanggan dibuka. Hak admin belum dapat diverifikasi; periksa aturan /admins.');
+});
 const publicId=new URLSearchParams(location.search).get('invite');if(publicId)loadPublic(publicId).catch(e=>$('publicContent').textContent='Gagal memuat undangan: '+e.message);
 </script>
 <script>
