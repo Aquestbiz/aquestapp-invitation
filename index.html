@@ -917,6 +917,43 @@ label{color:#42627d}
  #app[data-mobile-theme="light"] .mobile-theme-toggle::before{content:"☾";font-size:16px;line-height:1}
 }
 
+
+/* Admin mobile drawer: keep desktop workspace unchanged */
+.admin-menu-toggle,.admin-menu-close,.admin-sidebar-head,.admin-menu-backdrop{display:none}
+@media(max-width:850px){
+ .admin-top{position:fixed;top:0;left:0;right:0;width:100%;height:68px;min-height:68px;flex-wrap:nowrap;padding:9px 13px;z-index:40}
+ .admin-menu-toggle{display:inline-flex;flex:0 0 42px;width:42px;height:42px;align-items:center;justify-content:center;padding:0;font-size:20px;border-radius:12px}
+ .admin-top .brand-lockup{flex:1;min-width:0}
+ .admin-top .brand-lockup img{width:clamp(118px,34vw,158px);max-height:38px}
+ .admin-top .brand-lockup span{display:none}
+ .admin-top-right{width:auto;flex:0 0 auto;gap:6px}
+ .admin-top-right #adminUserLabel{display:none}
+ .admin-top-right .btn{min-height:38px;padding:8px 10px;font-size:11px}
+ .admin-shell{display:block;min-height:100vh;padding-top:68px}
+ .admin-aside{position:fixed!important;left:0;top:0;bottom:0;width:min(84vw,320px);height:100vh;height:100dvh;z-index:52;padding:18px 14px 26px;background:#0b1a30!important;border:0;border-right:1px solid #38516f;box-shadow:18px 0 50px #02081788;overflow-y:auto;transform:translateX(-105%);visibility:hidden;transition:transform .26s ease,visibility .26s ease}
+ .admin-sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 18px;margin-bottom:14px;color:#8de5ff;font-size:10px;font-weight:800;letter-spacing:2px;border-bottom:1px solid #38516f}
+ .admin-menu-close{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;padding:0;font-size:23px;line-height:1}
+ .admin-nav{display:grid;gap:7px;overflow:visible}
+ .admin-nav button{width:100%;min-width:0;min-height:48px;justify-content:flex-start;text-align:left;white-space:normal}
+ .admin-side-title{display:none}
+ .admin-side-note{display:grid;margin-top:24px}
+ .admin-app.admin-menu-open .admin-aside{transform:translateX(0);visibility:visible}
+ .admin-menu-backdrop{display:block;position:fixed;inset:0;z-index:48;background:#020817aa;backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+ .admin-app.admin-menu-open .admin-menu-backdrop{opacity:1;visibility:visible}
+ .admin-content{padding:24px 18px}
+}
+@media(max-width:560px){
+ .admin-top{height:62px;min-height:62px;padding:8px 10px;gap:8px}
+ .admin-menu-toggle{width:39px;height:39px;min-width:39px;flex-basis:39px}
+ .admin-top .brand-lockup img{width:clamp(105px,33vw,136px);max-height:34px}
+ .admin-top-right{gap:5px}
+ .admin-top-right .btn{padding:8px 9px;font-size:10px}
+ .admin-shell{padding-top:62px}
+ .admin-content{padding:19px 13px}
+ .admin-content .grid,.admin-content .grid.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.admin-aside,.admin-menu-backdrop{transition:none}}
+
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -1006,8 +1043,8 @@ label{color:#42627d}
 </section>
 <section id="app" class="app hide"><header class="top"><button class="btn customer-menu-toggle" id="customerMenuToggle" type="button" aria-label="Buka menu navigasi" aria-controls="customerSidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>AQUEST INVITATION</span></div><div class="topright"><button class="btn" id="installAppBtn" type="button" aria-label="Instal AQUEST INVITATION"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg><span>Install App</span></button><button class="btn mobile-theme-toggle" id="mobileThemeToggle" type="button" aria-label="Aktifkan tema terang"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Tema terang</span></button><span id="userLabel" class="muted"></span></div></header><div class="customer-menu-backdrop" id="customerMenuBackdrop" aria-hidden="true"></div><div class="shell"><aside id="customerSidebar" aria-label="Navigasi pelanggan"><div class="customer-sidebar-brand"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>AQUEST INVITATION</span></div><div class="customer-sidebar-head"><span>MENU UTAMA</span><button class="btn customer-menu-close" id="customerMenuClose" type="button" aria-label="Tutup menu">×</button></div><nav class="nav" id="nav"><button data-page="home" class="active">⌂ Ringkasan</button><button data-page="templates">▧ Template</button><button data-page="invitations">♡ Undangan Saya</button><button data-page="payments">▤ Pembayaran</button><button data-page="profile">♙ Profil</button></nav><button class="btn" id="logout" type="button">↪ Keluar</button><a id="customerCsSupport" class="customer-cs-support" href="https://wa.me/6281779993104?text=Halo%20CS%20AQUEST%20INVITATION%2C%20saya%20ingin%20bertanya%20mengenai%20layanan." target="_blank" rel="noopener noreferrer" aria-label="Hubungi CS Support melalui WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.32-1.66a11.9 11.9 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.89-11.88a11.8 11.8 0 0 0-3.48-8.42ZM12.1 21.76h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.85 9.85 0 0 1-1.52-5.24c0-5.46 4.45-9.9 9.92-9.9a9.84 9.84 0 0 1 7.01 2.9 9.84 9.84 0 0 1 2.9 7.02c0 5.46-4.45 9.9-9.91 9.9Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg><span>CS Support</span></a></aside><main><div id="content" class="content"></div></main></div><footer class="app-footer"><div class="footer-inner" style="display:block;text-align:center"><h2 class="footer-brand" style="margin:0">AQUEST INVITATION</h2></div><div class="footer-bottom" style="justify-content:center;text-align:center"><span>© 2026 AQUEST INVITATION · AQUEST TECH</span></div></footer></section>
 <section id="adminApp" class="admin-app hide">
-<header class="admin-top"><div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>ADMIN CONSOLE</span></div><div class="admin-top-right"><span id="adminUserLabel" class="muted"></span><button class="btn" id="switchCustomer">Dashboard Pelanggan</button><button class="btn" id="adminLogout">Keluar</button></div></header>
-<div class="admin-shell"><aside class="admin-aside"><div class="admin-side-title">ADMINISTRATION</div><nav class="admin-nav" id="adminNavMenu">
+<header class="admin-top"><button type="button" class="btn admin-menu-toggle" id="adminMenuToggle" aria-label="Buka menu admin" aria-expanded="false"><span>☰</span></button><div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>ADMIN CONSOLE</span></div><div class="admin-top-right"><span id="adminUserLabel" class="muted"></span><button class="btn" id="switchCustomer">Dashboard Pelanggan</button><button class="btn" id="adminLogout">Keluar</button></div></header>
+<div class="admin-menu-backdrop" id="adminMenuBackdrop"></div><div class="admin-shell"><aside class="admin-aside" id="adminSidebar"><div class="admin-sidebar-head"><strong>MENU ADMIN</strong><button type="button" class="btn" id="adminMenuClose" aria-label="Tutup menu">×</button></div><div class="admin-side-title">ADMINISTRATION</div><nav class="admin-nav" id="adminNavMenu">
 <button data-admin-page="overview" class="active"><b>⌂</b> Dashboard</button>
 <button data-admin-page="payments"><b>▤</b> Pembayaran</button>
 <button data-admin-page="users"><b>♙</b> Pelanggan</button>
@@ -1147,6 +1184,12 @@ $('logout').onclick=()=>auth.signOut();
 $('nav').onclick=e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)};
 const customerMenu=()=>{const open=$('app').classList.contains('customer-menu-open');$('app').classList.toggle('customer-menu-open',!open);$('customerMenuToggle').setAttribute('aria-expanded',String(!open));$('customerMenuToggle').setAttribute('aria-label',open?'Buka menu navigasi':'Tutup menu navigasi');};
 const closeCustomerMenu=()=>{$('app').classList.remove('customer-menu-open');$('customerMenuToggle').setAttribute('aria-expanded','false');$('customerMenuToggle').setAttribute('aria-label','Buka menu navigasi');};
+const openAdminMenu=()=>{$('adminApp').classList.add('admin-menu-open');$('adminMenuToggle').setAttribute('aria-expanded','true');$('adminMenuToggle').setAttribute('aria-label','Tutup menu admin')};
+const closeAdminMenu=()=>{$('adminApp').classList.remove('admin-menu-open');$('adminMenuToggle').setAttribute('aria-expanded','false');$('adminMenuToggle').setAttribute('aria-label','Buka menu admin')};
+$('adminMenuToggle').onclick=()=>{$('adminApp').classList.contains('admin-menu-open')?closeAdminMenu():openAdminMenu()};
+$('adminMenuClose').onclick=closeAdminMenu;$('adminMenuBackdrop').onclick=closeAdminMenu;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAdminMenu()});
+
 $('customerMenuToggle').onclick=customerMenu;
 $('customerMenuClose').onclick=closeCustomerMenu;
 $('customerMenuBackdrop').onclick=closeCustomerMenu;
@@ -1156,7 +1199,7 @@ $('nav').addEventListener('click',e=>{if(e.target.closest('[data-page]'))closeCu
 $$('[data-close]').forEach(b=>b.onclick=()=>$ (b.dataset.close).close());
 function showApp(){ $('auth').classList.add('hide');$('public').classList.add('hide');$('userLabel').textContent=user.displayName||user.email;$('adminUserLabel').textContent=user.displayName||user.email;if(isAdmin){$('app').classList.add('hide');$('adminApp').classList.remove('hide');adminGo('overview')}else{$('adminApp').classList.add('hide');$('app').classList.remove('hide');go('home')}}
 async function go(p){if(isAdmin&&p==='admin'){adminGo('overview');return}currentPage=p;$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));try{if(p==='home')await home();if(p==='templates')templatesPage();if(p==='invitations')await invitationsPage();if(p==='payments')await paymentsPage();if(p==='profile')profilePage()}catch(e){console.error('AQUEST navigation error:',e);$('content').innerHTML='<div class="card"><strong>Halaman belum dapat dimuat.</strong><p>Silakan muat ulang halaman. Jika masalah berlanjut, hubungi administrator.</p></div>'}}
-$('adminNavMenu').onclick=e=>{const b=e.target.closest('[data-admin-page]');if(b)adminGo(b.dataset.adminPage)};
+$('adminNavMenu').onclick=e=>{const b=e.target.closest('[data-admin-page]');if(b){adminGo(b.dataset.adminPage);closeAdminMenu()}};
 $('switchCustomer').onclick=()=>{if(isAdmin){$('adminApp').classList.add('hide');$('app').classList.remove('hide');go('home')}};
 $('adminLogout').onclick=()=>auth.signOut();
 async function adminGo(page){if(!isAdmin){toast('Akses admin tidak tersedia.');return}$$('[data-admin-page]').forEach(b=>b.classList.toggle('active',b.dataset.adminPage===page));try{if(page==='overview')await adminOverview();if(page==='payments')await adminPayments();if(page==='users')await adminUsers();if(page==='invitations')await adminInvitations();if(page==='rsvps')await adminRsvps();if(page==='templates')await adminTemplates();if(page==='settings')await adminSettings()}catch(e){$('adminContent').innerHTML='<div class="card">Gagal memuat panel: '+esc(e.message)+'. Periksa aturan Firebase.</div>'}}
@@ -1230,29 +1273,52 @@ function adminHeading(title,desc){return '<div class="heading"><p class="gold" s
 async function adminOverview(){const [us,ps,ivs]=await Promise.all([db.ref('users').once('value'),db.ref('payments').once('value'),db.ref('publicInvitations').once('value')]);const users=us.val()||{},payments=Object.values(ps.val()||{}),invs=Object.values(ivs.val()||{}),paid=payments.filter(p=>p.status==='approved').reduce((n,p)=>n+Number(p.amount||0),0);$('adminContent').innerHTML=adminHeading('Dashboard Admin','Ringkasan aktivitas dan operasional AQUEST INVITATION.')+'<section class="admin-welcome"><h2>Selamat datang di ruang administrator.</h2><p class="muted">Kelola pelanggan, undangan, pembayaran, dan konfigurasi layanan dari satu tempat.</p></section><div class="grid"><div class="card">Total pelanggan<div class="stat">'+Object.keys(users).length+'</div></div><div class="card">Total undangan terbit<div class="stat">'+invs.length+'</div></div><div class="card">Total transaksi<div class="stat">'+payments.length+'</div></div></div><div class="grid two" style="margin-top:16px"><div class="card">Pembayaran disetujui<div class="stat">'+payments.filter(p=>p.status==='approved').length+'</div></div><div class="card">Pendapatan terkonfirmasi<div class="stat">'+money(paid)+'</div></div></div><div class="admin-shortcuts"><button data-shortcut="payments">▤<br>Pembayaran masuk<br><small class="muted">Periksa transaksi pelanggan</small></button><button data-shortcut="users">♙<br>Data pelanggan<br><small class="muted">Lihat akun terdaftar</small></button><button data-shortcut="settings">⚙<br>Pengaturan QRIS<br><small class="muted">Atur metode pembayaran</small></button></div>' ;$$('[data-shortcut]').forEach(b=>b.onclick=()=>adminGo(b.dataset.shortcut))}
 async function adminPayments(){const ps=await db.ref('payments').once('value'),pays=Object.entries(ps.val()||{});$('adminContent').innerHTML=adminHeading('Pembayaran','Verifikasi dan kelola pembayaran pelanggan.')+(pays.length?'<div class="card tablewrap"><table class="table"><thead><tr><th>PEMBAYAR</th><th>JUMLAH</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>'+pays.map(([id,p])=>'<tr><td>'+esc(p.payer||p.email||p.uid||'-')+'</td><td>'+money(p.amount)+'</td><td>'+status(p.status)+'</td><td>'+(p.status==='pending'?'<button class="btn primary" data-approve="'+id+'">Setujui</button> <button class="btn" data-reject="'+id+'">Tolak</button> ':'')+'<button class="btn" data-delete-payment="'+id+'">Hapus</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Belum ada pembayaran.</div>');document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>review(b.dataset.approve,'approved'));document.querySelectorAll('[data-reject]').forEach(b=>b.onclick=()=>review(b.dataset.reject,'rejected'));document.querySelectorAll('[data-delete-payment]').forEach(b=>b.onclick=async()=>{if(!isAdmin)return;if(!confirm('Hapus catatan pembayaran ini? Tindakan ini tidak dapat dibatalkan.'))return;try{await db.ref('payments/'+b.dataset.deletePayment).remove();toast('Catatan pembayaran berhasil dihapus.');await adminPayments()}catch(e){toast('Gagal menghapus pembayaran: '+e.message)}})}
 async function adminUsers(){const snap=await db.ref('users').once('value'),users=Object.entries(snap.val()||{});$('adminContent').innerHTML=adminHeading('Pelanggan','Hapus profil pelanggan saja. Undangan, RSVP, riwayat pembayaran, dan akun login Firebase tidak dihapus.')+(users.length?'<div class="card tablewrap"><table class="table"><thead><tr><th>NAMA</th><th>EMAIL</th><th>UID</th><th>AKSI</th></tr></thead><tbody>'+users.map(([id,u])=>'<tr><td>'+esc(u.name||'-')+'</td><td>'+esc(u.email||'-')+'</td><td>'+esc(id)+'</td><td><button class="btn" data-delete-user="'+id+'">Hapus profil</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Belum ada data pelanggan.</div>');document.querySelectorAll('[data-delete-user]').forEach(b=>b.onclick=async()=>{if(!isAdmin)return;const id=b.dataset.deleteUser;if(id===user.uid){toast('Admin tidak dapat menghapus profil yang sedang digunakan.');return}if(!confirm('Hapus data profil pelanggan ini saja? Undangan, RSVP, pembayaran, dan akun login Firebase tetap tersimpan.'))return;try{await db.ref('users/'+id).remove();toast('Profil pelanggan berhasil dihapus.');await adminUsers()}catch(e){toast('Gagal menghapus profil: '+e.message)}})}
-async function adminInvitations(){const snap=await db.ref('publicInvitations').once('value'),items=Object.entries(snap.val()||{});$('adminContent').innerHTML=adminHeading('Semua Undangan','Daftar undangan yang telah diterbitkan.')+(items.length?'<div class="card tablewrap"><table class="table"><thead><tr><th>PASANGAN</th><th>TANGGAL</th><th>PEMILIK UID</th><th>STATUS</th></tr></thead><tbody>'+items.map(([id,d])=>'<tr><td>'+esc(d.groom||'-')+' & '+esc(d.bride||'-')+'</td><td>'+esc(d.eventDate||'-')+'</td><td>'+esc(d.ownerUid||'-')+'</td><td>'+status(d.status||'published')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Belum ada undangan terbit.</div>')}
+async function adminInvitations(){
+ const snap=await db.ref('publicInvitations').once('value'),items=Object.entries(snap.val()||{});
+ $('adminContent').innerHTML=adminHeading('Semua Undangan','Daftar undangan yang telah diterbitkan. Menghapus undangan juga menghapus RSVP terkait, tetapi riwayat pembayaran tetap disimpan.')+
+ (items.length?'<div class="card tablewrap"><table class="table"><thead><tr><th>PASANGAN</th><th>TANGGAL</th><th>PEMILIK UID</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>'+items.map(([id,d])=>'<tr><td>'+esc(d.groom||'-')+' & '+esc(d.bride||'-')+'</td><td>'+esc(d.eventDate||'-')+'</td><td>'+esc(d.ownerUid||'-')+'</td><td>'+status(d.status||'published')+'</td><td><button class="btn" data-delete-invitation="'+esc(id)+'">Hapus</button></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Belum ada undangan terbit.</div>');
+ document.querySelectorAll('[data-delete-invitation]').forEach(b=>b.onclick=async()=>{
+  if(!isAdmin)return;
+  const id=b.dataset.deleteInvitation,inv=items.find(x=>x[0]===id)?.[1]||{},ownerUid=inv.ownerUid;
+  if(!confirm('Hapus undangan ini beserta seluruh data RSVP-nya? Riwayat pembayaran dan akun pelanggan tidak akan dihapus. Tindakan ini tidak dapat dibatalkan.'))return;
+  b.disabled=true;
+  try{
+   const updates=[db.ref('publicInvitations/'+id).remove(),db.ref('rsvps/'+id).remove()];
+   if(ownerUid)updates.push(db.ref('invitations/'+ownerUid+'/'+id).remove());
+   await Promise.all(updates);
+   toast('Undangan dan RSVP terkait berhasil dihapus. Riwayat pembayaran tetap tersimpan.');
+   await adminInvitations();
+  }catch(e){b.disabled=false;toast('Gagal menghapus undangan: '+e.message)}
+ });
+}
 async function adminRsvps(){
  const [rsvpSnap,inviteSnap]=await Promise.all([db.ref('rsvps').once('value'),db.ref('publicInvitations').once('value')]);
  const allRsvps=rsvpSnap.val()||{},invitations=inviteSnap.val()||{},rows=[];
- Object.entries(allRsvps).forEach(([inviteId,entries])=>{
-  Object.entries(entries||{}).forEach(([rsvpId,r])=>{
-   if(!r||typeof r!=='object')return;
-   const inv=invitations[inviteId]||{};
-   rows.push({inviteId,rsvpId,guestName:r.guestName||'-',attendance:r.attendance||'ragu',guests:Number(r.guests||1),message:r.message||'',createdAt:Number(r.createdAt||0),couple:[inv.groom||'',inv.bride||''].filter(Boolean).join(' & ')||'Undangan tidak ditemukan',eventDate:inv.eventDate||''});
-  });
- });
+ Object.entries(allRsvps).forEach(([inviteId,entries])=>Object.entries(entries||{}).forEach(([rsvpId,r])=>{
+  if(!r||typeof r!=='object')return;
+  const inv=invitations[inviteId]||{};
+  rows.push({inviteId,rsvpId,guestName:r.guestName||'-',attendance:r.attendance||'ragu',guests:Number(r.guests||1),message:r.message||'',createdAt:Number(r.createdAt||0),couple:[inv.groom||'',inv.bride||''].filter(Boolean).join(' & ')||'Undangan tidak ditemukan'});
+ }));
  rows.sort((a,b)=>b.createdAt-a.createdAt);
  const total=rows.length,yes=rows.filter(x=>x.attendance==='hadir').length,no=rows.filter(x=>x.attendance==='tidak_hadir').length,maybe=rows.filter(x=>x.attendance==='ragu').length,guestTotal=rows.filter(x=>x.attendance==='hadir').reduce((n,x)=>n+x.guests,0);
  const attendanceLabel=v=>v==='hadir'?'Hadir':v==='tidak_hadir'?'Tidak hadir':'Ragu-ragu';
- const tableRows=rows.map(x=>'<tr data-rsvp-row data-attendance="'+esc(x.attendance)+'" data-search="'+esc([x.guestName,x.couple,x.message,x.inviteId].join(' ').toLowerCase())+'"><td>'+esc(x.guestName)+'</td><td>'+esc(x.couple)+'</td><td>'+esc(attendanceLabel(x.attendance))+'</td><td>'+x.guests+'</td><td>'+esc(x.message||'-')+'</td><td>'+esc(x.createdAt?new Date(x.createdAt).toLocaleString('id-ID'):'-')+'</td></tr>').join('');
- $('adminContent').innerHTML=adminHeading('Data RSVP','Pantau konfirmasi kehadiran tamu dari seluruh undangan yang telah diterbitkan.')+
+ const inviteIds=[...new Set(rows.map(x=>x.inviteId))];
+ const inviteOptions=inviteIds.map(id=>'<option value="'+esc(id)+'">'+esc(([invitations[id]?.groom,invitations[id]?.bride].filter(Boolean).join(' & ')||'Undangan')+' · '+id)+'</option>').join('');
+ const tableRows=rows.map(x=>'<tr data-rsvp-row data-attendance="'+esc(x.attendance)+'" data-search="'+esc([x.guestName,x.couple,x.message,x.inviteId].join(' ').toLowerCase())+'"><td><input type="checkbox" data-rsvp-check="'+esc(x.inviteId)+'/'+esc(x.rsvpId)+'" aria-label="Pilih RSVP '+esc(x.guestName)+'"></td><td>'+esc(x.guestName)+'</td><td>'+esc(x.couple)+'</td><td>'+esc(attendanceLabel(x.attendance))+'</td><td>'+x.guests+'</td><td>'+esc(x.message||'-')+'</td><td>'+esc(x.createdAt?new Date(x.createdAt).toLocaleString('id-ID'):'-')+'</td><td><button class="btn" data-rsvp-delete="'+esc(x.inviteId)+'/'+esc(x.rsvpId)+'">Hapus</button></td></tr>').join('');
+ $('adminContent').innerHTML=adminHeading('Data RSVP','Kelola konfirmasi kehadiran tamu. Penghapusan hanya menyentuh data RSVP, bukan isi undangan atau pembayaran.')+
  '<div class="grid"><div class="card">Total konfirmasi<div class="stat">'+total+'</div></div><div class="card">Menyatakan hadir<div class="stat">'+yes+'</div></div><div class="card">Jumlah tamu hadir<div class="stat">'+guestTotal+'</div></div></div>'+
  '<div class="grid two" style="margin-top:14px"><div class="card">Tidak hadir<div class="stat">'+no+'</div></div><div class="card">Masih ragu-ragu<div class="stat">'+maybe+'</div></div></div>'+
- '<div class="card" style="margin-top:16px"><div class="row"><div><h3 style="margin:0 0 5px">Daftar konfirmasi tamu</h3><p class="muted" style="margin:0">Data RSVP ditampilkan tanpa mengubah jawaban tamu.</p></div><button class="btn" id="refreshRsvps">Muat ulang</button></div><div class="row" style="margin:16px 0"><input class="field" id="rsvpSearch" placeholder="Cari nama tamu, pasangan, atau pesan..." style="max-width:420px;margin:0"><select class="field" id="rsvpFilter" style="max-width:190px;margin:0"><option value="all">Semua jawaban</option><option value="hadir">Hadir</option><option value="tidak_hadir">Tidak hadir</option><option value="ragu">Ragu-ragu</option></select></div>'+
- (rows.length?'<div class="tablewrap"><table class="table"><thead><tr><th>NAMA TAMU</th><th>PASANGAN</th><th>KEHADIRAN</th><th>JUMLAH</th><th>PESAN</th><th>WAKTU RSVP</th></tr></thead><tbody>'+tableRows+'</tbody></table></div>':'<div class="empty">Belum ada konfirmasi RSVP yang masuk.</div>')+'</div>';
- const applyFilter=()=>{const q=$('rsvpSearch').value.trim().toLowerCase(),f=$('rsvpFilter').value;document.querySelectorAll('[data-rsvp-row]').forEach(row=>{const visible=(!q||row.dataset.search.includes(q))&&(f==='all'||row.dataset.attendance===f);row.classList.toggle('hide',!visible)})};
+ '<div class="card" style="margin-top:16px"><div class="row"><div><h3 style="margin:0 0 5px">Daftar konfirmasi tamu</h3><p class="muted" style="margin:0">Pilih beberapa RSVP untuk dihapus sekaligus, atau bersihkan RSVP berdasarkan undangan.</p></div><button class="btn" id="refreshRsvps">Muat ulang</button></div>'+
+ '<div class="row" style="margin:16px 0"><input class="field" id="rsvpSearch" placeholder="Cari nama tamu, pasangan, atau pesan..." style="max-width:420px;margin:0"><select class="field" id="rsvpFilter" style="max-width:190px;margin:0"><option value="all">Semua jawaban</option><option value="hadir">Hadir</option><option value="tidak_hadir">Tidak hadir</option><option value="ragu">Ragu-ragu</option></select></div>'+
+ '<div class="row" style="margin:12px 0"><button class="btn" id="deleteSelectedRsvps">Hapus RSVP terpilih</button><div class="row" style="flex:1;justify-content:flex-end"><select class="field" id="clearRsvpInvite" style="max-width:340px;margin:0"><option value="">Pilih undangan untuk dibersihkan</option>'+inviteOptions+'</select><button class="btn" id="clearInviteRsvps">Bersihkan RSVP undangan</button></div></div>'+
+ (rows.length?'<div class="tablewrap"><table class="table"><thead><tr><th>PILIH</th><th>NAMA TAMU</th><th>PASANGAN</th><th>KEHADIRAN</th><th>JUMLAH</th><th>PESAN</th><th>WAKTU RSVP</th><th>AKSI</th></tr></thead><tbody>'+tableRows+'</tbody></table></div>':'<div class="empty">Belum ada konfirmasi RSVP yang masuk.</div>')+'</div>';
+ const applyFilter=()=>{const q=$('rsvpSearch').value.trim().toLowerCase(),f=$('rsvpFilter').value;document.querySelectorAll('[data-rsvp-row]').forEach(row=>row.classList.toggle('hide',!((!q||row.dataset.search.includes(q))&&(f==='all'||row.dataset.attendance===f)))};
  $('rsvpSearch').oninput=applyFilter;$('rsvpFilter').onchange=applyFilter;$('refreshRsvps').onclick=()=>adminRsvps();
-}async function adminTemplates(){
+ document.querySelectorAll('[data-rsvp-delete]').forEach(b=>b.onclick=async()=>{if(!isAdmin)return;const [inviteId,rsvpId]=b.dataset.rsvpDelete.split('/');if(!confirm('Hapus RSVP dari tamu ini?'))return;try{await db.ref('rsvps/'+inviteId+'/'+rsvpId).remove();toast('Data RSVP berhasil dihapus.');await adminRsvps()}catch(e){toast('Gagal menghapus RSVP: '+e.message)}});
+ $('deleteSelectedRsvps').onclick=async()=>{if(!isAdmin)return;const selected=[...document.querySelectorAll('[data-rsvp-check]:checked')].map(el=>el.dataset.rsvpCheck.split('/'));if(!selected.length){toast('Pilih minimal satu RSVP terlebih dahulu.');return}if(!confirm('Hapus '+selected.length+' data RSVP yang dipilih?'))return;try{await Promise.all(selected.map(([inviteId,rsvpId])=>db.ref('rsvps/'+inviteId+'/'+rsvpId).remove()));toast(selected.length+' data RSVP berhasil dihapus.');await adminRsvps()}catch(e){toast('Gagal menghapus sebagian RSVP: '+e.message)}};
+ $('clearInviteRsvps').onclick=async()=>{if(!isAdmin)return;const inviteId=$('clearRsvpInvite').value;if(!inviteId){toast('Pilih undangan terlebih dahulu.');return}const inv=invitations[inviteId]||{},label=[inv.groom,inv.bride].filter(Boolean).join(' & ')||inviteId;if(!confirm('Hapus SEMUA RSVP untuk '+label+'? Undangan dan pembayaran tidak akan dihapus.'))return;try{await db.ref('rsvps/'+inviteId).remove();toast('Seluruh RSVP untuk undangan tersebut berhasil dibersihkan.');await adminRsvps()}catch(e){toast('Gagal membersihkan RSVP: '+e.message)}};
+}
+async function adminTemplates(){
  const snap=await db.ref('templateCatalog').once('value');
  const data=snap.val()||{};
  const items=Object.entries(data).map(([id,t])=>({...t,id,active:t.active!==false})).sort((a,b)=>String(a.name).localeCompare(String(b.name),'id'));
