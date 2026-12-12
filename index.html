@@ -954,6 +954,77 @@ label{color:#42627d}
 }
 @media(prefers-reduced-motion:reduce){.admin-aside,.admin-menu-backdrop{transition:none}}
 
+
+/* ===== AQUEST RSVP Admin — clean responsive layout ===== */
+.rsvp-admin{display:grid;gap:18px;min-width:0}
+.rsvp-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rsvp-stat-card{display:flex;align-items:center;gap:13px;min-width:0;padding:19px;background:linear-gradient(145deg,#fff,#fbfaff);border:1px solid #e9e4f4;border-radius:18px;box-shadow:0 8px 24px #35205c08}
+.rsvp-stat-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:#f0ebff;color:#7656d6;font-size:22px;font-weight:800}
+.rsvp-stat-icon.is-green{background:#e7f7ef;color:#27875a}.rsvp-stat-icon.is-red{background:#fff0f1;color:#c45a6b}.rsvp-stat-icon.is-gold{background:#fff6e5;color:#b7832c}
+.rsvp-stat-card>div{display:grid;gap:3px;min-width:0}.rsvp-stat-card small{font-size:11px;color:#77718b;font-weight:700}.rsvp-stat-card strong{font:700 27px 'DM Serif Display',serif;color:#3d315e;line-height:1.1}.rsvp-stat-card span:last-child{font-size:10px;color:#9891a8}
+.rsvp-panel{padding:0!important;overflow:hidden}
+.rsvp-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:23px 24px 18px;border-bottom:1px solid #eee9f6}
+.rsvp-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.6px;color:#8064dc}
+.rsvp-panel-head h2{font:600 23px 'DM Serif Display',serif;color:#3c315d;margin:5px 0}
+.rsvp-panel-head p{font-size:12px;margin:0;line-height:1.6}
+.rsvp-filterbar{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;padding:17px 24px}
+.rsvp-search{position:relative;display:block;margin:0}.rsvp-search>span{position:absolute;left:14px;top:10px;color:#8a7db1;font-size:22px;z-index:1}
+.rsvp-search .field{padding-left:42px;margin:0;min-height:44px}
+.rsvp-filterbar>.field{margin:0;min-height:44px}
+.rsvp-actionbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;background:#faf9fe;border-block:1px solid #eee9f6}
+.rsvp-select-all{display:flex;align-items:center;gap:9px;margin:0;color:#655b7b;font-size:12px;font-weight:700}
+.rsvp-select-all input,.rsvp-table input[type=checkbox]{width:17px;height:17px;accent-color:#7656d6;cursor:pointer}
+.rsvp-action-buttons{display:flex;align-items:center;gap:12px}.rsvp-action-buttons>span{font-size:11px;color:#817991;font-weight:700}
+.rsvp-danger{color:#b34b5c!important;border-color:#f0d5da!important;background:#fff7f8!important;box-shadow:none!important}
+.rsvp-danger:hover:not(:disabled){background:#ffedef!important}
+.rsvp-danger:disabled{opacity:.45;cursor:not-allowed}
+.rsvp-table-wrap{width:100%;overflow-x:auto;padding:0 14px 14px}
+.rsvp-table{width:100%;min-width:850px;border-collapse:collapse;font-size:12px}
+.rsvp-table th{padding:14px 10px;color:#80749c;font-size:9px;letter-spacing:1px;background:#fff;white-space:nowrap}
+.rsvp-table td{padding:14px 10px;vertical-align:middle;white-space:normal;color:#514967;line-height:1.55}
+.rsvp-table tbody tr:hover{background:#fbfaff}
+.rsvp-table td strong{color:#392f55;font-size:12px}
+.rsvp-table .rsvp-message{max-width:210px;min-width:130px;overflow-wrap:anywhere;color:#77718b}
+.rsvp-status{display:inline-flex;align-items:center;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800;white-space:nowrap;background:#f0ebff;color:#6848cf}
+.rsvp-status.is-yes{background:#e7f7ef;color:#278052}.rsvp-status.is-no{background:#fff0f1;color:#b84f61}.rsvp-status.is-maybe{background:#fff6e5;color:#9b7028}
+.rsvp-delete-one{min-height:32px;padding:6px 11px;border-radius:9px;color:#b34b5c;background:#fff7f8;border-color:#f0d5da;font-size:11px;box-shadow:none}
+.rsvp-empty{margin:14px;padding:35px 18px;background:#fcfbff;border:1px dashed #ded6ef}
+.rsvp-empty>span{display:block;font-size:28px;color:#a18cda;margin-bottom:8px}.rsvp-empty strong{display:block;color:#4b3c70}.rsvp-empty p{font-size:12px;margin:7px 0 0}
+.rsvp-clean-panel{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 22px;background:#fff;border:1px solid #ebe5f3;border-radius:18px;box-shadow:0 7px 22px #35205c07}
+.rsvp-clean-panel strong{font-size:13px;color:#493b66}.rsvp-clean-panel p{margin:5px 0 0;color:#817991;font-size:11px;line-height:1.6;max-width:540px}
+.rsvp-clean-controls{display:flex;align-items:center;gap:9px;min-width:0}.rsvp-clean-controls .field{width:min(290px,30vw);margin:0;min-height:42px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1050px){.rsvp-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.rsvp-clean-panel{align-items:flex-start;flex-direction:column}.rsvp-clean-controls{width:100%}.rsvp-clean-controls .field{width:100%;flex:1}}
+@media(max-width:640px){
+ .rsvp-admin{gap:13px}.rsvp-summary{gap:9px}
+ .rsvp-stat-card{padding:13px 11px;gap:9px;border-radius:15px}
+ .rsvp-stat-icon{width:34px;height:34px;flex-basis:34px;border-radius:11px;font-size:18px}
+ .rsvp-stat-card small{font-size:10px}.rsvp-stat-card strong{font-size:23px}.rsvp-stat-card span:last-child{font-size:9px}
+ .rsvp-panel-head{padding:18px 16px 14px;align-items:center}.rsvp-panel-head h2{font-size:21px}.rsvp-panel-head p{font-size:11px;max-width:260px}
+ .rsvp-panel-head>.btn{padding:9px 11px;font-size:11px;white-space:nowrap}
+ .rsvp-filterbar{grid-template-columns:1fr;padding:13px 15px;gap:9px}
+ .rsvp-actionbar{padding:11px 15px;align-items:flex-start;flex-direction:column}
+ .rsvp-action-buttons{width:100%;justify-content:space-between}
+ .rsvp-table-wrap{padding:10px 12px 14px;overflow:visible}
+ .rsvp-table{display:block;min-width:0;width:100%}
+ .rsvp-table thead{display:none}
+ .rsvp-table tbody{display:grid;gap:11px}
+ .rsvp-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:12px 13px;border:1px solid #ece7f4;border-radius:15px;background:#fff;box-shadow:0 5px 16px #35205c07}
+ .rsvp-table tbody td{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:8px 2px;border-bottom:1px solid #f1edf7;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+ .rsvp-table tbody td::before{content:attr(data-label);font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:#958ba9;font-weight:800}
+ .rsvp-table tbody td:first-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;border:0;padding:0 0 7px}
+ .rsvp-table tbody td:first-child::before{content:"PILIH DATA"}
+ .rsvp-table tbody td:nth-child(2){grid-column:1/-1}
+ .rsvp-table tbody td:nth-child(2) strong{font-size:14px}
+ .rsvp-table tbody td:nth-child(6){grid-column:1/-1}
+ .rsvp-table tbody td:last-child{grid-column:1/-1;align-items:stretch;border:0;padding-bottom:0}
+ .rsvp-table tbody td:last-child .btn{width:100%;min-height:36px}
+ .rsvp-clean-panel{padding:16px;border-radius:15px;gap:13px}
+ .rsvp-clean-controls{flex-direction:column;align-items:stretch}
+ .rsvp-clean-controls .field,.rsvp-clean-controls .btn{width:100%;max-width:none}
+}
+@media(max-width:360px){.rsvp-stat-card{padding:11px 8px}.rsvp-stat-icon{width:30px;height:30px;flex-basis:30px}.rsvp-stat-card strong{font-size:21px}}
+
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -1304,19 +1375,80 @@ async function adminRsvps(){
  const attendanceLabel=v=>v==='hadir'?'Hadir':v==='tidak_hadir'?'Tidak hadir':'Ragu-ragu';
  const inviteIds=[...new Set(rows.map(x=>x.inviteId))];
  const inviteOptions=inviteIds.map(id=>'<option value="'+esc(id)+'">'+esc(([invitations[id]?.groom,invitations[id]?.bride].filter(Boolean).join(' & ')||'Undangan')+' · '+id)+'</option>').join('');
- const tableRows=rows.map(x=>'<tr data-rsvp-row data-attendance="'+esc(x.attendance)+'" data-search="'+esc([x.guestName,x.couple,x.message,x.inviteId].join(' ').toLowerCase())+'"><td><input type="checkbox" data-rsvp-check="'+esc(x.inviteId)+'/'+esc(x.rsvpId)+'" aria-label="Pilih RSVP '+esc(x.guestName)+'"></td><td>'+esc(x.guestName)+'</td><td>'+esc(x.couple)+'</td><td>'+esc(attendanceLabel(x.attendance))+'</td><td>'+x.guests+'</td><td>'+esc(x.message||'-')+'</td><td>'+esc(x.createdAt?new Date(x.createdAt).toLocaleString('id-ID'):'-')+'</td><td><button class="btn" data-rsvp-delete="'+esc(x.inviteId)+'/'+esc(x.rsvpId)+'">Hapus</button></td></tr>').join('');
- $('adminContent').innerHTML=adminHeading('Data RSVP','Kelola konfirmasi kehadiran tamu. Penghapusan hanya menyentuh data RSVP, bukan isi undangan atau pembayaran.')+
- '<div class="grid"><div class="card">Total konfirmasi<div class="stat">'+total+'</div></div><div class="card">Menyatakan hadir<div class="stat">'+yes+'</div></div><div class="card">Jumlah tamu hadir<div class="stat">'+guestTotal+'</div></div></div>'+
- '<div class="grid two" style="margin-top:14px"><div class="card">Tidak hadir<div class="stat">'+no+'</div></div><div class="card">Masih ragu-ragu<div class="stat">'+maybe+'</div></div></div>'+
- '<div class="card" style="margin-top:16px"><div class="row"><div><h3 style="margin:0 0 5px">Daftar konfirmasi tamu</h3><p class="muted" style="margin:0">Pilih beberapa RSVP untuk dihapus sekaligus, atau bersihkan RSVP berdasarkan undangan.</p></div><button class="btn" id="refreshRsvps">Muat ulang</button></div>'+
- '<div class="row" style="margin:16px 0"><input class="field" id="rsvpSearch" placeholder="Cari nama tamu, pasangan, atau pesan..." style="max-width:420px;margin:0"><select class="field" id="rsvpFilter" style="max-width:190px;margin:0"><option value="all">Semua jawaban</option><option value="hadir">Hadir</option><option value="tidak_hadir">Tidak hadir</option><option value="ragu">Ragu-ragu</option></select></div>'+
- '<div class="row" style="margin:12px 0"><button class="btn" id="deleteSelectedRsvps">Hapus RSVP terpilih</button><div class="row" style="flex:1;justify-content:flex-end"><select class="field" id="clearRsvpInvite" style="max-width:340px;margin:0"><option value="">Pilih undangan untuk dibersihkan</option>'+inviteOptions+'</select><button class="btn" id="clearInviteRsvps">Bersihkan RSVP undangan</button></div></div>'+
- (rows.length?'<div class="tablewrap"><table class="table"><thead><tr><th>PILIH</th><th>NAMA TAMU</th><th>PASANGAN</th><th>KEHADIRAN</th><th>JUMLAH</th><th>PESAN</th><th>WAKTU RSVP</th><th>AKSI</th></tr></thead><tbody>'+tableRows+'</tbody></table></div>':'<div class="empty">Belum ada konfirmasi RSVP yang masuk.</div>')+'</div>';
- const applyFilter=()=>{const q=$('rsvpSearch').value.trim().toLowerCase(),f=$('rsvpFilter').value;document.querySelectorAll('[data-rsvp-row]').forEach(row=>row.classList.toggle('hide',!((!q||row.dataset.search.includes(q))&&(f==='all'||row.dataset.attendance===f))));};
- $('rsvpSearch').oninput=applyFilter;$('rsvpFilter').onchange=applyFilter;$('refreshRsvps').onclick=()=>adminRsvps();
- document.querySelectorAll('[data-rsvp-delete]').forEach(b=>b.onclick=async()=>{if(!isAdmin)return;const [inviteId,rsvpId]=b.dataset.rsvpDelete.split('/');if(!confirm('Hapus RSVP dari tamu ini?'))return;try{await db.ref('rsvps/'+inviteId+'/'+rsvpId).remove();toast('Data RSVP berhasil dihapus.');await adminRsvps()}catch(e){toast('Gagal menghapus RSVP: '+e.message)}});
- $('deleteSelectedRsvps').onclick=async()=>{if(!isAdmin)return;const selected=[...document.querySelectorAll('[data-rsvp-check]:checked')].map(el=>el.dataset.rsvpCheck.split('/'));if(!selected.length){toast('Pilih minimal satu RSVP terlebih dahulu.');return}if(!confirm('Hapus '+selected.length+' data RSVP yang dipilih?'))return;try{await Promise.all(selected.map(([inviteId,rsvpId])=>db.ref('rsvps/'+inviteId+'/'+rsvpId).remove()));toast(selected.length+' data RSVP berhasil dihapus.');await adminRsvps()}catch(e){toast('Gagal menghapus sebagian RSVP: '+e.message)}};
- $('clearInviteRsvps').onclick=async()=>{if(!isAdmin)return;const inviteId=$('clearRsvpInvite').value;if(!inviteId){toast('Pilih undangan terlebih dahulu.');return}const inv=invitations[inviteId]||{},label=[inv.groom,inv.bride].filter(Boolean).join(' & ')||inviteId;if(!confirm('Hapus SEMUA RSVP untuk '+label+'? Undangan dan pembayaran tidak akan dihapus.'))return;try{await db.ref('rsvps/'+inviteId).remove();toast('Seluruh RSVP untuk undangan tersebut berhasil dibersihkan.');await adminRsvps()}catch(e){toast('Gagal membersihkan RSVP: '+e.message)}};
+ const tableRows=rows.map(x=>'<tr data-rsvp-row data-attendance="'+esc(x.attendance)+'" data-search="'+esc([x.guestName,x.couple,x.message,x.inviteId].join(' ').toLowerCase())+'">'+
+  '<td data-label="Pilih"><input type="checkbox" data-rsvp-check="'+esc(x.inviteId)+'/'+esc(x.rsvpId)+'" aria-label="Pilih RSVP '+esc(x.guestName)+'"></td>'+
+  '<td data-label="Nama tamu"><strong>'+esc(x.guestName)+'</strong></td>'+
+  '<td data-label="Pasangan">'+esc(x.couple)+'</td>'+
+  '<td data-label="Kehadiran"><span class="rsvp-status '+(x.attendance==='hadir'?'is-yes':x.attendance==='tidak_hadir'?'is-no':'is-maybe')+'">'+esc(attendanceLabel(x.attendance))+'</span></td>'+
+  '<td data-label="Jumlah tamu">'+x.guests+'</td>'+
+  '<td data-label="Pesan" class="rsvp-message">'+esc(x.message||'-')+'</td>'+
+  '<td data-label="Waktu">'+esc(x.createdAt?new Date(x.createdAt).toLocaleString('id-ID'):'-')+'</td>'+
+  '<td data-label="Aksi"><button class="btn rsvp-delete-one" data-rsvp-delete="'+esc(x.inviteId)+'/'+esc(x.rsvpId)+'">Hapus</button></td></tr>').join('');
+ $('adminContent').innerHTML=adminHeading('Data RSVP','Pantau konfirmasi kehadiran tamu dan kelola data RSVP dari seluruh undangan.')+
+ '<section class="rsvp-admin">'+
+  '<div class="rsvp-summary">'+
+   '<div class="rsvp-stat-card"><span class="rsvp-stat-icon">▤</span><div><small>Total konfirmasi</small><strong>'+total+'</strong><span>Data RSVP masuk</span></div></div>'+
+   '<div class="rsvp-stat-card"><span class="rsvp-stat-icon is-green">✓</span><div><small>Menyatakan hadir</small><strong>'+yes+'</strong><span>Konfirmasi hadir</span></div></div>'+
+   '<div class="rsvp-stat-card"><span class="rsvp-stat-icon is-red">×</span><div><small>Tidak hadir</small><strong>'+no+'</strong><span>Konfirmasi tidak hadir</span></div></div>'+
+   '<div class="rsvp-stat-card"><span class="rsvp-stat-icon is-gold">♧</span><div><small>Jumlah tamu hadir</small><strong>'+guestTotal+'</strong><span>Orang diperkirakan hadir</span></div></div>'+
+  '</div>'+
+  '<section class="card rsvp-panel">'+
+   '<div class="rsvp-panel-head"><div><span class="rsvp-eyebrow">PENGELOLAAN TAMU</span><h2>Daftar konfirmasi</h2><p class="muted">Cari tamu, saring jawaban, atau hapus data RSVP yang tidak diperlukan.</p></div><button class="btn" id="refreshRsvps">↻ Muat ulang</button></div>'+
+   '<div class="rsvp-filterbar">'+
+    '<label class="rsvp-search"><span>⌕</span><input class="field" id="rsvpSearch" placeholder="Cari nama, pasangan, atau pesan..." autocomplete="off"></label>'+
+    '<select class="field" id="rsvpFilter" aria-label="Filter kehadiran"><option value="all">Semua jawaban</option><option value="hadir">Hadir</option><option value="tidak_hadir">Tidak hadir</option><option value="ragu">Ragu-ragu</option></select>'+
+   '</div>'+
+   '<div class="rsvp-actionbar"><label class="rsvp-select-all"><input type="checkbox" id="selectAllRsvps"> Pilih semua yang tampil</label><div class="rsvp-action-buttons"><span id="rsvpSelectedCount">0 dipilih</span><button class="btn rsvp-danger" id="deleteSelectedRsvps" disabled>Hapus terpilih</button></div></div>'+
+   '<div class="rsvp-table-wrap">'+
+    (rows.length?'<table class="table rsvp-table"><thead><tr><th><span class="sr-only">Pilih</span></th><th>NAMA TAMU</th><th>PASANGAN</th><th>KEHADIRAN</th><th>JUMLAH</th><th>PESAN</th><th>WAKTU RSVP</th><th>AKSI</th></tr></thead><tbody>'+tableRows+'</tbody></table>':'<div class="empty rsvp-empty"><span>♡</span><strong>Belum ada konfirmasi RSVP</strong><p>Data kehadiran tamu akan muncul di sini setelah tamu mengisi formulir undangan.</p></div>')+
+   '</div>'+
+  '</section>'+
+  '<section class="rsvp-clean-panel"><div><strong>Bersihkan RSVP berdasarkan undangan</strong><p>Hapus seluruh data konfirmasi dari satu undangan tanpa menghapus undangan atau riwayat pembayaran.</p></div><div class="rsvp-clean-controls"><select class="field" id="clearRsvpInvite"><option value="">Pilih undangan</option>'+inviteOptions+'</select><button class="btn rsvp-danger" id="clearInviteRsvps">Bersihkan data</button></div></section>'+
+ '</section>';
+ const search=$('rsvpSearch'),filter=$('rsvpFilter'),selectAll=$('selectAllRsvps'),deleteSelected=$('deleteSelectedRsvps');
+ const visibleRows=()=>[...document.querySelectorAll('[data-rsvp-row]')].filter(row=>!row.classList.contains('hide'));
+ const updateSelection=()=>{
+  const checked=[...document.querySelectorAll('[data-rsvp-check]:checked')],visible=visibleRows(),visibleChecks=visible.flatMap(row=>[...row.querySelectorAll('[data-rsvp-check]')]);
+  $('rsvpSelectedCount').textContent=checked.length+' dipilih';
+  deleteSelected.disabled=!checked.length;
+  selectAll.checked=visibleChecks.length>0&&visibleChecks.every(el=>el.checked);
+  selectAll.indeterminate=visibleChecks.some(el=>el.checked)&&!selectAll.checked;
+ };
+ const applyFilter=()=>{
+  const q=search.value.trim().toLowerCase(),f=filter.value;
+  document.querySelectorAll('[data-rsvp-row]').forEach(row=>row.classList.toggle('hide',!((!q||row.dataset.search.includes(q))&&(f==='all'||row.dataset.attendance===f))));
+  selectAll.checked=false;selectAll.indeterminate=false;updateSelection();
+ };
+ search.oninput=applyFilter;filter.onchange=applyFilter;
+ $('refreshRsvps').onclick=()=>adminRsvps();
+ document.querySelectorAll('[data-rsvp-check]').forEach(el=>el.onchange=updateSelection);
+ selectAll.onchange=()=>{visibleRows().forEach(row=>row.querySelectorAll('[data-rsvp-check]').forEach(el=>el.checked=selectAll.checked));updateSelection()};
+ document.querySelectorAll('[data-rsvp-delete]').forEach(b=>b.onclick=async()=>{
+  if(!isAdmin)return;
+  const [inviteId,rsvpId]=b.dataset.rsvpDelete.split('/');
+  if(!confirm('Hapus RSVP dari tamu ini?'))return;
+  b.disabled=true;
+  try{await db.ref('rsvps/'+inviteId+'/'+rsvpId).remove();toast('Data RSVP berhasil dihapus.');await adminRsvps()}
+  catch(e){b.disabled=false;toast('Gagal menghapus RSVP: '+e.message)}
+ });
+ deleteSelected.onclick=async()=>{
+  if(!isAdmin)return;
+  const selected=[...document.querySelectorAll('[data-rsvp-check]:checked')].map(el=>el.dataset.rsvpCheck.split('/'));
+  if(!selected.length){toast('Pilih minimal satu RSVP terlebih dahulu.');return}
+  if(!confirm('Hapus '+selected.length+' data RSVP yang dipilih?'))return;
+  deleteSelected.disabled=true;
+  try{await Promise.all(selected.map(([inviteId,rsvpId])=>db.ref('rsvps/'+inviteId+'/'+rsvpId).remove()));toast(selected.length+' data RSVP berhasil dihapus.');await adminRsvps()}
+  catch(e){deleteSelected.disabled=false;toast('Gagal menghapus sebagian RSVP: '+e.message)}
+ };
+ $('clearInviteRsvps').onclick=async()=>{
+  if(!isAdmin)return;
+  const inviteId=$('clearRsvpInvite').value;
+  if(!inviteId){toast('Pilih undangan terlebih dahulu.');return}
+  const inv=invitations[inviteId]||{},label=[inv.groom,inv.bride].filter(Boolean).join(' & ')||inviteId;
+  if(!confirm('Hapus SEMUA RSVP untuk '+label+'? Undangan dan pembayaran tidak akan dihapus.'))return;
+  try{await db.ref('rsvps/'+inviteId).remove();toast('Seluruh RSVP untuk undangan tersebut berhasil dibersihkan.');await adminRsvps()}
+  catch(e){toast('Gagal membersihkan RSVP: '+e.message)}
+ };
 }
 async function adminTemplates(){
  const snap=await db.ref('templateCatalog').once('value');
