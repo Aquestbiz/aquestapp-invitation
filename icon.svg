@@ -1,8 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b82f2"/><stop offset="1" stop-color="#6544ca"/></linearGradient></defs>
-<rect width="512" height="512" rx="112" fill="#f7f5ff"/>
-<rect x="34" y="34" width="444" height="444" rx="96" fill="url(#g)"/>
-<path d="M126 365 256 112l130 253h-65l-65-132-65 132z" fill="#fff"/>
-<path d="M195 286h122" stroke="#e8ddff" stroke-width="20" stroke-linecap="round"/>
-<path d="M256 390c-45-30-70-57-70-86 0-22 16-38 37-38 14 0 26 8 33 20 7-12 19-20 33-20 21 0 37 16 37 38 0 29-25 56-70 86z" fill="#f2eaff" opacity=".95"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+<title id="t">AQUEST TECH</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="#c99d4b"/><stop offset="1" stop-color="#8d682f"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="#fbf7ed"/>
+<rect x="18" y="18" width="476" height="476" rx="100" fill="none" stroke="url(#g)" stroke-width="7"/>
+<g fill="none" stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M130 190 Q256 35 382 190 M147 210 Q256 82 365 210 M169 233 Q256 140 343 233" stroke-width="9"/>
+<path d="M256 68 L276 113 L256 148 L236 113 Z" fill="url(#g)" stroke-width="4"/>
+<path d="M105 238 Q74 190 111 170 Q143 159 151 194 Q156 218 132 225 M407 238 Q438 190 401 170 Q369 159 361 194 Q356 218 380 225" stroke-width="8"/>
+<path d="M116 276 L256 135 L396 276 M163 276 H349" stroke-width="20"/>
+<path d="M82 318 Q53 295 64 268 Q94 272 102 299 M430 318 Q459 295 448 268 Q418 272 410 299" stroke-width="8"/>
+<path d="M145 361 Q256 392 367 361" stroke-width="5"/>
+</g>
+<text x="256" y="438" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="bold" letter-spacing="5" fill="#73552b">AQUEST</text>
 </svg>
