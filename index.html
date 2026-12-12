@@ -1446,7 +1446,32 @@ async function profile(u){const r=db.ref('users/'+u.uid);const s=await r.once('v
 $('loginTab').onclick=()=>setMode(false);$('registerTab').onclick=()=>setMode(true);
 function setMode(v){registerMode=v;$('nameField').classList.toggle('hide',!v);$('authTitle').textContent=v?'Buat akun baru':'Selamat datang';$('authDesc').textContent=v?'Daftar untuk mulai membuat undangan digital.':'Masuk untuk mengelola undangan digital Anda.';$('authSubmit').textContent=v?'Daftar sekarang':'Masuk ke akun'}
 $('authForm').onsubmit=async e=>{e.preventDefault();$('authError').textContent='';try{if(registerMode){const c=$('name').value.trim();const r=await auth.createUserWithEmailAndPassword($('email').value,$('password').value);await r.user.updateProfile({displayName:c});await profile(r.user)}else await auth.signInWithEmailAndPassword($('email').value,$('password').value)}catch(e){$('authError').textContent=e.message}};
-$('googleBtn').onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){$('authError').textContent=e.message}};
+$('googleBtn').onclick=async()=>{
+ const button=$('googleBtn');
+ button.disabled=true;
+ $('authError').textContent='';
+ const provider=new firebase.auth.GoogleAuthProvider();
+ try{
+  await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+   await auth.signInWithRedirect(provider);
+   return;
+  }
+  await auth.signInWithPopup(provider);
+ }catch(e){
+  console.error('Google sign-in gagal:',e);
+  $('authError').textContent='Login Google gagal: '+(e.message||e.code||'Silakan coba kembali.');
+  button.disabled=false;
+ }
+};
+auth.getRedirectResult().catch(e=>{
+ console.error('Hasil login Google redirect gagal:',e);
+ const message='Login Google gagal: '+(e.message||e.code||'Silakan coba kembali.');
+ const error=$('authError');
+ if(error)error.textContent=message;
+ const button=$('googleBtn');
+ if(button)button.disabled=false;
+});
 $('logout').onclick=()=>auth.signOut();
 $('nav').onclick=e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)};
 const customerMenu=()=>{const open=$('app').classList.contains('customer-menu-open');$('app').classList.toggle('customer-menu-open',!open);$('customerMenuToggle').setAttribute('aria-expanded',String(!open));$('customerMenuToggle').setAttribute('aria-label',open?'Buka menu navigasi':'Tutup menu navigasi');};
