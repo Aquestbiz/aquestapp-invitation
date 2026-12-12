@@ -846,9 +846,12 @@ label{color:#42627d}
 @media(max-width:600px){
  #app .top{min-height:62px;padding:9px 11px}
  #app .shell{padding-top:62px}
- #app .brand-lockup img{width:29px;height:29px;object-fit:contain}
- #app .topright{gap:6px}
- #app #installAppBtn{padding:8px 9px}
+ #app .brand-lockup{flex:0 1 auto;gap:8px;min-width:0}
+ #app .brand-lockup img{width:clamp(112px,36vw,142px);height:auto;max-height:34px;object-fit:contain;flex:0 0 auto}
+ #app .brand-lockup span{display:none}
+ #app #userLabel{display:none}
+ #app .topright{gap:6px;flex:0 0 auto}
+ #app #installAppBtn{padding:8px 9px;white-space:nowrap}
  #app #customerSidebar{display:flex;flex-direction:column}
  #app #customerSidebar #logout{width:100%;margin-top:24px;justify-content:flex-start;text-align:left;min-height:46px;padding:12px 15px;font-weight:700;color:#9a4860;background:#fff7f8;border-color:#f2dce2}
  #app #logout{padding:12px 15px;font-size:13px}
