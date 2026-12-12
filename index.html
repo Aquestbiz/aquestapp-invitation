@@ -860,13 +860,54 @@ label{color:#42627d}
  #app #customerSidebar,#app .customer-menu-backdrop{transition:none}
 }
 
-/* CS Support WhatsApp — khusus tampilan HP pelanggan */
+/* Mobile theme control and customer support inside navigation drawer */
+.mobile-theme-toggle{display:none}
 .customer-cs-support{display:none}
 @media(max-width:600px){
- #app .customer-cs-support{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border-radius:999px;background:linear-gradient(135deg,#2fcf79,#159b58);color:#fff;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.01em;box-shadow:0 8px 24px #087c4938;border:1px solid #ffffff70}
- #app .customer-cs-support svg{width:20px;height:20px;flex:0 0 auto}
- #app .customer-cs-support:active{transform:scale(.97)}
+ #app .mobile-theme-toggle{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 10px;border-radius:999px;font-size:11px;white-space:nowrap}
+ #app .mobile-theme-toggle svg{width:16px;height:16px;flex:0 0 auto}
+ #app #customerSidebar .customer-cs-support{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:13px 15px;border-radius:12px;background:linear-gradient(135deg,#20b96b,#12834d);color:#fff;text-decoration:none;font-size:13px;font-weight:800;box-shadow:0 8px 20px #12834d22}
+ #app #customerSidebar .customer-cs-support svg{width:19px;height:19px;flex:0 0 auto}
+ #app #customerSidebar .customer-cs-support:active{transform:scale(.98)}
 }
+/* Luxury Ivory–Champagne light theme: mobile customer app only */
+@media(max-width:600px){
+ #app[data-mobile-theme="light"]{background:#f7f4ed;color:#3c352d;--bg:#f7f4ed;--panel:#fffdf9;--line:#e9dfcf;--gold:#b58b4a;--cream:#3c352d;--muted:#82796d}
+ #app[data-mobile-theme="light"] .top{background:rgba(255,253,249,.96);border-bottom:1px solid #e9dfcf;box-shadow:0 8px 24px #6c543018}
+ #app[data-mobile-theme="light"] .brand-lockup span{color:#9b7844}
+ #app[data-mobile-theme="light"] .btn{background:#fffdf9;color:#514536;border-color:#e8dece;box-shadow:0 3px 12px #59482a0b}
+ #app[data-mobile-theme="light"] .btn.primary{background:linear-gradient(120deg,#e7d3a8,#b58b4a);color:#332719;border:0}
+ #app[data-mobile-theme="light"] .content{color:#3c352d}
+ #app[data-mobile-theme="light"] .heading h1,#app[data-mobile-theme="light"] h2,#app[data-mobile-theme="light"] h3{color:#44382b}
+ #app[data-mobile-theme="light"] .muted{color:#82796d}
+ #app[data-mobile-theme="light"] .card{background:linear-gradient(145deg,#fffefa,#f9f5ec);border:1px solid #e9dfcf;box-shadow:0 8px 24px #705a3510;color:#453b30}
+ #app[data-mobile-theme="light"] .hero{background:radial-gradient(circle at 92% 12%,#f3e4c5,transparent 38%),linear-gradient(135deg,#fffaf0,#f1e7d3);border:1px solid #e5d4b4;color:#493b2b}
+ #app[data-mobile-theme="light"] .hero h2{color:#74552c}
+ #app[data-mobile-theme="light"] .stat,#app[data-mobile-theme="light"] .gold,#app[data-mobile-theme="light"] .price{color:#a77b37}
+ #app[data-mobile-theme="light"] .field{background:#fffefa;border:1px solid #ded3c2;color:#40382f}
+ #app[data-mobile-theme="light"] .field::placeholder{color:#a39a8d}
+ #app[data-mobile-theme="light"] label{color:#766b5d}
+ #app[data-mobile-theme="light"] .table th,#app[data-mobile-theme="light"] .table td{border-bottom-color:#e9dfcf}
+ #app[data-mobile-theme="light"] .table th{color:#98733c}
+ #app[data-mobile-theme="light"] .pill{background:#f5ecd9;color:#87652f}
+ #app[data-mobile-theme="light"] .empty{border-color:#dfd3c1;color:#82796d}
+ #app[data-mobile-theme="light"] #customerSidebar{background:#fffdf8;border-right:1px solid #e9dfcf;box-shadow:18px 0 50px #6a51231c}
+ #app[data-mobile-theme="light"] .customer-sidebar-head{color:#9a7741}
+ #app[data-mobile-theme="light"] #customerSidebar .nav button{color:#625747}
+ #app[data-mobile-theme="light"] #customerSidebar .nav button.active,#app[data-mobile-theme="light"] #customerSidebar .nav button:hover{background:#f5eddf;color:#8e682f}
+ #app[data-mobile-theme="light"] #customerSidebar #logout{background:#fff5f3;border-color:#efd9d3;color:#9a5549}
+ #app[data-mobile-theme="light"] .app-footer{background:#f0e8d9;color:#716454;border-top:1px solid #e4d7c1}
+ #app[data-mobile-theme="light"] .footer-brand{color:#755a34}
+ #app[data-mobile-theme="light"] .footer-bottom{color:#82796d;border-top-color:#dfd3c1}
+ #app[data-mobile-theme="light"] .modal{background:#fffdf8;color:#443b30;border-color:#e7dcc9}
+ #app[data-mobile-theme="light"] .modalhead{border-bottom-color:#e9dfcf}
+ #app[data-mobile-theme="light"] .toast{background:#b58b4a;color:#fff}
+ #app[data-mobile-theme="light"] .customer-menu-backdrop{background:#3f34277a}
+ #app[data-mobile-theme="light"] .mobile-theme-toggle{background:#fff8e9;color:#8a642e;border-color:#e8d6b5}
+ #app[data-mobile-theme="light"] .mobile-theme-toggle .theme-sun{display:none}
+ #app[data-mobile-theme="light"] .mobile-theme-toggle::before{content:"☾";font-size:16px;line-height:1}
+}
+
 </style>
 
 <link rel="manifest" href="./manifest.json">
@@ -954,7 +995,7 @@ label{color:#42627d}
 </div>
 <div class="auth-footer"><strong>AQUEST INVITATION</strong> · Premium Digital Wedding Invitation<br>© 2026 AQUEST INVITATION <span class="footer-made">Made with Love</span></div>
 </section>
-<section id="app" class="app hide"><header class="top"><button class="btn customer-menu-toggle" id="customerMenuToggle" type="button" aria-label="Buka menu navigasi" aria-controls="customerSidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>AQUEST INVITATION</span></div><div class="topright"><button class="btn" id="installAppBtn" type="button" aria-label="Instal AQUEST INVITATION"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg><span>Install App</span></button><span id="userLabel" class="muted"></span></div></header><div class="customer-menu-backdrop" id="customerMenuBackdrop" aria-hidden="true"></div><div class="shell"><aside id="customerSidebar" aria-label="Navigasi pelanggan"><div class="customer-sidebar-head"><span>MENU UTAMA</span><button class="btn customer-menu-close" id="customerMenuClose" type="button" aria-label="Tutup menu">×</button></div><nav class="nav" id="nav"><button data-page="home" class="active">⌂ Ringkasan</button><button data-page="templates">▧ Template</button><button data-page="invitations">♡ Undangan Saya</button><button data-page="payments">▤ Pembayaran</button><button data-page="profile">♙ Profil</button></nav><button class="btn" id="logout" type="button">↪ Keluar</button></aside><main><div id="content" class="content"></div></main></div><footer class="app-footer"><div class="footer-inner" style="display:block;text-align:center"><h2 class="footer-brand" style="margin:0">AQUEST INVITATION</h2></div><div class="footer-bottom" style="justify-content:center;text-align:center"><span>© 2026 AQUEST INVITATION · AQUEST TECH</span></div></footer><a id="customerCsSupport" class="customer-cs-support" href="https://wa.me/6281779993104?text=Halo%20CS%20AQUEST%20INVITATION%2C%20saya%20ingin%20bertanya%20mengenai%20layanan." target="_blank" rel="noopener noreferrer" aria-label="Hubungi CS Support melalui WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.32-1.66a11.9 11.9 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.89-11.88a11.8 11.8 0 0 0-3.48-8.42ZM12.1 21.76h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.85 9.85 0 0 1-1.52-5.24c0-5.46 4.45-9.9 9.92-9.9a9.84 9.84 0 0 1 7.01 2.9 9.84 9.84 0 0 1 2.9 7.02c0 5.46-4.45 9.9-9.91 9.9Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg><span>CS Support</span></a></section>
+<section id="app" class="app hide"><header class="top"><button class="btn customer-menu-toggle" id="customerMenuToggle" type="button" aria-label="Buka menu navigasi" aria-controls="customerSidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>AQUEST INVITATION</span></div><div class="topright"><button class="btn" id="installAppBtn" type="button" aria-label="Instal AQUEST INVITATION"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg><span>Install App</span></button><button class="btn mobile-theme-toggle" id="mobileThemeToggle" type="button" aria-label="Aktifkan tema terang"><svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Tema terang</span></button><span id="userLabel" class="muted"></span></div></header><div class="customer-menu-backdrop" id="customerMenuBackdrop" aria-hidden="true"></div><div class="shell"><aside id="customerSidebar" aria-label="Navigasi pelanggan"><div class="customer-sidebar-head"><span>MENU UTAMA</span><button class="btn customer-menu-close" id="customerMenuClose" type="button" aria-label="Tutup menu">×</button></div><nav class="nav" id="nav"><button data-page="home" class="active">⌂ Ringkasan</button><button data-page="templates">▧ Template</button><button data-page="invitations">♡ Undangan Saya</button><button data-page="payments">▤ Pembayaran</button><button data-page="profile">♙ Profil</button></nav><button class="btn" id="logout" type="button">↪ Keluar</button><a id="customerCsSupport" class="customer-cs-support" href="https://wa.me/6281779993104?text=Halo%20CS%20AQUEST%20INVITATION%2C%20saya%20ingin%20bertanya%20mengenai%20layanan." target="_blank" rel="noopener noreferrer" aria-label="Hubungi CS Support melalui WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.32.22 11.88c0 2.1.55 4.15 1.6 5.96L.12 24l6.32-1.66a11.9 11.9 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.89-11.88a11.8 11.8 0 0 0-3.48-8.42ZM12.1 21.76h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.85 9.85 0 0 1-1.52-5.24c0-5.46 4.45-9.9 9.92-9.9a9.84 9.84 0 0 1 7.01 2.9 9.84 9.84 0 0 1 2.9 7.02c0 5.46-4.45 9.9-9.91 9.9Zm5.44-7.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.7.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg><span>CS Support</span></a></aside><main><div id="content" class="content"></div></main></div><footer class="app-footer"><div class="footer-inner" style="display:block;text-align:center"><h2 class="footer-brand" style="margin:0">AQUEST INVITATION</h2></div><div class="footer-bottom" style="justify-content:center;text-align:center"><span>© 2026 AQUEST INVITATION · AQUEST TECH</span></div></footer></section>
 <section id="adminApp" class="admin-app hide">
 <header class="admin-top"><div class="brand-lockup"><img src="./aquest-tech-logo.svg" alt="AQUEST TECH"><span>ADMIN CONSOLE</span></div><div class="admin-top-right"><span id="adminUserLabel" class="muted"></span><button class="btn" id="switchCustomer">Dashboard Pelanggan</button><button class="btn" id="adminLogout">Keluar</button></div></header>
 <div class="admin-shell"><aside class="admin-aside"><div class="admin-side-title">ADMINISTRATION</div><nav class="admin-nav" id="adminNavMenu">
@@ -1268,6 +1309,29 @@ if ('serviceWorker' in navigator) {
       alert('Aplikasi belum siap dipasang. Pastikan website dibuka melalui Chrome, gunakan HTTPS, lalu muat ulang halaman setelah deployment selesai.');
     }
   });
+})();
+</script>
+<script>
+(() => {
+ const app=document.getElementById('app');
+ const button=document.getElementById('mobileThemeToggle');
+ if(!app||!button)return;
+ const mobile=window.matchMedia('(max-width: 600px)');
+ const saved=(()=>{try{return localStorage.getItem('aquest-mobile-theme')}catch{return null}})();
+ const apply=theme=>{
+  app.dataset.mobileTheme=theme;
+  const light=theme==='light';
+  button.innerHTML=light?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg><span>Tema gelap</span>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Tema terang</span>';
+  button.setAttribute('aria-label',light?'Aktifkan tema gelap':'Aktifkan tema terang');
+ };
+ apply(mobile.matches?(saved==='light'?'light':'dark'):'dark');
+ button.addEventListener('click',()=>{
+  if(!mobile.matches)return;
+  const next=app.dataset.mobileTheme==='light'?'dark':'light';
+  apply(next);
+  try{localStorage.setItem('aquest-mobile-theme',next)}catch{}
+ });
+ mobile.addEventListener?.('change',event=>{if(!event.matches)app.dataset.mobileTheme='dark';else apply(saved==='light'?'light':'dark')});
 })();
 </script>
 </body></html>
