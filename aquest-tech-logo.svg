@@ -1,12 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
-<title id="title">AQUEST TECH</title><desc id="desc">A modern blue and cyan AQUEST TECH technology logo.</desc>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1675ee"/><stop offset="1" stop-color="#12c9e8"/></linearGradient></defs>
-<g transform="translate(8 9)">
-<path d="M12 86 48 12q7-14 18 0l40 74H83L65 49 47 86Z" fill="url(#g)"/>
-<path d="M9 72C35 97 87 94 115 47" fill="none" stroke="#16b9e8" stroke-width="7" stroke-linecap="round"/>
-<path d="M88 12h13v13H88zM105 27h10v10h-10zM100 2h9v9h-9z" fill="#1687ef"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+<title id="title">AQUEST TECH</title><desc id="desc">AQUEST TECH — identitas elegan dengan inspirasi siger pengantin Sunda, sulur bunga, dan monogram A berwarna emas.</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".34" stop-color="#c99d4b"/><stop offset=".68" stop-color="#f4d98d"/><stop offset="1" stop-color="#987039"/></linearGradient>
+ <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6f5128"/><stop offset="1" stop-color="#b48a43"/></linearGradient>
+</defs>
+<g transform="translate(8 5)" fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+ <!-- ornamental siger-inspired crest -->
+ <path d="M35 119 Q18 82 38 48 Q49 28 67 19 Q85 29 96 48 Q116 82 99 119" stroke-width="3"/>
+ <path d="M47 72 Q67 43 87 72 M39 94 Q67 64 95 94 M48 113 Q67 93 86 113" stroke-width="2"/>
+ <path d="M67 12 L73 27 L67 39 L61 27 Z" fill="url(#gold)" stroke-width="1.5"/>
+ <path d="M31 49 Q67 4 103 49 M25 62 Q67 20 109 62" stroke-width="2"/>
+ <!-- floral curls -->
+ <path d="M29 103 C9 98 9 78 24 75 C35 73 39 86 30 91 C24 94 19 88 23 84 M105 103 C125 98 125 78 110 75 C99 73 95 86 104 91 C110 94 115 88 111 84" stroke-width="2"/>
+ <path d="M20 119 Q9 130 17 140 Q28 147 37 134 M114 119 Q125 130 117 140 Q106 147 97 134" stroke-width="2"/>
+ <!-- monogram A -->
+ <path d="M24 143 L67 48 L110 143 M42 108 H92" stroke="url(#deep)" stroke-width="8"/>
+ <path d="M67 48 L75 66" stroke="#fff0bd" stroke-width="2"/>
+ <!-- side leaves -->
+ <path d="M17 113 Q4 105 7 94 Q20 95 23 107 M117 113 Q130 105 127 94 Q114 95 111 107" stroke-width="2"/>
+ <circle cx="16" cy="56" r="3" fill="url(#gold)" stroke="none"/><circle cx="118" cy="56" r="3" fill="url(#gold)" stroke="none"/>
 </g>
-<text x="145" y="61" font-family="Arial,Helvetica,sans-serif" font-size="48" font-weight="800" letter-spacing="1.5" fill="#20345f">AQUEST</text>
-<text x="147" y="96" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="800" letter-spacing="7" fill="#079ed4">TECH</text>
-<path d="M344 83h155" stroke="#d8e9f5" stroke-width="2"/>
+<g transform="translate(158 0)">
+ <text x="0" y="91" font-family="Georgia,'Times New Roman',serif" font-size="70" font-weight="bold" letter-spacing="2" fill="#49371f">AQUEST</text>
+ <path d="M3 108 H480" stroke="url(#gold)" stroke-width="2"/>
+ <path d="M3 108 l10 -5 v10 z M483 108 l-10 -5 v10 z" fill="url(#gold)"/>
+ <text x="5" y="151" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700" letter-spacing="12" fill="#a17b3e">TECH</text>
+ <text x="300" y="149" font-family="Georgia,'Times New Roman',serif" font-size="13" font-style="italic" letter-spacing="2" fill="#8c754e">EST. WITH LOVE</text>
+</g>
 </svg>
