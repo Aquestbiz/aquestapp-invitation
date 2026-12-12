@@ -1666,7 +1666,36 @@ async function adminSettings(){const q=(await db.ref('settings/public').once('va
 async function copyLink(id){const guest=prompt('Nama tamu (kosongkan untuk link umum):','');const url=location.origin+location.pathname+'?invite='+encodeURIComponent(id)+(guest&&guest.trim()?'&to='+encodeURIComponent(guest.trim()):'');try{await navigator.clipboard.writeText(url);toast('Link undangan disalin.')}catch{prompt('Salin link ini:',url)}}
 function bindRsvp(root,id,isPublic=false){const form=root.querySelector('#rsvp');if(!form)return;form.onsubmit=async e=>{e.preventDefault();if(!isPublic){toast('Ini hanya pratinjau RSVP. Form aktif pada link undangan yang sudah diterbitkan.');return}const button=form.querySelector('button[type="submit"]');button.disabled=true;button.textContent='Mengirim...';try{const f=new FormData(form),ref=db.ref('rsvps/'+id).push();await ref.set({invitationId:id,guestName:String(f.get('guestName')||'').trim(),attendance:String(f.get('attendance')||'hadir'),guests:Math.max(1,Math.min(10,Number(f.get('guests')||1))),message:String(f.get('message')||'').trim(),createdAt:Date.now()});form.innerHTML='<div class="rsvp-success" style="text-align:center;padding:18px 8px"><div style="font-size:30px">✓</div><h3>Terima kasih!</h3><p>Konfirmasi kehadiran Anda berhasil dikirim.</p></div>'}catch(error){toast('RSVP gagal dikirim: '+error.message);button.disabled=false;button.textContent='Kirim Konfirmasi'}}}
 async function loadPublic(id){$('auth').classList.add('hide');$('app').classList.add('hide');$('public').classList.remove('hide');const s=await db.ref('publicInvitations/'+id).once('value'),d=s.val();if(!d){$('publicContent').innerHTML='<div class="empty">Undangan tidak ditemukan atau belum diterbitkan.</div>';return}$('publicContent').innerHTML=invitationMarkup(d,id);bindSignature($('publicContent'));bindElegant($('publicContent'));bindRomantic($('publicContent'));startInvitationCountdown($('publicContent'));bindRsvp($('publicContent'),id,true)}
-auth.onAuthStateChanged(async u=>{user=u;if(!u){if(paymentExpiryTimer)clearTimeout(paymentExpiryTimer);$('app').classList.add('hide');if(!new URLSearchParams(location.search).has('invite'))$('auth').classList.remove('hide');return}try{await profile(u);const a=await db.ref('admins/'+u.uid).once('value');isAdmin=a.val()===true;const legacyAdminNav=$('adminNav');if(legacyAdminNav)legacyAdminNav.classList.toggle('hide',!isAdmin);await loadTemplateCatalog(isAdmin);cleanupExpiredPayments().catch(e=>console.warn('Pembersihan transaksi kedaluwarsa:',e));if(new URLSearchParams(location.search).has('invite'))return;showApp()}catch(e){$('authError').textContent='Login berhasil, tetapi profil gagal dimuat: '+e.message}});
+auth.onAuthStateChanged(async u=>{
+ user=u;
+ if(!u){
+  isAdmin=false;
+  if(paymentExpiryTimer)clearTimeout(paymentExpiryTimer);
+  $('app').classList.add('hide');
+  $('adminApp').classList.add('hide');
+  if(!new URLSearchParams(location.search).has('invite'))$('auth').classList.remove('hide');
+  return;
+ }
+ $('auth').classList.add('hide');
+ $('authError').textContent='';
+ let adminCheckError=null;
+ try{await profile(u)}catch(e){console.warn('Profil pelanggan belum dapat disinkronkan:',e)}
+ try{
+  const a=await db.ref('admins/'+u.uid).once('value');
+  isAdmin=a.val()===true;
+ }catch(e){
+  isAdmin=false;
+  adminCheckError=e;
+  console.error('Pemeriksaan hak admin gagal:',e);
+ }
+ const legacyAdminNav=$('adminNav');
+ if(legacyAdminNav)legacyAdminNav.classList.toggle('hide',!isAdmin);
+ await loadTemplateCatalog(isAdmin);
+ cleanupExpiredPayments().catch(e=>console.warn('Pembersihan transaksi kedaluwarsa:',e));
+ if(new URLSearchParams(location.search).has('invite'))return;
+ showApp();
+ if(adminCheckError)toast('Dashboard pelanggan dibuka. Hak admin belum dapat diverifikasi; periksa aturan /admins.');
+});
 const publicId=new URLSearchParams(location.search).get('invite');if(publicId)loadPublic(publicId).catch(e=>$('publicContent').textContent='Gagal memuat undangan: '+e.message);
 </script>
 <script>
