@@ -659,6 +659,113 @@ label{color:#42627d}
 }
 
 
+
+/* ===== AQUEST PREVIEW STUDIO — Premium live preview frame ===== */
+#preview.modal{
+ width:min(1040px,calc(100vw - 24px));
+ max-height:94vh;
+ padding:0;
+ overflow:hidden;
+ border:1px solid #dcd2f3;
+ border-radius:24px;
+ background:#f8f6ff;
+ box-shadow:0 28px 100px #21133f45;
+}
+#preview .modalhead{
+ position:sticky;
+ top:0;
+ z-index:5;
+ min-height:70px;
+ padding:15px clamp(16px,3vw,28px);
+ color:#fff;
+ border:0;
+ background:linear-gradient(115deg,#292044 0%,#483477 58%,#7054bd 100%);
+ box-shadow:0 8px 24px #21133f25;
+}
+#preview .modalhead h2{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ margin:0;
+ color:#fff;
+ font:600 20px 'DM Serif Display',serif;
+ letter-spacing:.01em;
+}
+#preview .modalhead h2:before{
+ content:'✦';
+ display:grid;
+ place-items:center;
+ width:34px;
+ height:34px;
+ border:1px solid #e9d8a6aa;
+ border-radius:11px;
+ color:#f1dfb2;
+ background:#ffffff12;
+ font:16px Georgia,serif;
+}
+#preview .modalhead [data-close="preview"]{
+ color:#fff;
+ border:1px solid #ffffff45;
+ background:#ffffff14;
+ box-shadow:none;
+}
+#preview .modalhead [data-close="preview"]:hover{background:#ffffff25}
+#preview .modalbody{
+ max-height:calc(94vh - 70px);
+ overflow:auto;
+ overscroll-behavior:contain;
+ padding:clamp(14px,3vw,30px);
+ background:
+  radial-gradient(ellipse at 8% 0%,#e8e0ff 0,transparent 34%),
+  radial-gradient(ellipse at 95% 12%,#f3e8d8 0,transparent 30%),
+  linear-gradient(145deg,#f8f6ff,#f1edf9 60%,#fbf8f2);
+}
+#previewBody>.invite{
+ position:relative;
+ isolation:isolate;
+ width:100%;
+ max-width:900px;
+ margin:0 auto;
+ box-shadow:0 18px 55px #2b1d4b20;
+}
+#previewBody>.invite:focus{outline:none}
+#preview .template-preview-actions{
+ position:sticky;
+ bottom:-1px;
+ z-index:4;
+ max-width:900px;
+ margin:18px auto 0;
+ padding:17px clamp(14px,3vw,24px) 4px;
+ border:1px solid #e7def6;
+ border-bottom:0;
+ border-radius:18px 18px 0 0;
+ background:rgba(255,255,255,.96);
+ box-shadow:0 -8px 28px #39245d0d;
+ backdrop-filter:blur(14px);
+}
+#preview .template-preview-actions p{
+ margin:0 0 7px;
+ color:#716985;
+ font-size:12px;
+ line-height:1.65;
+}
+#preview .template-preview-actions a{color:#7050d4;font-weight:700}
+#preview .template-preview-actions .btn{
+ min-height:48px;
+ margin-top:7px;
+ border-radius:13px;
+ font-size:14px;
+}
+@media(max-width:600px){
+ #preview.modal{width:calc(100vw - 12px);max-height:96svh;border-radius:18px}
+ #preview .modalhead{min-height:60px;padding:11px 13px}
+ #preview .modalhead h2{font-size:17px}
+ #preview .modalhead h2:before{width:30px;height:30px}
+ #preview .modalbody{max-height:calc(96svh - 60px);padding:10px}
+ #previewBody>.invite{border-radius:14px}
+ #preview .template-preview-actions{margin-top:12px;padding:13px 12px 3px;border-radius:14px 14px 0 0}
+}
+
 </style>
 
 <link rel="manifest" href="./manifest.json">
